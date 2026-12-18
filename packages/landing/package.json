@@ -4,11 +4,11 @@
   "private": true,
   "description": "Static American championship simulator site",
   "license": "MIT",
-  "packageManager": "pnpm@12.30.1",
+  "packageManager": "pnpm@12.28.0",
   "scripts": {
-    "dev": "pnpm run sync:data && next dev",
+    "dev": "next dev",
     "predev": "pnpm --filter @open.american.championship/simulation build",
-    "build": "pnpm run sync:data && next build",
+    "build": "next build",
     "prebuild": "pnpm --filter @open.american.championship/simulation build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -16,7 +16,6 @@
     "test": "vitest run --passWithNoTests",
     "pretest": "pnpm --filter @open.american.championship/simulation build",
     "test:coverage": "vitest run --coverage --passWithNoTests",
-    "sync:data": "node scripts/sync-data.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

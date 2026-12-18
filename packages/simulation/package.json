@@ -2,7 +2,7 @@
   "name": "@open.american.championship/simulation",
   "version": "0.0.1",
   "private": true,
-  "description": "Deterministic American championship league and cup simulation engine",
+  "description": "Deterministic 51-team American championship league and cup simulation engine",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",
@@ -17,6 +17,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./rankings": {
+      "types": "./dist/rankings.d.ts",
+      "import": "./dist/rankings.js",
+      "default": "./dist/rankings.js"
     }
   },
   "files": [
