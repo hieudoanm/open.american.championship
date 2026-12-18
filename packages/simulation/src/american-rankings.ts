@@ -5,7 +5,7 @@ import type { AmericanTeam } from './types.js';
 export const RANKING_SOURCE =
   'https://api.fifa.com/api/v3/fifarankings/rankings/rankingsbyschedule?rankingScheduleId=FRS_Male_Football_20261118&language=en';
 export const RANKING_SNAPSHOT_DATE = '2026-11-18';
-export const AMERICAN_TEAM_COUNT = 45;
+export const AMERICAN_TEAM_COUNT = 51;
 
 export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
   {
@@ -18,7 +18,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 2,
     totalPoints: 1966.128952,
     ratedMatches: 73,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/ARG'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/ARG',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43924',
@@ -30,7 +31,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 7,
     totalPoints: 1800.910997,
     ratedMatches: 65,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/BRA'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/BRA',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43926',
@@ -42,7 +44,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 10,
     totalPoints: 1735.895635,
     ratedMatches: 67,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/COL'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/COL',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43911',
@@ -54,7 +57,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 13,
     totalPoints: 1723.64359,
     ratedMatches: 94,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/MEX'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/MEX',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43921',
@@ -66,7 +70,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 16,
     totalPoints: 1713.557549,
     ratedMatches: 86,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/USA'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/USA',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43930',
@@ -78,7 +83,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 20,
     totalPoints: 1644.480092,
     ratedMatches: 60,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/URU'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/URU',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43927',
@@ -90,7 +96,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 24,
     totalPoints: 1593.34389,
     ratedMatches: 68,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/ECU'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/ECU',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43899',
@@ -102,7 +109,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 25,
     totalPoints: 1586.121912,
     ratedMatches: 72,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/CAN'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/CAN',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43928',
@@ -114,7 +122,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 31,
     totalPoints: 1559.891302,
     ratedMatches: 58,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/PAR'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/PAR',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43914',
@@ -126,7 +135,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 45,
     totalPoints: 1481.67712,
     ratedMatches: 76,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/PAN'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/PAN',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43931',
@@ -138,7 +148,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 50,
     totalPoints: 1461.584188,
     ratedMatches: 56,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/VEN'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/VEN',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43925',
@@ -150,7 +161,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 51,
     totalPoints: 1458.869509,
     ratedMatches: 59,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/CHI'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/CHI',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43929',
@@ -162,7 +174,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 52,
     totalPoints: 1454.734884,
     ratedMatches: 58,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/PER'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/PER',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43901',
@@ -174,7 +187,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 55,
     totalPoints: 1439.996345,
     ratedMatches: 67,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/CRC'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/CRC',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43910',
@@ -186,7 +200,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 67,
     totalPoints: 1376.807044,
     ratedMatches: 73,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/JAM'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/JAM',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43909',
@@ -198,7 +213,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 68,
     totalPoints: 1373.071656,
     ratedMatches: 66,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/HON'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/HON',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43923',
@@ -210,7 +226,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 79,
     totalPoints: 1315.800218,
     ratedMatches: 57,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/BOL'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/BOL',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-1895293',
@@ -222,7 +239,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 81,
     totalPoints: 1300.268874,
     ratedMatches: 45,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/CUW'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/CUW',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43908',
@@ -234,7 +252,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 86,
     totalPoints: 1272.823108,
     ratedMatches: 45,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/HAI'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/HAI',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43906',
@@ -246,7 +265,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 97,
     totalPoints: 1234.287488,
     ratedMatches: 60,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/GUA'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/GUA',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43904',
@@ -258,7 +278,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 101,
     totalPoints: 1212.398147,
     ratedMatches: 57,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/SLV'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/SLV',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43920',
@@ -270,7 +291,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 104,
     totalPoints: 1201.625029,
     ratedMatches: 54,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/TRI'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/TRI',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43919',
@@ -282,7 +304,21 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 128,
     totalPoints: 1137.701314,
     ratedMatches: 34,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/SUR'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/SUR',
+    rankingType: 'FIFA'
+  },
+  {
+    id: 'concacaf-mtq',
+    fifaTeamId: 'concacaf-mtq',
+    name: 'Martinique',
+    countryCode: 'MTQ',
+    confederation: 'CONCACAF',
+    fifaRank: 129.5,
+    previousRank: 129.5,
+    totalPoints: 1130.0,
+    ratedMatches: 0,
+    flagUrl: '',
+    rankingType: 'ESTIMATED'
   },
   {
     id: 'fifa-43913',
@@ -294,7 +330,21 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 132,
     totalPoints: 1108.333264,
     ratedMatches: 46,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/NCA'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/NCA',
+    rankingType: 'FIFA'
+  },
+  {
+    id: 'concacaf-glp',
+    fifaTeamId: 'concacaf-glp',
+    name: 'Guadeloupe',
+    countryCode: 'GLP',
+    confederation: 'CONCACAF',
+    fifaRank: 133.5,
+    previousRank: 133.5,
+    totalPoints: 1095.0,
+    ratedMatches: 0,
+    flagUrl: '',
+    rankingType: 'ESTIMATED'
   },
   {
     id: 'fifa-43903',
@@ -306,7 +356,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 136,
     totalPoints: 1095.486605,
     ratedMatches: 39,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/DOM'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/DOM',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43907',
@@ -318,7 +369,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 140,
     totalPoints: 1082.671119,
     ratedMatches: 36,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/GUY'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/GUY',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43916',
@@ -330,7 +382,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 154,
     totalPoints: 1032.865686,
     ratedMatches: 28,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/SKN'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/SKN',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43915',
@@ -342,7 +395,21 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 155,
     totalPoints: 1031.430883,
     ratedMatches: 33,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/PUR'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/PUR',
+    rankingType: 'FIFA'
+  },
+  {
+    id: 'concacaf-guf',
+    fifaTeamId: 'concacaf-guf',
+    name: 'French Guiana',
+    countryCode: 'GUF',
+    confederation: 'CONCACAF',
+    fifaRank: 161.5,
+    previousRank: 161.5,
+    totalPoints: 990.0,
+    ratedMatches: 0,
+    flagUrl: '',
+    rankingType: 'ESTIMATED'
   },
   {
     id: 'fifa-43902',
@@ -354,7 +421,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 162,
     totalPoints: 997.75211,
     ratedMatches: 36,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/CUB'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/CUB',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43917',
@@ -366,7 +434,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 163,
     totalPoints: 989.801646,
     ratedMatches: 23,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/LCA'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/LCA',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-1882218',
@@ -378,7 +447,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 164,
     totalPoints: 989.768724,
     ratedMatches: 28,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/ATG'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/ATG',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43918',
@@ -390,7 +460,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 165,
     totalPoints: 981.326873,
     ratedMatches: 30,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/VIN'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/VIN',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43905',
@@ -402,7 +473,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 168,
     totalPoints: 968.964556,
     ratedMatches: 34,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/GRN'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/GRN',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43898',
@@ -414,7 +486,47 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 171,
     totalPoints: 944.134648,
     ratedMatches: 35,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/BER'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/BER',
+    rankingType: 'FIFA'
+  },
+  {
+    id: 'concacaf-sma',
+    fifaTeamId: 'concacaf-sma',
+    name: 'Sint Maarten',
+    countryCode: 'SMA',
+    confederation: 'CONCACAF',
+    fifaRank: 172.1,
+    previousRank: 172.1,
+    totalPoints: 940.0,
+    ratedMatches: 0,
+    flagUrl: '',
+    rankingType: 'ESTIMATED'
+  },
+  {
+    id: 'concacaf-smn',
+    fifaTeamId: 'concacaf-smn',
+    name: 'Saint Martin',
+    countryCode: 'SMN',
+    confederation: 'CONCACAF',
+    fifaRank: 172.2,
+    previousRank: 172.2,
+    totalPoints: 935.0,
+    ratedMatches: 0,
+    flagUrl: '',
+    rankingType: 'ESTIMATED'
+  },
+  {
+    id: 'concacaf-bon',
+    fifaTeamId: 'concacaf-bon',
+    name: 'Bonaire',
+    countryCode: 'BON',
+    confederation: 'CONCACAF',
+    fifaRank: 172.3,
+    previousRank: 172.3,
+    totalPoints: 930.0,
+    ratedMatches: 0,
+    flagUrl: '',
+    rankingType: 'ESTIMATED'
   },
   {
     id: 'fifa-43896',
@@ -426,7 +538,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 174,
     totalPoints: 927.719656,
     ratedMatches: 30,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/BRB'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/BRB',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-20009',
@@ -438,7 +551,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 175,
     totalPoints: 921.594655,
     ratedMatches: 26,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/MSR'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/MSR',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-44011',
@@ -450,7 +564,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 181,
     totalPoints: 893.943976,
     ratedMatches: 24,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/BLZ'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/BLZ',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43894',
@@ -462,7 +577,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 183,
     totalPoints: 889.529115,
     ratedMatches: 25,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/ARU'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/ARU',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43997',
@@ -474,7 +590,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 184,
     totalPoints: 885.976147,
     ratedMatches: 32,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/DMA'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/DMA',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43900',
@@ -486,7 +603,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 201,
     totalPoints: 824.998029,
     ratedMatches: 28,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/CAY'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/CAY',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-20011',
@@ -498,7 +616,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 204,
     totalPoints: 806.262316,
     ratedMatches: 16,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/TCA'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/TCA',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-1881967',
@@ -510,7 +629,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 206,
     totalPoints: 794.748453,
     ratedMatches: 17,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/VIR'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/VIR',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-43895',
@@ -522,7 +642,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 208,
     totalPoints: 771.83203,
     ratedMatches: 25,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/BAH'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/BAH',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-20004',
@@ -534,7 +655,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 209,
     totalPoints: 752.750029,
     ratedMatches: 28,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/VGB'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/VGB',
+    rankingType: 'FIFA'
   },
   {
     id: 'fifa-20002',
@@ -546,6 +668,7 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = [
     previousRank: 210,
     totalPoints: 736.666021,
     ratedMatches: 23,
-    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/AIA'
+    flagUrl: 'https://api.fifa.com/api/v3/picture/flags-sq-2/AIA',
+    rankingType: 'FIFA'
   }
 ];

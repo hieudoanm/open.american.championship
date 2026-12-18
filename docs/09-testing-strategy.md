@@ -9,13 +9,19 @@ Coverage areas:
   fields populated; decisive mode produces ET/pens fields when level.
 - **League**: schedule shape (pairings per round, bye for odd counts);
   full simulation deterministic; standings invariants (played counts,
-  points consistency); `leagueChampion` null until complete.
+  goal-difference consistency, points consistency); `leagueChampion` null
+  until complete.
 - **Cup**: 51-team creation invariants (19 qualifying ties, 16 R32,
   50 total); qualifying winners propagate into R32 slots; full run
   reaches a champion; round sequence order.
-- **Divisional**: division sizes `[13,13,13,12]`; 300 league + 14
-  knockout matches; promotion/relegation movement per division;
-  full run to champion.
+- **Four-division**: division sizes `[13,13,13,12]`; 300 league + 26
+  knockout matches; promotion/relegation movement per division, including
+  loser-fed relegation finals in every division; full run to champion.
+- **Three-division**: division sizes `[16,16,19]`; 411 league + 24
+  knockout matches; top-six automatic championship qualifiers, positions 7–10
+  championship playoffs and re-seeded quarter-final slots, 2+1 promotion
+  outcomes, 2+1 demotion outcomes, loser-fed relegation finals, and a
+  deterministic full run to champion.
 - **Data**: `AMERICAN_TEAM_COUNT = 51`, rank ordering, ESTIMATED
   marking.
 
@@ -23,8 +29,8 @@ Coverage areas:
 
 - `vitest run --passWithNoTests` per package (component tests as they
   land).
-- Playwright `e2e/smoke.spec.ts` — currently asserts the landing hero;
-  extend per simulator route (format completion, standings, champion).
+- Playwright `e2e/smoke.spec.ts` — asserts the landing hero, simulation hub,
+  division-3, division-4 and cup routes render their core controls and match counters.
 
 ## Data
 

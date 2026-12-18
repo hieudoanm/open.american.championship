@@ -9,15 +9,18 @@ export interface AmericanTeam {
   totalPoints: number;
   ratedMatches: number;
   flagUrl: string;
+  rankingType: 'FIFA' | 'ESTIMATED';
 }
 
 export interface LeagueMatch {
   id: string;
   round: number;
   firstTeamId: string;
-  secondTeamId: string | null;
+  secondTeamId: string;
   firstGoals: number | null;
   secondGoals: number | null;
+  expectedGoalsFirst?: number;
+  expectedGoalsSecond?: number;
 }
 
 export interface LeagueRound {
@@ -40,6 +43,10 @@ export interface LeagueStandingRow {
   rank: number;
   teamId: string;
   teamName: string;
+  countryCode: string;
+  confederation: AmericanTeam['confederation'];
+  fifaRank: number;
+  rankingType: AmericanTeam['rankingType'];
   played: number;
   won: number;
   drawn: number;
@@ -48,4 +55,124 @@ export interface LeagueStandingRow {
   goalsAgainst: number;
   goalDifference: number;
   points: number;
+}
+
+export type DecisionType = 'REGULATION' | 'EXTRA_TIME' | 'PENALTIES';
+export type DivisionId = 'A' | 'B' | 'C' | 'D';
+export type KnockoutStatus = 'SCHEDULED' | 'COMPLETED';
+
+export interface DivisionLeague {
+  id: DivisionId;
+  label: string;
+  league: LeagueTournament;
+}
+
+export interface DivisionPositionQualifier {
+  divisionId: DivisionId;
+  position: number;
+}
+
+export type LeagueKnockoutStage =
+  | 'PROMOTION_PLAYOFF'
+  | 'CHAMPIONSHIP_PLAYOFF'
+  | 'RELEGATION_PLAYOFF'
+  | 'QUARTER_FINALS'
+  | 'SEMI_FINALS'
+  | 'FINAL';
+
+export interface LeagueKnockoutMatch {
+  id: string;
+  stage: LeagueKnockoutStage;
+  divisionId?: DivisionId;
+  matchNumber: number;
+  label: string;
+  status: KnockoutStatus;
+  firstTeamId?: string;
+  secondTeamId?: string;
+  firstSource?: string;
+  secondSource?: string;
+  firstQualifier?: DivisionPositionQualifier;
+  secondQualifier?: DivisionPositionQualifier;
+  winnerTarget?: { matchId: string; slot: 'first' | 'second' };
+  loserTarget?: { matchId: string; slot: 'first' | 'second' };
+  firstScore?: number;
+  secondScore?: number;
+  extraTimeFirstScore?: number;
+  extraTimeSecondScore?: number;
+  penaltyFirstScore?: number;
+  penaltySecondScore?: number;
+  expectedGoalsFirst?: number;
+  expectedGoalsSecond?: number;
+  winnerTeamId?: string;
+  decidedBy?: DecisionType;
+}
+
+export interface DivisionalTournament {
+  format: 'FOUR_DIVISION_LEAGUE';
+  id: string;
+  name: string;
+  seed: string;
+  rankingSnapshotDate: string;
+  teams: AmericanTeam[];
+  divisions: DivisionLeague[];
+  matches: LeagueKnockoutMatch[];
+  status: 'SCHEDULED' | 'IN_PROGRESS' | 'COMPLETED';
+  championTeamId?: string;
+}
+
+export interface ThreeDivisionalTournament {
+  format: 'THREE_DIVISION_LEAGUE';
+  id: string;
+  name: string;
+  seed: string;
+  rankingSnapshotDate: string;
+  teams: AmericanTeam[];
+  divisions: DivisionLeague[];
+  matches: LeagueKnockoutMatch[];
+  status: 'SCHEDULED' | 'IN_PROGRESS' | 'COMPLETED';
+  championTeamId?: string;
+}
+
+export type CupRound =
+  | 'QUALIFYING'
+  | 'ROUND_OF_32'
+  | 'ROUND_OF_16'
+  | 'QUARTER_FINALS'
+  | 'SEMI_FINALS'
+  | 'FINAL';
+
+export interface CupMatch {
+  id: string;
+  round: CupRound;
+  matchNumber: number;
+  label: string;
+  status: KnockoutStatus;
+  firstTeamId?: string;
+  secondTeamId?: string;
+  firstSource?: string;
+  secondSource?: string;
+  firstScore?: number;
+  secondScore?: number;
+  extraTimeFirstScore?: number;
+  extraTimeSecondScore?: number;
+  penaltyFirstScore?: number;
+  penaltySecondScore?: number;
+  expectedGoalsFirst?: number;
+  expectedGoalsSecond?: number;
+  winnerTeamId?: string;
+  decidedBy?: DecisionType;
+}
+
+export interface CupTournament {
+  format: 'AMERICAN_CUP';
+  id: string;
+  name: string;
+  seed: string;
+  rankingSnapshotDate: string;
+  teams: AmericanTeam[];
+  matches: CupMatch[];
+  rounds: Record<CupRound, string[]>;
+  status: 'SCHEDULED' | 'IN_PROGRESS' | 'COMPLETED';
+  currentRound: CupRound;
+  championTeamId?: string;
 }

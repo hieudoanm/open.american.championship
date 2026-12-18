@@ -17,9 +17,15 @@ as a workspace dependency.
 - **American Cup** (`cup.ts`): 51 teams — seeds 1–13 auto-advance to the round
   of 32, seeds 14–51 play 19 qualifying ties, then a seeded single-elimination
   bracket (50 matches).
+- **Three Division League** (`divisions3.ts`): Divisions A(16)/B(16)/C(19)
+  round robins (411 matches) plus a 24-match knockout — 2+1 promotion
+  playoffs for B/C, loser-fed relegation playoffs in every division, and a
+  Division A championship bracket where positions 7–10 playoff for the last
+  two quarter-final places.
 - **Four Division League** (`divisions.ts`): Divisions A(13)/B(13)/C(13)/D(12)
-  round robins (300 matches) plus a 14-match knockout — promotion playoffs for
-  B–D positions 3–6, championship playoffs and semi-finals for Division A.
+  round robins (300 matches) plus a 26-match knockout — promotion playoffs for
+  B–D positions 3–6, loser-fed relegation playoffs in every division, and
+  championship playoffs and semi-finals for Division A.
 
 ## Formats at a glance
 
@@ -27,7 +33,8 @@ as a workspace dependency.
 | -------------------------------- | ----- | -------- | ------------------------------------------------------------ |
 | `createLeague`                   | any   | n(n−1)/2 | single round robin, one bye per round for odd counts         |
 | `createAmericanCup`              | 51    | 50       | qualifying (19) → R32 → R16 → QF → SF → F                    |
-| `createAmericanDivisionalLeague` | 51    | 300 + 14 | 4 seeded divisions; promote/relegate + championship knockout |
+| `createAmericanThreeDivisionLeague` | 51 | 411 + 24 | 3 seeded divisions; movement playoffs + championship bracket |
+| `createAmericanDivisionalLeague` | 51    | 300 + 26 | 4 seeded divisions; promote/relegate + championship knockout |
 
 ## Determinism
 

@@ -27,27 +27,41 @@ USA (#16), Uruguay (#20).
 
 ## Formats
 
-| Format               | Engine                                            | Field    | Structure                                                                                                                                                                                                                                                                                                                                                                                                                |
-| -------------------- | ------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| American Cup         | `cup.ts` (`createAmericanCup`)                    | 51 teams | Seeds 1–13 auto-advance to the round of 32; seeds 14–51 play 19 qualifying ties (14v51 … 32v33); winners fill the remaining R32 slots via a seeded bracket order. R32 → R16 → QF → SF → neutral final — 50 decisive matches, extra time and penalties when required.                                                                                                                                                     |
-| Four Division League | `divisions.ts` (`createAmericanDivisionalLeague`) | 51 teams | Divisions A (13), B (13), C (13), D (12) — contiguous FIFA-rank slices, each a round robin (300 league matches, one bye per round in odd divisions). Promotion/relegation: top two of B–D auto-promote, positions 3–6 play a promotion playoff (3v6, 4v5 → final); bottom two of A–C relegate. Division A positions 3–6 play championship playoffs (3v6, 4v5), the top two advance to semi-finals — 14 knockout matches. |
+| Format               | Engine                                            | Field    | Structure                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| -------------------- | ------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Three Division League | `divisions3.ts` (`createAmericanThreeDivisionLeague`) | 51 teams | Divisions A (16), B (16), C (19) — contiguous rank slices, each a single round robin (411 league matches). Division A positions 1–6 auto-advance to championship quarter-finals, positions 7–10 playoff for the last two quarter-final places, then semi-finals and a final decide the champion. For movement between divisions, positions 1–2 promote automatically, positions 3–6 playoff for one more promotion place, the bottom two demote automatically, and the next four contest a relegation playoff whose final loser also demotes (24 knockout matches total). |
+| Four Division League | `divisions.ts` (`createAmericanDivisionalLeague`) | 51 teams | Divisions A (13), B (13), C (13), D (12) — contiguous rank slices, each a single round robin (300 league matches, one bye per round in odd divisions). Top two of B–D auto-promote; positions 3–6 play promotion playoffs (3v6, 4v5 → final) for one more promotion place. In every division, the bottom two demote automatically and the next four contest a relegation playoff whose final loser also demotes. Division A positions 1–2 auto-enter the championship semi-finals; positions 3–6 play two playoffs whose winners join them. |
+| American Cup         | `cup.ts` (`createAmericanCup`)                    | 51 teams | Seeds 1–13 auto-advance to the round of 32; seeds 14–51 play 19 qualifying ties (14v51 … 32v33). Winners fill the remaining R32 slots via a seeded bracket order. R32 → R16 → QF → SF → neutral final — 50 decisive matches, with extra time and penalties when required.                                                                                                                                                            |
 
 ## Match model
 
-- Team ratings derive deterministically from FIFA rank and total points:
+- Team ratings derive deterministically from rank and total points:
   `overall` (52–97) blends rank strength (45%) and points strength (55%);
   attack/defense/goalkeeper ratings add small per-team variance hashed
   from the team id.
 - Expected goals: `1.34 × exp((attack − opponent defence) / 25)`,
   clamped to 0.1–5, then jittered by a seeded log-uniform factor.
-- Goals are Poisson-distributed (cap 12). League matches are decided at
-  regulation; knockout matches (`decisive: true`) add extra time at 34%
-  of regulation xG and a goalkeeper-rated penalty shootout when still
-  level.
-- All randomness derives from `${tournamentSeed}:${matchId}` — same seed
-  reproduces the entire tournament exactly.
+- Goals are Poisson-distributed (cap 12). League matches can end in
+  draws; knockout matches add extra time at 34% of regulation xG and a
+  goalkeeper-rated penalty shootout when still level.
+- All randomness derives from `${tournamentSeed}:${matchId}` — the same
+  seed reproduces the entire tournament exactly.
+
+## Application routes
+
+- `/` — marketing and provenance overview.
+- `/simulation` — format hub.
+- `/simulation/league` — league-format hub.
+- `/simulation/league/division-3` — interactive three-division league with
+  division tables, fixtures, teams, promotion/relegation playoffs, movement
+  outcomes, and championship quarter-finals.
+- `/simulation/league/division-4` — interactive four-division league with
+  division tables, fixtures, teams, playoffs, movement outcomes, and
+  championship knockout.
+- `/simulation/cup` — interactive qualifying-round and round-of-32 cup
+  bracket.
 
 ## Status
 
-Engine complete (league, cup, divisional league + tests). Landing has the
-marketing page and `/simulation` hub; simulator apps are in progress.
+Engine, simulator applications, deterministic tests, ranking sync, and
+static-export landing are implemented.

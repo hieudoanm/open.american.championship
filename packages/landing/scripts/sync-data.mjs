@@ -2,17 +2,17 @@
 // Mirror team JSON snapshots from packages/data into the landing.
 // Tolerant: skips snapshots that do not exist yet (pre-data scaffold).
 
-import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const landingRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const repoRoot = resolve(landingRoot, '../..');
-const sourceDir = resolve(repoRoot, 'packages/data/json');
-const targetDir = resolve(landingRoot, 'src/data');
+const landingRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const repoRoot = resolve(landingRoot, "../..");
+const sourceDir = resolve(repoRoot, "packages/data/json");
+const targetDir = resolve(landingRoot, "src/data");
 mkdirSync(targetDir, { recursive: true });
 
-for (const name of ['american_teams.json']) {
+for (const name of ["american_teams.json"]) {
   const source = resolve(sourceDir, name);
   if (!existsSync(source)) {
     console.log(`skip ${name} (not generated yet)`);

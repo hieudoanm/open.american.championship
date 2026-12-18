@@ -11,9 +11,10 @@
 
 ## In progress / next
 
-- [ ] Simulator apps: `/simulation/league/divisions`, `/simulation/cup`
-- [ ] localStorage persistence + JSON import/export wiring
-- [ ] Playwright e2e per simulator route
+- [x] Simulator apps: `/simulation/league/division-3`,
+  `/simulation/league/division-4`, `/simulation/cup`
+- [x] localStorage persistence + JSON import/export wiring
+- [x] Playwright e2e per simulator route
 - [ ] GitHub repo creation + first push; Pages deploy verification
 - [ ] `hieudoanm.github.io` projects.csv entry + screenshots
 

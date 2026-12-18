@@ -1,76 +1,40 @@
-import Link from 'next/link';
-import { AMERICAN_TEAMS } from '@open.american.championship/simulation';
-import { flagEmoji } from '@/lib/flags';
+import Link from "next/link";
+import { AMERICAN_TEAMS } from "@open.american.championship/simulation";
+import { flagEmoji } from "@/lib/flags";
 import {
   PiArrowRight,
   PiBracketsCurly,
-  PiLightning,
   PiRanking,
   PiRepeat,
   PiRows,
-  PiSoccerBall,
-  PiTrophy
-} from 'react-icons/pi';
+  PiTrophy,
+  PiUsersThree,
+} from "react-icons/pi";
 
-const americanTopEight = AMERICAN_TEAMS.slice(0, 8);
-const topSeed = americanTopEight[0];
+const topEight = AMERICAN_TEAMS.slice(0, 8);
+const topSeed = AMERICAN_TEAMS[0];
 
 const features = [
   {
-    icon: PiRanking,
-    title: 'Official ranking foundation',
-    text: '45 CONCACAF and CONMEBOL associations come from the frozen FIFA men’s world-ranking snapshot; six non-FIFA CONCACAF members carry clearly marked estimated rankings.'
+    icon: PiUsersThree,
+    title: "51 American associations",
+    text: "Every CONMEBOL nation and all 41 CONCACAF member associations, including six clearly marked non-FIFA ranking estimates.",
   },
   {
-    icon: PiRepeat,
-    title: 'League formats',
-    text: 'A four-division league splits all 51 teams into seeded Divisions A–D with promotion playoffs and a Division A championship knockout.'
+    icon: PiRows,
+    title: "Four-division league",
+    text: "Seeded divisions of 13, 13, 13 and 12 teams play single round robins, then promotion playoffs and the Division A championship path resolve the season.",
   },
   {
     icon: PiTrophy,
-    title: 'Cup formats',
-    text: 'A 51-team single-elimination cup where the top 13 seeds advance straight to the round of 32 and the remaining 38 play 19 qualifying ties first.'
+    title: "51-team knockout cup",
+    text: "Thirteen teams advance directly to the round of 32 while 38 teams contest 19 qualifying ties for the remaining places.",
   },
   {
     icon: PiBracketsCurly,
-    title: 'Deterministic engine',
-    text: 'Every score is generated from the tournament seed and match id, so a shared seed reproduces the entire championship exactly.'
-  }
-];
-
-const formatGroups = [
-  {
-    title: 'American Championship (League)',
-    description:
-      'Standings-driven formats where every result shapes promotion, relegation and the championship bracket.',
-    formats: [
-      {
-        href: '/simulation/league/divisions',
-        icon: PiRows,
-        name: 'Four Division',
-        tagline: '51 teams · A–D · 300 league + 14 knockout matches',
-        description:
-          'Divisions A (13), B (13), C (13) and D (12) seeded by FIFA rank. Top two of Divisions B–D auto-promote and positions 3–6 play promotion playoffs; bottom two of A–C relegate. Division A positions 3–6 contest championship playoffs before the top two meet in the semi-finals.',
-        gamesPerTeam: '11–12 league matches each + playoff path'
-      }
-    ]
+    title: "Deterministic engine",
+    text: "Every score is generated from the tournament seed and match id, so a shared seed reproduces the entire championship exactly.",
   },
-  {
-    title: 'American Championship (Cup)',
-    description:
-      'Decisive knockout formats beginning with a seeded qualifying round.',
-    formats: [
-      {
-        href: '/simulation/cup',
-        icon: PiLightning,
-        name: 'American Cup',
-        tagline: '51 teams · 50 matches · qualifying + knockout',
-        description:
-          'Seeds 1–13 advance directly to the round of 32; seeds 14–51 play 19 qualifying ties. Winners join a seeded single-elimination bracket through the final.',
-        gamesPerTeam: '1–6 (qualifying losers 1, champion 6)'
-      }
-    ]
-  }
 ];
 
 export default function HomePage() {
@@ -84,12 +48,10 @@ export default function HomePage() {
           <h1 className="max-w-4xl text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
             Simulate an American championship from first whistle to trophy.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg">
-            Run a four-division league with promotion playoffs and a Division A
-            championship knockout, or a 51-team cup with a seeded qualifying
-            round — across CONCACAF and CONMEBOL. FIFA-ranked teams (plus six
-            clearly marked estimated non-FIFA CONCACAF associations), a
-            deterministic engine, entirely in your browser.
+          <p className="mt-6 max-w-2xl text-lg opacity-75">
+            Run a four-division league with promotion, relegation and playoffs,
+            or a 51-team cup beginning with a 38-team qualifying round.
+            FIFA-ranked teams, a deterministic engine, entirely in your browser.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/simulation" className="btn btn-primary">
@@ -101,111 +63,148 @@ export default function HomePage() {
           </div>
         </div>
         <div className="border-base-300 bg-base-100 rounded-3xl border p-5 shadow-sm">
-          <div className="bg-base-100 border border-base-300 rounded-2xl p-5">
+          <div className="bg-base-100 border-base-300 rounded-2xl border p-5">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-sm">Top American seed</p>
+                <p className="text-sm opacity-70">Top American seed</p>
                 <p className="mt-1 text-3xl font-black">
-                  {flagEmoji(topSeed?.countryCode)} {topSeed?.name}
+                  {flagEmoji(topSeed.countryCode)} {topSeed.name}
                 </p>
               </div>
-              <PiSoccerBall className="h-14 w-14" aria-hidden="true" />
+              <span className="badge badge-neutral badge-lg">
+                FIFA #{topSeed.fifaRank}
+              </span>
             </div>
-            <div className="mt-8 grid grid-cols-3 gap-3 text-center text-sm">
-              <div className="border-base-300 rounded-xl border p-3">
-                <strong className="block text-2xl">{topSeed?.fifaRank}</strong>
-                FIFA rank
-              </div>
-              <div className="border-base-300 rounded-xl border p-3">
-                <strong className="block text-2xl">51</strong>teams
-              </div>
-              <div className="border-base-300 rounded-xl border p-3">
-                <strong className="block text-2xl">2</strong>tournament formats
-              </div>
+            <div className="mt-5 grid gap-2">
+              {topEight.map((team, index) => (
+                <div
+                  key={team.id}
+                  className="border-base-300 flex items-center justify-between rounded-xl border px-3 py-2 text-sm"
+                >
+                  <span className="font-semibold">
+                    {index + 1}. {flagEmoji(team.countryCode)} {team.name}
+                  </span>
+                  <span className="opacity-60">#{team.fifaRank}</span>
+                </div>
+              ))}
             </div>
-          </div>
-          <div className="mt-4 grid gap-2 text-sm">
-            {americanTopEight.slice(1).map((team, index) => (
-              <div
-                key={team.id}
-                className="bg-base-100 border-base-300 flex items-center justify-between rounded-xl border px-4 py-3"
-              >
-                <span>
-                  {index + 2}. {flagEmoji(team.countryCode)} {team.name}
-                </span>
-                <span>#{team.fifaRank}</span>
-              </div>
-            ))}
           </div>
         </div>
       </section>
 
-      <section className="border-base-300 bg-base-100 border-y">
-        <div className="mx-auto grid w-full max-w-7xl gap-4 px-4 py-14 md:grid-cols-2 lg:grid-cols-4">
+      <section className="border-base-300 border-y">
+        <div className="mx-auto grid w-full max-w-7xl gap-4 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
             <article
               key={feature.title}
-              className="bg-base-100 border-base-300 rounded-2xl border p-5"
+              className="border-base-300 bg-base-100 rounded-3xl border p-5"
             >
               <feature.icon className="h-7 w-7" aria-hidden="true" />
-              <h2 className="mt-4 font-bold">{feature.title}</h2>
-              <p className="mt-2 text-sm">{feature.text}</p>
+              <h2 className="mt-4 text-lg font-black">{feature.title}</h2>
+              <p className="mt-2 text-sm opacity-70">{feature.text}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-4xl px-4 py-14">
-        <h2 className="text-3xl font-black tracking-tight">All 2 formats</h2>
-        <p className="mt-3">
-          Both formats run on the same 51 teams — 45 CONCACAF and CONMEBOL
-          associations from the FIFA world ranking plus six non-FIFA CONCACAF
-          members with estimated rankings. Everything is seeded by rank and
-          fully deterministic.
-        </p>
-        <div className="mt-8 flex flex-col gap-10">
-          {formatGroups.map((group) => (
-            <div key={group.title}>
-              <h3 className="text-xl font-black tracking-tight">
-                {group.title}
-              </h3>
-              <p className="mt-1 text-sm">{group.description}</p>
-              <div className="mt-4 flex flex-col gap-3">
-                {group.formats.map((format) => (
-                  <div
-                    key={format.href}
-                    className="collapse collapse-arrow border-base-300 bg-base-100 rounded-2xl border"
-                  >
-                    <input type="checkbox" />
-                    <div className="collapse-title flex items-center gap-3 text-lg font-bold">
-                      <format.icon
-                        className="h-6 w-6 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>
-                        {format.name}
-                        <span className="ml-2 text-sm font-semibold">
-                          {format.tagline}
-                        </span>
-                      </span>
-                    </div>
-                    <div className="collapse-content">
-                      <p>{format.description}</p>
-                      <p className="mt-2 text-sm font-semibold">
-                        Games per team: {format.gamesPerTeam}
-                      </p>
-                      <Link
-                        href={format.href}
-                        className="mt-3 inline-flex items-center gap-2 font-semibold"
-                      >
-                        Open simulator <PiArrowRight aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-                ))}
-              </div>
+      <section className="mx-auto w-full max-w-7xl px-4 py-14">
+        <div className="max-w-3xl">
+          <p className="text-sm font-semibold tracking-[0.25em] uppercase">
+            Tournament formats
+          </p>
+          <h2 className="mt-3 text-4xl font-black tracking-tight">
+            Choose league chaos or knockout drama.
+          </h2>
+        </div>
+        <div className="mt-8 grid gap-5 lg:grid-cols-3">
+          <Link
+            href="/simulation/league/division-3"
+            className="group border-base-300 bg-base-100 hover:border-neutral rounded-3xl border p-6 transition-colors"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <PiRows className="h-9 w-9" aria-hidden="true" />
+              <PiArrowRight
+                className="h-5 w-5 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </div>
-          ))}
+            <h3 className="mt-5 text-2xl font-black">Three-Division League</h3>
+            <p className="mt-2 text-sm font-semibold opacity-70">
+              51 teams · 411 league matches · 24 playoff/knockout matches
+            </p>
+            <p className="mt-4 text-sm opacity-75">
+              Divisions A–C of 16, 16 and 19 teams play single round robins.
+              Positions 1–2 promote automatically, 3–6 playoff for one more
+              place, and relegation playoffs decide one additional demotion.
+            </p>
+          </Link>
+          <Link
+            href="/simulation/league/division-4"
+            className="group border-base-300 bg-base-100 hover:border-neutral rounded-3xl border p-6 transition-colors"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <PiRows className="h-9 w-9" aria-hidden="true" />
+              <PiArrowRight
+                className="h-5 w-5 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 className="mt-5 text-2xl font-black">Four-Division League</h3>
+            <p className="mt-2 text-sm font-semibold opacity-70">
+              51 teams · 300 league matches · 26 playoff/knockout matches
+            </p>
+            <p className="mt-4 text-sm opacity-75">
+              Divisions A–D play single round robins. Lower divisions send two
+              teams up automatically and one more through playoffs. The bottom
+              two demote automatically, while four more playoff to avoid one
+              additional demotion. Division A positions 3–6 playoff for two
+              semi-final places beside the top two.
+            </p>
+          </Link>
+          <Link
+            href="/simulation/cup"
+            className="group border-base-300 bg-base-100 hover:border-neutral rounded-3xl border p-6 transition-colors"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <PiTrophy className="h-9 w-9" aria-hidden="true" />
+              <PiArrowRight
+                className="h-5 w-5 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 className="mt-5 text-2xl font-black">Championship Cup</h3>
+            <p className="mt-2 text-sm font-semibold opacity-70">
+              51 teams · 19 qualifiers · 31 bracket matches
+            </p>
+            <p className="mt-4 text-sm opacity-75">
+              Seeds 1–13 enter the round of 32. Seeds 14–51 play highest versus
+              lowest in qualifying, then every tie is a single decisive neutral
+              match through the final.
+            </p>
+          </Link>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-7xl px-4 pb-16">
+        <div className="border-base-300 bg-base-100 rounded-3xl border p-6">
+          <div className="flex items-start gap-4">
+            <PiRanking className="mt-1 h-7 w-7 shrink-0" aria-hidden="true" />
+            <div>
+              <h2 className="text-xl font-black">Ranking provenance</h2>
+              <p className="mt-2 max-w-4xl text-sm opacity-75">
+                The 45 FIFA members are extracted from the frozen FIFA men’s
+                world-ranking snapshot of 18 November 2026. Martinique,
+                Guadeloupe, French Guiana, Sint Maarten, Saint Martin and
+                Bonaire are CONCACAF members but not FIFA members, so their
+                positions are marked as estimates informed by the Concacaf
+                Ranking Index rather than official FIFA ranks.
+              </p>
+            </div>
+            <PiRepeat
+              className="mt-1 ml-auto h-7 w-7 shrink-0 opacity-40"
+              aria-hidden="true"
+            />
+          </div>
         </div>
       </section>
     </main>

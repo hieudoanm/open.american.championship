@@ -19,14 +19,25 @@
   (extra time → penalties).
 - **FR-6** `createAmericanDivisionalLeague(seed?, teams?)` splits the
   ordered 51 teams into Divisions A–D and builds 300 league matches plus
-  the 14-match knockout skeleton with position qualifiers.
+  the 26-match knockout skeleton with position qualifiers.
 - **FR-7** Divisional knockout resolves dynamically: promotion playoffs
   feed promotion finals; championship playoffs + Division A top two feed
   semi-finals and the final (`propagateDivisional`,
   `simulateDivisionalKnockoutMatch`, `simulateEntireDivisionalKnockout`).
 - **FR-8** `divisionalMovement` reports, per division, auto-promoted
-  (top 2 of B–D), playoff (positions 3–6), relegated (bottom 2 of A–C)
-  and championship-auto (top 2 of A) team ids from final standings.
+  (top 2 of B–D), playoff (positions 3–6), automatic demotion (bottom 2),
+  relegation playoff (next bottom 4), playoff-decided demotion, and
+  championship-auto (top 2 of A) team ids from final standings.
+- **FR-8A** `createAmericanThreeDivisionLeague(seed?, teams?)` splits the
+  ordered 51 teams into Divisions A–C of 16/16/19 and builds 411 league
+  matches plus a 24-match knockout skeleton: Division A positions 7–10
+  contest two championship playoffs whose winners join the top six in the
+  quarter-finals, promotion playoffs in B/C, and relegation playoffs in
+  every division.
+- **FR-8B** `threeDivisionMovement` reports championship qualifiers (top 6 of A plus two playoff winners), championship playoff teams
+  (positions 7–10), automatic promotion (top 2 of B/C), promotion playoff teams
+  (positions 3–6), automatic demotion (bottom 2), relegation playoff teams
+  (next bottom 4), and playoff-decided movement once finals complete.
 - **FR-9** `packages/data/sync_american.py` regenerates the 51-team
   snapshot (45 FIFA + 6 ESTIMATED) into `csv/`, `json/`, and
   `packages/simulation/src/american-rankings.ts`.

@@ -34,6 +34,92 @@ CONFEDERATIONS = {"CONCACAF", "CONMEBOL"}
 STRING_FIELDS = ["id", "fifaTeamId", "countryCode", "flagUrl"]
 NUMBER_FIELDS = ["fifaRank", "previousRank", "totalPoints", "ratedMatches"]
 
+# CONCACAF has 41 member associations, but six are not FIFA members and are
+# therefore absent from the FIFA world-ranking snapshot. Their positions are
+# estimates interpolated beside similarly ranked CONCACAF teams, informed by
+# the Concacaf Ranking Index. They are explicitly marked ESTIMATED throughout
+# the data pipeline so the UI never presents them as official FIFA ranks.
+ESTIMATED_NON_FIFA_TEAMS = [
+    {
+        "id": "concacaf-mtq",
+        "fifaTeamId": "concacaf-mtq",
+        "name": "Martinique",
+        "countryCode": "MTQ",
+        "confederation": "CONCACAF",
+        "fifaRank": 129.5,
+        "previousRank": 129.5,
+        "totalPoints": 1130.0,
+        "ratedMatches": 0,
+        "flagUrl": "",
+        "rankingType": "ESTIMATED",
+    },
+    {
+        "id": "concacaf-glp",
+        "fifaTeamId": "concacaf-glp",
+        "name": "Guadeloupe",
+        "countryCode": "GLP",
+        "confederation": "CONCACAF",
+        "fifaRank": 133.5,
+        "previousRank": 133.5,
+        "totalPoints": 1095.0,
+        "ratedMatches": 0,
+        "flagUrl": "",
+        "rankingType": "ESTIMATED",
+    },
+    {
+        "id": "concacaf-guf",
+        "fifaTeamId": "concacaf-guf",
+        "name": "French Guiana",
+        "countryCode": "GUF",
+        "confederation": "CONCACAF",
+        "fifaRank": 161.5,
+        "previousRank": 161.5,
+        "totalPoints": 990.0,
+        "ratedMatches": 0,
+        "flagUrl": "",
+        "rankingType": "ESTIMATED",
+    },
+    {
+        "id": "concacaf-sma",
+        "fifaTeamId": "concacaf-sma",
+        "name": "Sint Maarten",
+        "countryCode": "SMA",
+        "confederation": "CONCACAF",
+        "fifaRank": 172.1,
+        "previousRank": 172.1,
+        "totalPoints": 940.0,
+        "ratedMatches": 0,
+        "flagUrl": "",
+        "rankingType": "ESTIMATED",
+    },
+    {
+        "id": "concacaf-smn",
+        "fifaTeamId": "concacaf-smn",
+        "name": "Saint Martin",
+        "countryCode": "SMN",
+        "confederation": "CONCACAF",
+        "fifaRank": 172.2,
+        "previousRank": 172.2,
+        "totalPoints": 935.0,
+        "ratedMatches": 0,
+        "flagUrl": "",
+        "rankingType": "ESTIMATED",
+    },
+    {
+        "id": "concacaf-bon",
+        "fifaTeamId": "concacaf-bon",
+        "name": "Bonaire",
+        "countryCode": "BON",
+        "confederation": "CONCACAF",
+        "fifaRank": 172.3,
+        "previousRank": 172.3,
+        "totalPoints": 930.0,
+        "ratedMatches": 0,
+        "flagUrl": "",
+        "rankingType": "ESTIMATED",
+    },
+]
+
 
 def field(block: str, name: str, kind: str):
     pattern = rf"{name}: '([^']*)'" if kind == "str" else rf"{name}: ([0-9.]+)"
@@ -64,6 +150,7 @@ def parse_team(block: str):
         "totalPoints": team["totalPoints"],
         "ratedMatches": int(team["ratedMatches"]),
         "flagUrl": team["flagUrl"],
+        "rankingType": "FIFA",
     }
 
 
@@ -84,8 +171,9 @@ def main() -> int:
         for block in re.findall(r"\{[^{}]*\}", source)
         if re.search(r"confederation: '(CONCACAF|CONMEBOL)'", block)
     ]
+    teams.extend(ESTIMATED_NON_FIFA_TEAMS)
     teams.sort(key=lambda t: t["fifaRank"])
-    if not teams or any(v is None for t in teams for v in t.values()):
+    if len(teams) != 51 or any(v is None for t in teams for v in t.values()):
         raise ValueError("incomplete American ranking extraction")
 
     CSV_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
@@ -114,7 +202,8 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = {json.dumps(teams, indent
         check=True,
     )
 
-    print(f"Wrote {len(teams)} American (CONCACAF + CONMEBOL) rankings from {SOURCE_PATH}")
+    print(f"Wrote {len(teams)} American (41 CONCACAF + 10 CONMEBOL) rankings from {SOURCE_PATH}")
+    print("Includes six ESTIMATED non-FIFA CONCACAF associations; all others use official FIFA rows.")
     print(f"Snapshot: {snapshot_date.group(1)}")
     print(f"Outputs: {CSV_OUTPUT}, {JSON_OUTPUT}, {TS_OUTPUT}")
     return 0

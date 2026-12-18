@@ -1,103 +1,97 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import {
-  PiArrowLeft,
-  PiArrowRight,
-  PiLightning,
-  PiRows
-} from 'react-icons/pi';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PiArrowRight, PiRows, PiTrophy } from "react-icons/pi";
 
 export const metadata: Metadata = {
-  title: 'Simulator',
+  title: "Simulator",
   description:
-    'Deterministic American championship formats: a four-division league and a 51-team cup across CONCACAF and CONMEBOL.'
+    "Choose the American championship divisional leagues or 51-team knockout cup.",
 };
 
-const groups = [
+const formats = [
   {
-    title: 'American Championship (League)',
+    href: "/simulation/league/division-3",
+    icon: PiRows,
+    name: "Three-Division League",
+    tagline: "51 teams · A/B/C · 435 total matches",
     description:
-      'Standings-driven formats where every result shapes promotion, relegation and the championship bracket.',
-    formats: [
-      {
-        href: '/simulation/league/divisions',
-        icon: PiRows,
-        name: 'Four Division',
-        tagline: '51 teams · A–D · 300 league + 14 knockout matches',
-        description:
-          'Divisions A (13), B (13), C (13) and D (12) seeded by FIFA rank. Top two of Divisions B–D auto-promote and positions 3–6 play promotion playoffs; bottom two of A–C relegate. Division A positions 3–6 contest championship playoffs before the top two meet in the semi-finals.'
-      }
-    ]
+      "Divisions of 16, 16 and 19 play single round robins. Division A positions 1–6 advance directly and 7–10 playoff for two quarter-final places. Divisions B and C promote two automatically plus one playoff winner; bottom two demote and four more enter relegation playoffs.",
+    details: [
+      "411 round-robin matches",
+      "6 promotion + 9 relegation playoff matches",
+      "2 championship playoffs + 4 quarter-finals + 2 semi-finals + final",
+    ],
   },
   {
-    title: 'American Championship (Cup)',
+    href: "/simulation/league/division-4",
+    icon: PiRows,
+    name: "Four-Division League",
+    tagline: "51 teams · A/B/C/D · 326 total matches",
     description:
-      'Decisive knockout formats beginning with a seeded qualifying round.',
-    formats: [
-      {
-        href: '/simulation/cup',
-        icon: PiLightning,
-        name: 'American Cup',
-        tagline: '51 teams · 50 matches · qualifying + knockout',
-        description:
-          'Seeds 1–13 advance directly to the round of 32; seeds 14–51 play 19 qualifying ties. Winners join a seeded single-elimination bracket through the final.'
-      }
-    ]
-  }
+      "Divisions of 13, 13, 13 and 12 play single round robins. Top two promote automatically, positions 3–6 enter playoffs, bottom two demote, and four more enter relegation playoffs. Division A produces a four-team championship knockout.",
+    details: [
+      "300 round-robin matches",
+      "9 promotion + 12 relegation playoff matches",
+      "2 Division A playoffs + 2 semi-finals + final",
+    ],
+  },
+  {
+    href: "/simulation/cup",
+    icon: PiTrophy,
+    name: "Championship Cup",
+    tagline: "51 teams · qualifying + round of 32 · 50 matches",
+    description:
+      "Seeds 1–13 advance directly to the round of 32. Seeds 14–51 contest 19 qualifying ties, highest against lowest, before a seeded single-elimination bracket.",
+    details: [
+      "19 qualifying ties",
+      "16 round-of-32 ties",
+      "Single decisive neutral matches throughout",
+    ],
+  },
 ];
 
-export default function SimulationPage() {
+export default function SimulationHubPage() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-12">
-      <Link href="/" className="btn btn-ghost btn-sm -ml-2 mb-4">
-        <PiArrowLeft aria-hidden="true" /> Back to home
-      </Link>
+    <main className="mx-auto w-full max-w-7xl px-4 py-12">
       <p className="text-sm font-semibold tracking-[0.25em] uppercase">
-        Simulator
+        Simulation hub
       </p>
       <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">
-        Choose a championship format
+        Choose a championship format.
       </h1>
-      <p className="mt-4 max-w-2xl">
-        American championship formats across CONCACAF and CONMEBOL — 45
-        FIFA-ranked associations plus six estimated non-FIFA CONCACAF members,
-        all seeded by rank. Pick one and simulate round by round or all at
-        once.
+      <p className="mt-4 max-w-3xl opacity-75">
+        All formats use the same 51 associations and deterministic match engine.
+        Change the seed for a new sporting universe, simulate match by match, or
+        fast-forward the entire competition.
       </p>
-
-      <div className="mt-12 grid gap-12">
-        {groups.map((group) => (
-          <section key={group.title}>
-            <div className="border-base-300 border-b pb-4">
-              <h2 className="text-3xl font-black tracking-tight">
-                {group.title}
-              </h2>
-              <p className="mt-2 opacity-70">{group.description}</p>
+      <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        {formats.map((format) => (
+          <Link
+            key={format.href}
+            href={format.href}
+            className="group border-base-300 bg-base-100 hover:border-neutral rounded-3xl border p-6 transition-colors"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <format.icon className="h-10 w-10" aria-hidden="true" />
+              <PiArrowRight
+                className="h-5 w-5 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </div>
-            <div className="mt-5 grid gap-5 lg:grid-cols-3">
-              {group.formats.map((format) => (
-                <Link
-                  key={format.href}
-                  href={format.href}
-                  className="group border-base-300 bg-base-100 hover:shadow-md rounded-2xl border p-4 transition"
-                >
-                  <format.icon className="h-8 w-8" aria-hidden="true" />
-                  <h3 className="mt-3 text-xl font-black">{format.name}</h3>
-                  <p className="mt-1 text-xs font-semibold">{format.tagline}</p>
-                  <p className="mt-3 line-clamp-3 text-sm">
-                    {format.description}
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">
-                    Open simulator{' '}
-                    <PiArrowRight
-                      className="transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </Link>
+            <h2 className="mt-5 text-2xl font-black">{format.name}</h2>
+            <p className="mt-1 text-sm font-semibold opacity-70">
+              {format.tagline}
+            </p>
+            <p className="mt-4 text-sm opacity-75">{format.description}</p>
+            <ul className="mt-5 grid gap-2 text-sm">
+              {format.details.map((detail) => (
+                <li key={detail} className="flex items-center gap-2">
+                  <span className="bg-neutral h-1.5 w-1.5 rounded-full" />
+                  {detail}
+                </li>
               ))}
-            </div>
-          </section>
+            </ul>
+          </Link>
         ))}
       </div>
     </main>

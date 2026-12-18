@@ -6,8 +6,9 @@ mirrored into `packages/landing/src/data/`.
 
 ## Data
 
-- `csv/american_teams.csv` + `json/american_teams.json` — 45 CONCACAF + CONMEBOL
-  associations sorted by FIFA rank (snapshot 2026-11-18); JSON mirrors to
+- `csv/american_teams.csv` + `json/american_teams.json` — 51 CONCACAF + CONMEBOL
+  associations sorted by rank (snapshot 2026-11-18), including six clearly
+  marked estimated non-FIFA CONCACAF associations; JSON mirrors to
   `packages/landing/src/data/` via `sync-data.mjs`.
 - `packages/simulation/src/american-rankings.ts` — generated engine data
   (`AMERICAN_TEAMS`, `AMERICAN_TEAM_COUNT`); do not hand-edit.

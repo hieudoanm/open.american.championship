@@ -1,46 +1,52 @@
-id,fifaTeamId,name,countryCode,confederation,fifaRank,previousRank,totalPoints,ratedMatches,flagUrl
-fifa-43922,43922,Argentina,ARG,CONMEBOL,2,2,1966.128952,73,https://api.fifa.com/api/v3/picture/flags-sq-2/ARG
-fifa-43924,43924,Brazil,BRA,CONMEBOL,6,7,1800.910997,65,https://api.fifa.com/api/v3/picture/flags-sq-2/BRA
-fifa-43926,43926,Colombia,COL,CONMEBOL,10,10,1735.895635,67,https://api.fifa.com/api/v3/picture/flags-sq-2/COL
-fifa-43911,43911,Mexico,MEX,CONCACAF,13,13,1723.64359,94,https://api.fifa.com/api/v3/picture/flags-sq-2/MEX
-fifa-43921,43921,USA,USA,CONCACAF,16,16,1713.557549,86,https://api.fifa.com/api/v3/picture/flags-sq-2/USA
-fifa-43930,43930,Uruguay,URU,CONMEBOL,20,20,1644.480092,60,https://api.fifa.com/api/v3/picture/flags-sq-2/URU
-fifa-43927,43927,Ecuador,ECU,CONMEBOL,24,24,1593.34389,68,https://api.fifa.com/api/v3/picture/flags-sq-2/ECU
-fifa-43899,43899,Canada,CAN,CONCACAF,25,25,1586.121912,72,https://api.fifa.com/api/v3/picture/flags-sq-2/CAN
-fifa-43928,43928,Paraguay,PAR,CONMEBOL,31,31,1559.891302,58,https://api.fifa.com/api/v3/picture/flags-sq-2/PAR
-fifa-43914,43914,Panama,PAN,CONCACAF,45,45,1481.67712,76,https://api.fifa.com/api/v3/picture/flags-sq-2/PAN
-fifa-43931,43931,Venezuela,VEN,CONMEBOL,50,50,1461.584188,56,https://api.fifa.com/api/v3/picture/flags-sq-2/VEN
-fifa-43925,43925,Chile,CHI,CONMEBOL,51,51,1458.869509,59,https://api.fifa.com/api/v3/picture/flags-sq-2/CHI
-fifa-43929,43929,Peru,PER,CONMEBOL,52,52,1454.734884,58,https://api.fifa.com/api/v3/picture/flags-sq-2/PER
-fifa-43901,43901,Costa Rica,CRC,CONCACAF,55,55,1439.996345,67,https://api.fifa.com/api/v3/picture/flags-sq-2/CRC
-fifa-43910,43910,Jamaica,JAM,CONCACAF,67,67,1376.807044,73,https://api.fifa.com/api/v3/picture/flags-sq-2/JAM
-fifa-43909,43909,Honduras,HON,CONCACAF,68,68,1373.071656,66,https://api.fifa.com/api/v3/picture/flags-sq-2/HON
-fifa-43923,43923,Bolivia,BOL,CONMEBOL,79,79,1315.800218,57,https://api.fifa.com/api/v3/picture/flags-sq-2/BOL
-fifa-1895293,1895293,Curaçao,CUW,CONCACAF,81,81,1300.268874,45,https://api.fifa.com/api/v3/picture/flags-sq-2/CUW
-fifa-43908,43908,Haiti,HAI,CONCACAF,86,86,1272.823108,45,https://api.fifa.com/api/v3/picture/flags-sq-2/HAI
-fifa-43906,43906,Guatemala,GUA,CONCACAF,97,97,1234.287488,60,https://api.fifa.com/api/v3/picture/flags-sq-2/GUA
-fifa-43904,43904,El Salvador,SLV,CONCACAF,101,101,1212.398147,57,https://api.fifa.com/api/v3/picture/flags-sq-2/SLV
-fifa-43920,43920,Trinidad and Tobago,TRI,CONCACAF,104,104,1201.625029,54,https://api.fifa.com/api/v3/picture/flags-sq-2/TRI
-fifa-43919,43919,Suriname,SUR,CONCACAF,128,128,1137.701314,34,https://api.fifa.com/api/v3/picture/flags-sq-2/SUR
-fifa-43913,43913,Nicaragua,NCA,CONCACAF,132,132,1108.333264,46,https://api.fifa.com/api/v3/picture/flags-sq-2/NCA
-fifa-43903,43903,Dominican Republic,DOM,CONCACAF,136,136,1095.486605,39,https://api.fifa.com/api/v3/picture/flags-sq-2/DOM
-fifa-43907,43907,Guyana,GUY,CONCACAF,140,140,1082.671119,36,https://api.fifa.com/api/v3/picture/flags-sq-2/GUY
-fifa-43916,43916,St. Kitts and Nevis,SKN,CONCACAF,154,154,1032.865686,28,https://api.fifa.com/api/v3/picture/flags-sq-2/SKN
-fifa-43915,43915,Puerto Rico,PUR,CONCACAF,155,155,1031.430883,33,https://api.fifa.com/api/v3/picture/flags-sq-2/PUR
-fifa-43902,43902,Cuba,CUB,CONCACAF,162,162,997.75211,36,https://api.fifa.com/api/v3/picture/flags-sq-2/CUB
-fifa-43917,43917,St. Lucia,LCA,CONCACAF,163,163,989.801646,23,https://api.fifa.com/api/v3/picture/flags-sq-2/LCA
-fifa-1882218,1882218,Antigua and Barbuda,ATG,CONCACAF,164,164,989.768724,28,https://api.fifa.com/api/v3/picture/flags-sq-2/ATG
-fifa-43918,43918,St. Vincent / Grenadines,VIN,CONCACAF,165,165,981.326873,30,https://api.fifa.com/api/v3/picture/flags-sq-2/VIN
-fifa-43905,43905,Grenada,GRN,CONCACAF,168,168,968.964556,34,https://api.fifa.com/api/v3/picture/flags-sq-2/GRN
-fifa-43898,43898,Bermuda,BER,CONCACAF,171,171,944.134648,35,https://api.fifa.com/api/v3/picture/flags-sq-2/BER
-fifa-43896,43896,Barbados,BRB,CONCACAF,174,174,927.719656,30,https://api.fifa.com/api/v3/picture/flags-sq-2/BRB
-fifa-20009,20009,Montserrat,MSR,CONCACAF,175,175,921.594655,26,https://api.fifa.com/api/v3/picture/flags-sq-2/MSR
-fifa-44011,44011,Belize,BLZ,CONCACAF,181,181,893.943976,24,https://api.fifa.com/api/v3/picture/flags-sq-2/BLZ
-fifa-43894,43894,Aruba,ARU,CONCACAF,183,183,889.529115,25,https://api.fifa.com/api/v3/picture/flags-sq-2/ARU
-fifa-43997,43997,Dominica,DMA,CONCACAF,184,184,885.976147,32,https://api.fifa.com/api/v3/picture/flags-sq-2/DMA
-fifa-43900,43900,Cayman Islands,CAY,CONCACAF,201,201,824.998029,28,https://api.fifa.com/api/v3/picture/flags-sq-2/CAY
-fifa-20011,20011,Turks and Caicos Islands,TCA,CONCACAF,204,204,806.262316,16,https://api.fifa.com/api/v3/picture/flags-sq-2/TCA
-fifa-1881967,1881967,US Virgin Islands,VIR,CONCACAF,206,206,794.748453,17,https://api.fifa.com/api/v3/picture/flags-sq-2/VIR
-fifa-43895,43895,Bahamas,BAH,CONCACAF,208,208,771.83203,25,https://api.fifa.com/api/v3/picture/flags-sq-2/BAH
-fifa-20004,20004,British Virgin Islands,VGB,CONCACAF,209,209,752.750029,28,https://api.fifa.com/api/v3/picture/flags-sq-2/VGB
-fifa-20002,20002,Anguilla,AIA,CONCACAF,210,210,736.666021,23,https://api.fifa.com/api/v3/picture/flags-sq-2/AIA
+id,fifaTeamId,name,countryCode,confederation,fifaRank,previousRank,totalPoints,ratedMatches,flagUrl,rankingType
+fifa-43922,43922,Argentina,ARG,CONMEBOL,2,2,1966.128952,73,https://api.fifa.com/api/v3/picture/flags-sq-2/ARG,FIFA
+fifa-43924,43924,Brazil,BRA,CONMEBOL,6,7,1800.910997,65,https://api.fifa.com/api/v3/picture/flags-sq-2/BRA,FIFA
+fifa-43926,43926,Colombia,COL,CONMEBOL,10,10,1735.895635,67,https://api.fifa.com/api/v3/picture/flags-sq-2/COL,FIFA
+fifa-43911,43911,Mexico,MEX,CONCACAF,13,13,1723.64359,94,https://api.fifa.com/api/v3/picture/flags-sq-2/MEX,FIFA
+fifa-43921,43921,USA,USA,CONCACAF,16,16,1713.557549,86,https://api.fifa.com/api/v3/picture/flags-sq-2/USA,FIFA
+fifa-43930,43930,Uruguay,URU,CONMEBOL,20,20,1644.480092,60,https://api.fifa.com/api/v3/picture/flags-sq-2/URU,FIFA
+fifa-43927,43927,Ecuador,ECU,CONMEBOL,24,24,1593.34389,68,https://api.fifa.com/api/v3/picture/flags-sq-2/ECU,FIFA
+fifa-43899,43899,Canada,CAN,CONCACAF,25,25,1586.121912,72,https://api.fifa.com/api/v3/picture/flags-sq-2/CAN,FIFA
+fifa-43928,43928,Paraguay,PAR,CONMEBOL,31,31,1559.891302,58,https://api.fifa.com/api/v3/picture/flags-sq-2/PAR,FIFA
+fifa-43914,43914,Panama,PAN,CONCACAF,45,45,1481.67712,76,https://api.fifa.com/api/v3/picture/flags-sq-2/PAN,FIFA
+fifa-43931,43931,Venezuela,VEN,CONMEBOL,50,50,1461.584188,56,https://api.fifa.com/api/v3/picture/flags-sq-2/VEN,FIFA
+fifa-43925,43925,Chile,CHI,CONMEBOL,51,51,1458.869509,59,https://api.fifa.com/api/v3/picture/flags-sq-2/CHI,FIFA
+fifa-43929,43929,Peru,PER,CONMEBOL,52,52,1454.734884,58,https://api.fifa.com/api/v3/picture/flags-sq-2/PER,FIFA
+fifa-43901,43901,Costa Rica,CRC,CONCACAF,55,55,1439.996345,67,https://api.fifa.com/api/v3/picture/flags-sq-2/CRC,FIFA
+fifa-43910,43910,Jamaica,JAM,CONCACAF,67,67,1376.807044,73,https://api.fifa.com/api/v3/picture/flags-sq-2/JAM,FIFA
+fifa-43909,43909,Honduras,HON,CONCACAF,68,68,1373.071656,66,https://api.fifa.com/api/v3/picture/flags-sq-2/HON,FIFA
+fifa-43923,43923,Bolivia,BOL,CONMEBOL,79,79,1315.800218,57,https://api.fifa.com/api/v3/picture/flags-sq-2/BOL,FIFA
+fifa-1895293,1895293,Curaçao,CUW,CONCACAF,81,81,1300.268874,45,https://api.fifa.com/api/v3/picture/flags-sq-2/CUW,FIFA
+fifa-43908,43908,Haiti,HAI,CONCACAF,86,86,1272.823108,45,https://api.fifa.com/api/v3/picture/flags-sq-2/HAI,FIFA
+fifa-43906,43906,Guatemala,GUA,CONCACAF,97,97,1234.287488,60,https://api.fifa.com/api/v3/picture/flags-sq-2/GUA,FIFA
+fifa-43904,43904,El Salvador,SLV,CONCACAF,101,101,1212.398147,57,https://api.fifa.com/api/v3/picture/flags-sq-2/SLV,FIFA
+fifa-43920,43920,Trinidad and Tobago,TRI,CONCACAF,104,104,1201.625029,54,https://api.fifa.com/api/v3/picture/flags-sq-2/TRI,FIFA
+fifa-43919,43919,Suriname,SUR,CONCACAF,128,128,1137.701314,34,https://api.fifa.com/api/v3/picture/flags-sq-2/SUR,FIFA
+concacaf-mtq,concacaf-mtq,Martinique,MTQ,CONCACAF,129.5,129.5,1130.0,0,,ESTIMATED
+fifa-43913,43913,Nicaragua,NCA,CONCACAF,132,132,1108.333264,46,https://api.fifa.com/api/v3/picture/flags-sq-2/NCA,FIFA
+concacaf-glp,concacaf-glp,Guadeloupe,GLP,CONCACAF,133.5,133.5,1095.0,0,,ESTIMATED
+fifa-43903,43903,Dominican Republic,DOM,CONCACAF,136,136,1095.486605,39,https://api.fifa.com/api/v3/picture/flags-sq-2/DOM,FIFA
+fifa-43907,43907,Guyana,GUY,CONCACAF,140,140,1082.671119,36,https://api.fifa.com/api/v3/picture/flags-sq-2/GUY,FIFA
+fifa-43916,43916,St. Kitts and Nevis,SKN,CONCACAF,154,154,1032.865686,28,https://api.fifa.com/api/v3/picture/flags-sq-2/SKN,FIFA
+fifa-43915,43915,Puerto Rico,PUR,CONCACAF,155,155,1031.430883,33,https://api.fifa.com/api/v3/picture/flags-sq-2/PUR,FIFA
+concacaf-guf,concacaf-guf,French Guiana,GUF,CONCACAF,161.5,161.5,990.0,0,,ESTIMATED
+fifa-43902,43902,Cuba,CUB,CONCACAF,162,162,997.75211,36,https://api.fifa.com/api/v3/picture/flags-sq-2/CUB,FIFA
+fifa-43917,43917,St. Lucia,LCA,CONCACAF,163,163,989.801646,23,https://api.fifa.com/api/v3/picture/flags-sq-2/LCA,FIFA
+fifa-1882218,1882218,Antigua and Barbuda,ATG,CONCACAF,164,164,989.768724,28,https://api.fifa.com/api/v3/picture/flags-sq-2/ATG,FIFA
+fifa-43918,43918,St. Vincent / Grenadines,VIN,CONCACAF,165,165,981.326873,30,https://api.fifa.com/api/v3/picture/flags-sq-2/VIN,FIFA
+fifa-43905,43905,Grenada,GRN,CONCACAF,168,168,968.964556,34,https://api.fifa.com/api/v3/picture/flags-sq-2/GRN,FIFA
+fifa-43898,43898,Bermuda,BER,CONCACAF,171,171,944.134648,35,https://api.fifa.com/api/v3/picture/flags-sq-2/BER,FIFA
+concacaf-sma,concacaf-sma,Sint Maarten,SMA,CONCACAF,172.1,172.1,940.0,0,,ESTIMATED
+concacaf-smn,concacaf-smn,Saint Martin,SMN,CONCACAF,172.2,172.2,935.0,0,,ESTIMATED
+concacaf-bon,concacaf-bon,Bonaire,BON,CONCACAF,172.3,172.3,930.0,0,,ESTIMATED
+fifa-43896,43896,Barbados,BRB,CONCACAF,174,174,927.719656,30,https://api.fifa.com/api/v3/picture/flags-sq-2/BRB,FIFA
+fifa-20009,20009,Montserrat,MSR,CONCACAF,175,175,921.594655,26,https://api.fifa.com/api/v3/picture/flags-sq-2/MSR,FIFA
+fifa-44011,44011,Belize,BLZ,CONCACAF,181,181,893.943976,24,https://api.fifa.com/api/v3/picture/flags-sq-2/BLZ,FIFA
+fifa-43894,43894,Aruba,ARU,CONCACAF,183,183,889.529115,25,https://api.fifa.com/api/v3/picture/flags-sq-2/ARU,FIFA
+fifa-43997,43997,Dominica,DMA,CONCACAF,184,184,885.976147,32,https://api.fifa.com/api/v3/picture/flags-sq-2/DMA,FIFA
+fifa-43900,43900,Cayman Islands,CAY,CONCACAF,201,201,824.998029,28,https://api.fifa.com/api/v3/picture/flags-sq-2/CAY,FIFA
+fifa-20011,20011,Turks and Caicos Islands,TCA,CONCACAF,204,204,806.262316,16,https://api.fifa.com/api/v3/picture/flags-sq-2/TCA,FIFA
+fifa-1881967,1881967,US Virgin Islands,VIR,CONCACAF,206,206,794.748453,17,https://api.fifa.com/api/v3/picture/flags-sq-2/VIR,FIFA
+fifa-43895,43895,Bahamas,BAH,CONCACAF,208,208,771.83203,25,https://api.fifa.com/api/v3/picture/flags-sq-2/BAH,FIFA
+fifa-20004,20004,British Virgin Islands,VGB,CONCACAF,209,209,752.750029,28,https://api.fifa.com/api/v3/picture/flags-sq-2/VGB,FIFA
+fifa-20002,20002,Anguilla,AIA,CONCACAF,210,210,736.666021,23,https://api.fifa.com/api/v3/picture/flags-sq-2/AIA,FIFA

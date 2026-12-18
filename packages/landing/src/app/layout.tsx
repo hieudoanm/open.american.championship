@@ -1,16 +1,16 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import type { ReactNode } from 'react';
-import { PiGithubLogo } from 'react-icons/pi';
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { PiGithubLogo } from "react-icons/pi";
 import {
   BASE_PATH,
   GITHUB_URL,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
-  SITE_URL
-} from '@/lib/seo';
-import './globals.css';
+  SITE_URL,
+} from "@/lib/seo";
+import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -18,28 +18,28 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: `%s — ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   keywords: [
-    'American',
-    'CONCACAF',
-    'CONMEBOL',
-    'football',
-    'soccer',
-    'championship',
-    'simulator',
-    'FIFA rankings'
+    "American",
+    "CONCACAF",
+    "CONMEBOL",
+    "football",
+    "soccer",
+    "championship",
+    "simulator",
+    "FIFA rankings",
   ],
-  authors: [{ name: 'hieudoanm', url: 'https://hieudoanm.github.io' }],
-  creator: 'hieudoanm',
-  publisher: 'hieudoanm',
+  authors: [{ name: "hieudoanm", url: "https://hieudoanm.github.io" }],
+  creator: "hieudoanm",
+  publisher: "hieudoanm",
   alternates: { canonical: SITE_URL },
   openGraph: {
     siteName: SITE_NAME,
-    type: 'website',
-    locale: 'en_US',
+    type: "website",
+    locale: "en_US",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: SITE_URL
+    url: SITE_URL,
   },
-  icons: { icon: [{ url: `${BASE_PATH}/favicon.svg`, type: 'image/svg+xml' }] }
+  icons: { icon: [{ url: `${BASE_PATH}/favicon.svg`, type: "image/svg+xml" }] },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -85,7 +85,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 text-sm sm:flex-row sm:items-center sm:justify-between">
             <p>{SITE_NAME} — deterministic American football simulations.</p>
             <p>
-              Rankings snapshot: FIFA men’s world ranking (sync pending).
+              Rankings snapshot: FIFA men’s world ranking, 18 November 2026; six
+              non-FIFA CONCACAF associations use marked estimates.
             </p>
           </div>
         </footer>

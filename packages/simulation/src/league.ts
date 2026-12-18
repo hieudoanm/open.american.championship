@@ -12,20 +12,20 @@ const DEFAULT_LEAGUE_NAME = 'American Championship League';
 /** Circle-method round robin. Odd team counts produce one bye per round. */
 export const roundRobinSchedule = (
   teamIds: readonly string[]
-): Array<{ pairings: Array<[string, string]>; byeTeamId: string | null }> => {
+): { pairings: [string, string][]; byeTeamId: string | null }[] => {
   const teams = [...teamIds];
   const hasBye = teams.length % 2 === 1;
   if (hasBye) teams.push('__bye__');
   const size = teams.length;
   const rounds = size - 1;
   const half = size / 2;
-  const schedule: Array<{
-    pairings: Array<[string, string]>;
+  const schedule: {
+    pairings: [string, string][];
     byeTeamId: string | null;
-  }> = [];
+  }[] = [];
 
   for (let round = 0; round < rounds; round += 1) {
-    const pairings: Array<[string, string]> = [];
+    const pairings: [string, string][] = [];
     let byeTeamId: string | null = null;
     for (let i = 0; i < half; i += 1) {
       const a = teams[i];
@@ -47,18 +47,20 @@ export const createLeague = (
 ): LeagueTournament => {
   const ordered = [...teams].sort((a, b) => a.fifaRank - b.fifaRank);
   const schedule = roundRobinSchedule(ordered.map((t) => t.id));
-  const rounds: LeagueRound[] = schedule.map(({ pairings, byeTeamId }, index) => ({
-    number: index + 1,
-    byeTeamId,
-    matches: pairings.map(([firstTeamId, secondTeamId], matchIndex) => ({
-      id: `r${index + 1}-m${matchIndex + 1}`,
-      round: index + 1,
-      firstTeamId,
-      secondTeamId,
-      firstGoals: null,
-      secondGoals: null
-    }))
-  }));
+  const rounds: LeagueRound[] = schedule.map(
+    ({ pairings, byeTeamId }, index) => ({
+      number: index + 1,
+      byeTeamId,
+      matches: pairings.map(([firstTeamId, secondTeamId], matchIndex) => ({
+        id: `r${index + 1}-m${matchIndex + 1}`,
+        round: index + 1,
+        firstTeamId,
+        secondTeamId,
+        firstGoals: null,
+        secondGoals: null
+      }))
+    })
+  );
   return {
     format: 'ROUND_ROBIN_LEAGUE',
     id: `league-${seed}`,
@@ -109,7 +111,9 @@ export const simulateLeagueMatch = (
           ? {
               ...m,
               firstGoals: score.firstGoals,
-              secondGoals: score.secondGoals
+              secondGoals: score.secondGoals,
+              expectedGoalsFirst: score.expectedGoalsFirst,
+              expectedGoalsSecond: score.expectedGoalsSecond
             }
           : m
       )
@@ -146,6 +150,10 @@ const standingsFor = (tournament: LeagueTournament): LeagueStandingRow[] => {
       rank: 0,
       teamId: team.id,
       teamName: team.name,
+      countryCode: team.countryCode,
+      confederation: team.confederation,
+      fifaRank: team.fifaRank,
+      rankingType: team.rankingType,
       played: 0,
       won: 0,
       drawn: 0,
@@ -173,6 +181,8 @@ const standingsFor = (tournament: LeagueTournament): LeagueStandingRow[] => {
       first.goalsAgainst += match.secondGoals;
       second.goalsFor += match.secondGoals;
       second.goalsAgainst += match.firstGoals;
+      first.goalDifference = first.goalsFor - first.goalsAgainst;
+      second.goalDifference = second.goalsFor - second.goalsAgainst;
       if (match.firstGoals > match.secondGoals) {
         first.won += 1;
         first.points += 3;
@@ -217,14 +227,29 @@ export const leagueChampion = (
   return top ? teamById(tournament, top.teamId) : null;
 };
 
-export const leagueInfo = (tournament: LeagueTournament) => ({
-  format: tournament.format,
-  teamCount: tournament.teams.length,
-  roundCount: tournament.rounds.length,
-  matchCount: tournament.rounds.reduce((n, r) => n + r.matches.length, 0),
-  playedCount: tournament.rounds.reduce(
-    (sum, round) =>
-      sum + round.matches.filter((m) => m.firstGoals !== null).length,
+export const leagueInfo = (tournament: LeagueTournament) => {
+  const matchCount = tournament.rounds.reduce(
+    (count, round) => count + round.matches.length,
     0
-  )
-});
+  );
+  const playedCount = tournament.rounds.reduce(
+    (sum, round) =>
+      sum + round.matches.filter((match) => match.firstGoals !== null).length,
+    0
+  );
+  const complete = playedCount === matchCount;
+  return {
+    format: tournament.format,
+    teamCount: tournament.teams.length,
+    roundCount: tournament.rounds.length,
+    matchCount,
+    playedCount,
+    matchesPlayed: playedCount,
+    matchesTotal: matchCount,
+    roundsTotal: tournament.rounds.length,
+    complete,
+    championTeamId: complete
+      ? leagueStandings(tournament)[0]?.teamId
+      : undefined
+  };
+};

@@ -1,13 +1,13 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
-@plugin 'daisyui' {
+@plugin "daisyui" {
   themes: american-light --default;
 }
 
-@plugin 'daisyui/theme' {
-  name: 'american-light';
+@plugin "daisyui/theme" {
+  name: "american-light";
   default: true;
-  color-scheme: 'light';
+  color-scheme: "light";
   --color-base-100: oklch(1 0 0);
   --color-base-200: oklch(0.97 0 0);
   --color-base-300: oklch(0.91 0 0);
@@ -45,7 +45,7 @@ html {
     system-ui,
     -apple-system,
     BlinkMacSystemFont,
-    'Segoe UI',
+    "Segoe UI",
     sans-serif;
 }
 
