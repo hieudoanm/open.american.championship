@@ -4,12 +4,16 @@ uv Python project producing the American (CONCACAF + CONMEBOL) team
 snapshot consumed by `packages/simulation` (generated `*-rankings.ts`) and
 mirrored into `packages/landing/src/data/`.
 
-## Status
+## Data
 
-Stub — `sync_american.py` currently writes an empty `american_teams.json`.
-Implement by mirroring `open.asian.championship/packages/data/sync_asian.py`,
-filtering the sibling `open.fifa.world.cup` FIFA ranking snapshot to the
-American confederations.
+- `csv/american_teams.csv` + `json/american_teams.json` — 45 CONCACAF + CONMEBOL
+  associations sorted by FIFA rank (snapshot 2026-11-18); JSON mirrors to
+  `packages/landing/src/data/` via `sync-data.mjs`.
+- `packages/simulation/src/american-rankings.ts` — generated engine data
+  (`AMERICAN_TEAMS`, `AMERICAN_TEAM_COUNT`); do not hand-edit.
+
+`sync_american.py` parses the sibling `open.fifa.world.cup` ranking snapshot;
+override with `FIFA_RANKINGS_TS=/path/to/rankings.ts`.
 
 ```bash
 pnpm rankings:sync   # from repo root

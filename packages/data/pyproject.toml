@@ -1,6 +1,5 @@
 [project]
 name = "open-american-championship-data"
 version = "0.1.0"
-description = "American championship ranking data sync (FIFA world ranking snapshot)"
-requires-python = ">=3.13"
+requires-python = "==3.15.3"
 dependencies = []

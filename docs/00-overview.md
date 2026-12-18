@@ -7,10 +7,11 @@ framework-free TypeScript engine, and a static Next.js site.
 
 ## Field
 
-Tournament formats will cover the American confederations (CONCACAF and
-CONMEBOL member associations) once the `packages/data` sync pipeline lands.
+The field is the 45 CONCACAF + CONMEBOL member associations from the frozen
+FIFA world-ranking snapshot (2026-11-18), synced by `packages/data`.
 
 ## Status
 
-Scaffold: workspace, engine shell (deterministic RNG + Poisson match
-simulation + round-robin league), landing shell, and data package stub.
+Scaffold: workspace, engine (deterministic RNG + Poisson match simulation +
+round-robin league), 45-team ranking snapshot, landing shell. Tournament
+formats land next.
