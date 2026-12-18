@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "rangeStrategy": "pin",
+  "packageRules": [
+    {
+      "description": "rxing (=0.9.4, latest) hard-pins image =0.25.8; unblock when rxing relaxes",
+      "matchDepNames": ["image"],
+      "allowedVersions": "<0.25.9"
+    }
+  ]
+}
