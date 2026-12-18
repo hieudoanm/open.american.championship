@@ -6,9 +6,9 @@
   "license": "MIT",
   "packageManager": "pnpm@12.28.0",
   "scripts": {
-    "dev": "next dev",
+    "dev": "pnpm run sync:data && next dev",
     "predev": "pnpm --filter @open.american.championship/simulation build",
-    "build": "next build",
+    "build": "pnpm run sync:data && next build",
     "prebuild": "pnpm --filter @open.american.championship/simulation build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -16,7 +16,10 @@
     "test": "vitest run --passWithNoTests",
     "pretest": "pnpm --filter @open.american.championship/simulation build",
     "test:coverage": "vitest run --coverage --passWithNoTests",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "sync:data": "node scripts/sync-data.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@open.american.championship/simulation": "workspace:*",
