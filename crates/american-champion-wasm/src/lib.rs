@@ -22,6 +22,12 @@ fn engine_error<T>(result: Result<T, String>) -> Result<T, JsValue> {
     result.map_err(|error| JsValue::from_str(&error))
 }
 
+#[cfg(all(target_arch = "wasm32", wasm_bindgen_unstable_test_coverage))]
+#[unsafe(no_mangle)]
+pub extern "C" fn __american_champion_wasm_coverage_runtime() -> bool {
+    minicov::coverage_enabled()
+}
+
 fn variance_or_default(variance: Option<f64>) -> f64 {
     variance.unwrap_or(core::DEFAULT_MATCH_VARIANCE)
 }

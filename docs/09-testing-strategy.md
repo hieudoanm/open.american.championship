@@ -10,6 +10,13 @@ Coverage areas:
 - Full cup/four-division/three-division runs: exact match counts, status,
   champions, movement counts, and stable serialized-output fingerprints.
 - Error behavior for wrong team counts and unknown match/division ids.
+- Stepwise simulation, already-played/no-op behavior, incomplete knockouts,
+  corrupted references, movement before knockout completion, labels, base36,
+  rating bounds, and deterministic extra-time/penalty branches.
+
+The core integration suite has 15 tests. `./scripts/test-rust-coverage.sh`
+runs `cargo llvm-cov` with an 80% line-coverage floor for
+`american-champion-core`.
 
 The serialized fingerprints were generated after verifying byte-level data
 parity with the TypeScript engine for all three completed default tournaments.
@@ -17,7 +24,15 @@ parity with the TypeScript engine for all three completed default tournaments.
 that the generated Node WASM artifact produces the same champions, bracket
 sizes, plain-object round maps, null fields, and movement outputs.
 
-## TypeScript engine (vitest, `packages/simulation/tests/engine.test.ts`)
+`crates/american-champion-wasm/tests/wasm_api.rs` has seven
+`wasm-bindgen-test` integration tests covering primitive exports, constants,
+serialization errors, generic leagues, cup rounds, both divisional formats,
+whole-tournament wrappers, movement APIs, and error propagation. WASM coverage
+uses pinned `nightly-2025-06-01` because its LLVM 20 profiling format matches
+the `minicov` runtime required by `wasm-bindgen-test` 0.3.80. The coverage
+script enforces an 80% line-coverage floor for `american-champion-wasm`.
+
+## TypeScript engine (vitest, `packages/simulation/tests/`)
 
 Coverage areas:
 
@@ -41,6 +56,14 @@ Coverage areas:
   deterministic full run to champion.
 - **Data**: `AMERICAN_TEAM_COUNT = 51`, rank ordering, ESTIMATED
   marking.
+- **Edge cases**: deterministic pick bounds, zero variance, explicit
+  extra-time/penalty vectors, unknown ids, invalid team counts, no-op repeated
+  matches, incomplete knockouts, empty leagues, and zero-goal cup info.
+
+The TypeScript suite has 32 tests across two files. `pnpm test:coverage`
+uses v8 coverage and enforces 80% statement, branch, function, and line
+thresholds for `packages/simulation/src`; the generated ranking snapshot is
+excluded.
 
 ## Landing
 

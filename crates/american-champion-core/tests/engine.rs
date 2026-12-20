@@ -334,3 +334,332 @@ fn invalid_inputs_return_errors_instead_of_panicking() {
     assert!(core::simulate_three_division_knockout_match(&three, "missing", 0.35).is_err());
     assert!(core::three_division_movement(&three, core::DivisionId::D).is_err());
 }
+
+fn test_team(id: &str, fifa_rank: f64, total_points: f64) -> core::AmericanTeam {
+    core::AmericanTeam {
+        id: id.to_string(),
+        fifa_team_id: id.to_string(),
+        name: id.to_uppercase(),
+        country_code: id.to_uppercase(),
+        confederation: core::Confederation::CONMEBOL,
+        fifa_rank,
+        previous_rank: fifa_rank,
+        total_points,
+        rated_matches: 10,
+        flag_url: String::new(),
+        ranking_type: core::RankingType::FIFA,
+    }
+}
+
+fn test_teams() -> Vec<core::AmericanTeam> {
+    vec![
+        test_team("bra", 5.0, 1700.0),
+        test_team("arg", 3.0, 1800.0),
+        test_team("uru", 11.0, 1600.0),
+        test_team("col", 13.0, 1550.0),
+    ]
+}
+
+#[test]
+fn labels_base36_and_rating_bounds_are_covered() {
+    for (round, label) in [
+        (core::CupRound::Qualifying, "Qualifying round"),
+        (core::CupRound::RoundOf32, "Round of 32"),
+        (core::CupRound::RoundOf16, "Round of 16"),
+        (core::CupRound::QuarterFinals, "Quarter-finals"),
+        (core::CupRound::SemiFinals, "Semi-finals"),
+        (core::CupRound::Final, "Final"),
+    ] {
+        assert_eq!(core::american_cup_round_label(round), label);
+    }
+    for (stage, label) in [
+        (
+            core::LeagueKnockoutStage::PromotionPlayoff,
+            "Promotion playoffs",
+        ),
+        (
+            core::LeagueKnockoutStage::ChampionshipPlayoff,
+            "Championship playoffs",
+        ),
+        (
+            core::LeagueKnockoutStage::RelegationPlayoff,
+            "Relegation playoffs",
+        ),
+        (core::LeagueKnockoutStage::QuarterFinals, "Quarter-finals"),
+        (core::LeagueKnockoutStage::SemiFinals, "Semi-finals"),
+        (core::LeagueKnockoutStage::Final, "Final"),
+    ] {
+        assert_eq!(core::league_knockout_stage_label(stage), label);
+        assert_eq!(core::three_division_knockout_stage_label(stage), label);
+    }
+
+    assert_eq!(core::base36(0), "0");
+    assert_eq!(core::base36(35), "z");
+    assert_eq!(core::base36(36), "10");
+
+    let low = core::ratings_for(&test_team("low", 300.0, -5_000.0));
+    assert_eq!(low.overall, 52.0);
+    let high = core::ratings_for(&test_team("high", -20.0, 20_000.0));
+    assert_eq!(high.overall, 97.0);
+    for ratings in [low, high] {
+        assert!((48.0..=99.0).contains(&ratings.attack));
+        assert!((48.0..=99.0).contains(&ratings.defense));
+        assert!((48.0..=99.0).contains(&ratings.goalkeeper));
+    }
+}
+
+#[test]
+fn generic_league_stepwise_and_edge_paths() {
+    let league = core::create_league(&test_teams(), "edge-league", Some("Edge League"));
+    assert_eq!(league.name, "Edge League");
+    assert!(core::simulate_league_match(&league, "missing", 0.2).is_err());
+    assert!(core::simulate_league_round(&league, 99, 0.2).is_err());
+    assert!(core::league_champion(&league).is_none());
+
+    let first_match_id = league.rounds[0].matches[0].id.clone();
+    let played = core::simulate_league_match(&league, &first_match_id, 0.2).unwrap();
+    assert_ne!(played, league);
+    let repeated = core::simulate_league_match(&played, &first_match_id, 0.2).unwrap();
+    assert_eq!(repeated, played);
+
+    let round_done = core::simulate_league_round(&league, 1, 0.2).unwrap();
+    assert!(
+        round_done.rounds[0]
+            .matches
+            .iter()
+            .all(|match_| match_.first_goals.is_some())
+    );
+    assert_eq!(core::league_info(&round_done).played_count, 2);
+
+    let mut corrupted = league.clone();
+    corrupted.rounds[0].matches[0].first_team_id = "missing-team".to_string();
+    assert!(core::simulate_league_match(&corrupted, &first_match_id, 0.2).is_err());
+
+    let empty = core::create_league(&[], "empty", None);
+    assert!(empty.rounds.is_empty());
+    assert!(core::league_champion(&empty).is_none());
+
+    let even_schedule = core::round_robin_schedule(&[
+        "a".to_string(),
+        "b".to_string(),
+        "c".to_string(),
+        "d".to_string(),
+    ]);
+    assert_eq!(even_schedule.len(), 3);
+    assert!(
+        even_schedule
+            .iter()
+            .all(|round| round.bye_team_id.is_none())
+    );
+    let odd_schedule =
+        core::round_robin_schedule(&["a".to_string(), "b".to_string(), "c".to_string()]);
+    let mut byes = odd_schedule
+        .iter()
+        .filter_map(|round| round.bye_team_id.clone())
+        .collect::<Vec<_>>();
+    byes.sort();
+    assert_eq!(byes, vec!["a", "b", "c"]);
+}
+
+#[test]
+fn zero_variance_and_decisive_match_branches_are_deterministic() {
+    let teams = test_teams();
+    let zero_a = core::simulate_match(&teams[0], &teams[1], "zero", "seed", 0.0, false);
+    let zero_b = core::simulate_match(&teams[0], &teams[1], "zero", "seed", 0.0, false);
+    assert_eq!(zero_a, zero_b);
+    assert!(zero_a.winner_side.is_none());
+
+    let penalties = core::simulate_match(&teams[0], &teams[1], "decisive-0", "s1", 0.35, true);
+    if penalties.decided_by == core::DecisionType::Penalties {
+        assert!(penalties.penalty_first_goals.is_some());
+        assert_ne!(
+            penalties.penalty_first_goals,
+            penalties.penalty_second_goals
+        );
+    }
+    let extra_time = core::simulate_match(&teams[0], &teams[1], "decisive-8", "s1", 0.35, true);
+    if extra_time.decided_by == core::DecisionType::ExtraTime {
+        assert!(extra_time.extra_time_first_goals.is_some());
+        assert!(extra_time.penalty_first_goals.is_none());
+    }
+}
+
+#[test]
+fn cup_stepwise_info_and_noop_paths() {
+    let cup = core::create_default_american_cup("cup-stepwise").unwrap();
+    let initial = core::american_cup_info(&cup);
+    assert_eq!(initial.matches_played, 0);
+    assert_eq!(initial.goals, 0);
+    assert_eq!(initial.average_goals, 0.0);
+    assert!(!initial.complete);
+
+    let r32_id = cup.rounds[&core::CupRound::RoundOf32][0].clone();
+    let incomplete = core::simulate_american_cup_match(&cup, &r32_id, 0.2).unwrap();
+    assert_eq!(incomplete, cup);
+
+    let qualifying_id = cup.rounds[&core::CupRound::Qualifying][0].clone();
+    let played = core::simulate_american_cup_match(&cup, &qualifying_id, 0.2).unwrap();
+    assert_ne!(played, cup);
+    let repeated = core::simulate_american_cup_match(&played, &qualifying_id, 0.2).unwrap();
+    assert_eq!(repeated, played);
+
+    let round_done =
+        core::simulate_american_cup_round(&cup, core::CupRound::Qualifying, 0.2).unwrap();
+    let info = core::american_cup_info(&round_done);
+    assert_eq!(info.matches_played, 19);
+    assert!(info.goals > 0);
+    assert!(info.average_goals > 0.0);
+
+    let mut corrupted = cup.clone();
+    corrupted.matches[0].first_team_id = Some("missing-team".to_string());
+    assert!(core::simulate_american_cup_match(&corrupted, &qualifying_id, 0.2).is_err());
+
+    let direct = core::simulate_whole_default_american_cup("cup-default-wrapper").unwrap();
+    assert!(direct.champion_team_id.is_some());
+    let direct_info = core::american_cup_info(&direct);
+    assert!(direct_info.complete);
+    assert_eq!(direct_info.matches_played, 50);
+}
+
+#[test]
+fn four_division_stepwise_noop_and_incomplete_paths() {
+    let tournament = core::create_default_american_divisional_league("four-stepwise").unwrap();
+    let first_match_id = tournament.divisions[0].league.rounds[0].matches[0]
+        .id
+        .clone();
+    let played = core::simulate_divisional_league_match(
+        &tournament,
+        core::DivisionId::A,
+        &first_match_id,
+        0.2,
+    )
+    .unwrap();
+    assert_ne!(played, tournament);
+    let repeated =
+        core::simulate_divisional_league_match(&played, core::DivisionId::A, &first_match_id, 0.2)
+            .unwrap();
+    assert_eq!(repeated, played);
+
+    let round_done = core::simulate_divisional_league_round(&tournament, 1, 0.2).unwrap();
+    assert!(round_done.divisions.iter().all(|division| {
+        division.league.rounds[0]
+            .matches
+            .iter()
+            .all(|match_| match_.first_goals.is_some())
+    }));
+
+    let mut missing_division = tournament.clone();
+    missing_division
+        .divisions
+        .retain(|division| division.id != core::DivisionId::A);
+    assert!(
+        core::simulate_divisional_league_match(
+            &missing_division,
+            core::DivisionId::A,
+            &first_match_id,
+            0.2,
+        )
+        .is_err()
+    );
+    assert!(core::divisional_movement(&missing_division, core::DivisionId::A).is_err());
+
+    let incomplete = core::simulate_divisional_knockout_match(&tournament, "a-cp-1", 0.2).unwrap();
+    assert_eq!(incomplete, tournament);
+    let initial_movement = core::divisional_movement(&tournament, core::DivisionId::B).unwrap();
+    assert_eq!(initial_movement.relegated_team_ids.len(), 2);
+
+    let league_done = core::simulate_whole_divisional_league(&tournament, 0.2).unwrap();
+    let ready_id = league_done
+        .matches
+        .iter()
+        .find(|match_| match_.first_team_id.is_some() && match_.second_team_id.is_some())
+        .unwrap()
+        .id
+        .clone();
+    let knockout_played =
+        core::simulate_divisional_knockout_match(&league_done, &ready_id, 0.2).unwrap();
+    assert_ne!(knockout_played, league_done);
+    let knockout_repeated =
+        core::simulate_divisional_knockout_match(&knockout_played, &ready_id, 0.2).unwrap();
+    assert_eq!(knockout_repeated, knockout_played);
+
+    let completed = core::simulate_entire_divisional_knockout(&knockout_played, 0.2).unwrap();
+    assert!(completed.champion_team_id.is_some());
+    let direct = core::simulate_whole_default_american_divisional_league("four-default").unwrap();
+    assert!(direct.champion_team_id.is_some());
+}
+
+#[test]
+fn three_division_stepwise_noop_and_incomplete_paths() {
+    let tournament = core::create_default_american_three_division_league("three-stepwise").unwrap();
+    let first_match_id = tournament.divisions[0].league.rounds[0].matches[0]
+        .id
+        .clone();
+    let played = core::simulate_three_division_league_match(
+        &tournament,
+        core::DivisionId::A,
+        &first_match_id,
+        0.2,
+    )
+    .unwrap();
+    assert_ne!(played, tournament);
+    let repeated = core::simulate_three_division_league_match(
+        &played,
+        core::DivisionId::A,
+        &first_match_id,
+        0.2,
+    )
+    .unwrap();
+    assert_eq!(repeated, played);
+
+    let round_done = core::simulate_three_division_league_round(&tournament, 1, 0.2).unwrap();
+    assert!(round_done.divisions.iter().all(|division| {
+        division.league.rounds[0]
+            .matches
+            .iter()
+            .all(|match_| match_.first_goals.is_some())
+    }));
+
+    let mut missing_division = tournament.clone();
+    missing_division
+        .divisions
+        .retain(|division| division.id != core::DivisionId::A);
+    assert!(
+        core::simulate_three_division_league_match(
+            &missing_division,
+            core::DivisionId::A,
+            &first_match_id,
+            0.2,
+        )
+        .is_err()
+    );
+    assert!(core::three_division_movement(&missing_division, core::DivisionId::A).is_err());
+
+    let incomplete =
+        core::simulate_three_division_knockout_match(&tournament, "a-cp-1", 0.2).unwrap();
+    assert_eq!(incomplete, tournament);
+    let initial_movement = core::three_division_movement(&tournament, core::DivisionId::A).unwrap();
+    assert_eq!(initial_movement.relegated_team_ids.len(), 2);
+    assert_eq!(initial_movement.championship_team_ids.len(), 6);
+
+    let league_done = core::simulate_whole_three_division_league(&tournament, 0.2).unwrap();
+    let ready_id = league_done
+        .matches
+        .iter()
+        .find(|match_| match_.first_team_id.is_some() && match_.second_team_id.is_some())
+        .unwrap()
+        .id
+        .clone();
+    let knockout_played =
+        core::simulate_three_division_knockout_match(&league_done, &ready_id, 0.2).unwrap();
+    assert_ne!(knockout_played, league_done);
+    let knockout_repeated =
+        core::simulate_three_division_knockout_match(&knockout_played, &ready_id, 0.2).unwrap();
+    assert_eq!(knockout_repeated, knockout_played);
+
+    let completed = core::simulate_entire_three_division_knockout(&knockout_played, 0.2).unwrap();
+    assert!(completed.champion_team_id.is_some());
+    let direct =
+        core::simulate_whole_default_american_three_division_league("three-default").unwrap();
+    assert!(direct.champion_team_id.is_some());
+}

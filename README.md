@@ -26,6 +26,7 @@ pnpm install
 pnpm dev            # turbo dev — landing on :3000
 pnpm build          # turbo build — simulation dist/ + landing static export (out/)
 pnpm typecheck && pnpm lint && pnpm test
+pnpm test:coverage  # simulation coverage thresholds: 80% statements/branches/functions/lines
 pnpm rankings:sync  # regenerate ranking snapshot via packages/data (uv)
 ```
 
@@ -35,7 +36,10 @@ Rust validation:
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
+./scripts/test-rust-coverage.sh  # core + WASM coverage thresholds: 80% lines
 ```
+
+Rust coverage requires `cargo-llvm-cov`; WASM coverage also requires `wasm-bindgen-test-runner` and pinned `nightly-2025-06-01` with `llvm-tools` and the `wasm32-unknown-unknown` target. The pinned nightly uses LLVM 20, matching the `minicov` runtime used by `wasm-bindgen-test`.
 
 WebAssembly build and smoke test:
 

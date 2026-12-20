@@ -19,12 +19,14 @@ pnpm build
 pnpm typecheck
 pnpm lint
 pnpm test
+pnpm test:coverage
 pnpm rankings:sync
 pnpm --filter @open.american.championship/landing test:e2e
 
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
+./scripts/test-rust-coverage.sh
 ./crates/american-champion-wasm/scripts/build-wasm.sh
 node crates/american-champion-wasm/scripts/smoke-wasm.mjs
 ```
@@ -44,4 +46,4 @@ node crates/american-champion-wasm/scripts/smoke-wasm.mjs
 
 ## Validation
 
-Run `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, and preferably `pnpm --filter @open.american.championship/landing test:e2e` after TypeScript engine or UI changes. Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, the WASM build script, and the WASM smoke test after Rust engine or binding changes.
+Run `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, and preferably `pnpm --filter @open.american.championship/landing test:e2e` after TypeScript engine or UI changes. Run `pnpm test:coverage` after simulation-engine test changes; the simulation package enforces 80% statement/branch/function/line thresholds. Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, the WASM build script, and the WASM smoke test after Rust engine or binding changes. Run `./scripts/test-rust-coverage.sh` after Rust test changes; it enforces 80% line coverage for both Rust crates and uses pinned `nightly-2025-06-01` for WASM coverage because its LLVM 20 profiling format matches `wasm-bindgen-test`/`minicov`.
