@@ -12,11 +12,11 @@ license = "MIT"
 repository = "https://github.com/hieudoanm/open.american.championship"
 
 [workspace.dependencies]
-serde = { version = "1.0.230", features = ["derive"] }
-serde_json = "1.0.157"
-wasm-bindgen = "0.2.130"
-js-sys = "0.3.107"
-serde-wasm-bindgen = "0.6.5"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+wasm-bindgen = "=0.2.130"
+js-sys = "=0.3.107"
+serde-wasm-bindgen = "=0.6.5"
 
 [profile.release]
 opt-level = "z"

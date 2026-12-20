@@ -18,7 +18,7 @@ js-sys.workspace = true
 serde-wasm-bindgen.workspace = true
 
 [dev-dependencies]
-wasm-bindgen-test = "0.3.80"
+wasm-bindgen-test = "=0.3.80"
 
 [target.'cfg(all(target_arch = "wasm32", wasm_bindgen_unstable_test_coverage))'.dependencies]
 minicov = "=0.3.8"
