@@ -1,6 +1,6 @@
 {
   "name": "@open.american.championship/simulation-wasm",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "private": true,
   "description": "WebAssembly bindings for the deterministic 51-team American championship simulation engine",
   "license": "MIT",
