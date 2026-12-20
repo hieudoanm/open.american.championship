@@ -49,8 +49,7 @@ clippy, tests, the release WASM build, and the Node WASM smoke test.
 - **Asset edits not showing** — edit `assets/branding/svg/*` only,
   then run both asset scripts; never hand-edit `public/` or `png/`.
 - **Engine nondeterminism** — never use `Math.random()`, system entropy,
-  wall-clock time, or order-dependent iteration in `packages/simulation/src`
-  or `crates/american-champion-core/src`.
+  wall-clock time, or order-dependent iteration in `crates/american-champion-core/src`.
 - **WASM build cannot find wasm-bindgen** — install the CLI matching the crate
   dependency: `cargo install wasm-bindgen-cli --version 0.2.130 --locked`.
 - **Node smoke test treats CommonJS as ESM** — rebuild through

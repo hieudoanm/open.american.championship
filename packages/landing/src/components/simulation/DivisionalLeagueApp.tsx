@@ -16,7 +16,8 @@ import {
   type DivisionId,
   type DivisionalTournament,
   type LeagueKnockoutMatch,
-} from "@open.american.championship/simulation";
+  useSimulationWasmReady,
+} from "@/lib/simulation";
 import { useEffect, useRef, useState } from "react";
 import {
   PiArrowCounterClockwise,
@@ -137,6 +138,7 @@ const MatchGroup = ({
 };
 
 export default function DivisionalLeagueApp() {
+  const wasmReady = useSimulationWasmReady();
   const [tournament, setTournament] = useState<DivisionalTournament | null>(
     null,
   );
@@ -151,6 +153,7 @@ export default function DivisionalLeagueApp() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    if (!wasmReady) return;
     const timer = setTimeout(() => {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -164,7 +167,7 @@ export default function DivisionalLeagueApp() {
       }
     }, 0);
     return () => clearTimeout(timer);
-  }, []);
+  }, [wasmReady]);
 
   useEffect(() => {
     if (!tournament) return;
@@ -175,7 +178,7 @@ export default function DivisionalLeagueApp() {
     }
   }, [tournament]);
 
-  if (!tournament) {
+  if (!wasmReady || !tournament) {
     return (
       <main className="mx-auto w-full max-w-7xl px-4 py-10">
         <div className="skeleton h-96 w-full" />

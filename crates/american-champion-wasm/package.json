@@ -5,15 +5,16 @@
   "description": "WebAssembly bindings for the deterministic 51-team American championship simulation engine",
   "license": "MIT",
   "type": "module",
-  "main": "./american_champion_wasm.js",
-  "module": "./american_champion_wasm.js",
-  "types": "./american_champion_wasm.d.ts",
+  "main": "./pkg/american_champion_wasm.js",
+  "types": "./pkg/american_champion_wasm.d.ts",
+  "exports": {
+    ".": {
+      "types": "./pkg/american_champion_wasm.d.ts",
+      "import": "./pkg/american_champion_wasm.js"
+    }
+  },
   "files": [
-    "american_champion_wasm.js",
-    "american_champion_wasm_bg.js",
-    "american_champion_wasm_bg.wasm",
-    "american_champion_wasm.d.ts",
-    "american_champion_wasm_bg.wasm.d.ts"
+    "pkg"
   ],
   "scripts": {
     "build": "./scripts/build-wasm.sh",

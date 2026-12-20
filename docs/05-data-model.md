@@ -1,6 +1,6 @@
 # 05 — Data Model
 
-TypeScript types live in `packages/simulation/src/types.ts`; mirrored Serde types live in `crates/american-champion-core/src/types.rs`. Both representations are JSON-serializable and use the same field names, enum strings, nullability, and optional-field conventions.
+TypeScript types live in `packages/landing/src/lib/simulation/types.ts`; mirrored Serde types live in `crates/american-champion-core/src/`. Both representations are JSON-serializable and use the same field names, enum strings, nullability, and optional-field conventions.
 
 ## Teams
 

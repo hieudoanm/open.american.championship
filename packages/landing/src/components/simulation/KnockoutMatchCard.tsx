@@ -1,6 +1,6 @@
 "use client";
 
-import type { AmericanTeam } from "@open.american.championship/simulation";
+import type { AmericanTeam } from "@/lib/simulation";
 import { PiPlay } from "react-icons/pi";
 import { TeamLabel } from "./TeamLabel";
 

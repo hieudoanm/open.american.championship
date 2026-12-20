@@ -1,4 +1,4 @@
-import type { AmericanTeam } from "@open.american.championship/simulation";
+import type { AmericanTeam } from "@/lib/simulation";
 import { flagEmoji } from "@/lib/flags";
 
 interface TeamLabelProps {

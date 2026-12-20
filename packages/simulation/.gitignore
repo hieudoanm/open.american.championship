@@ -1,9 +1,0 @@
-# build output
-dist/
-
-# testing
-coverage/
-
-# misc
-.DS_Store
-*.tsbuildinfo

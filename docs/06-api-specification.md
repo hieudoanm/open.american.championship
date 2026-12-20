@@ -1,6 +1,7 @@
 # 06 — API Specification
 
-Engine surface (`@open.american.championship/simulation`), all pure and
+Engine surface (the `@/lib/simulation` adapter over
+`@open.american.championship/simulation-wasm`), all pure and
 framework-free.
 
 ## random.ts
@@ -79,7 +80,3 @@ DivisionalTournament` — throws unless 51 teams.
 - `divisionalMovement(t, divisionId)` — `{ automaticPromotionTeamIds,
 playoffTeamIds, relegatedTeamIds, championshipAutoTeamIds }`.
 
-## american-rankings.ts (generated)
-
-`RANKING_SOURCE`, `RANKING_SNAPSHOT_DATE`, `AMERICAN_TEAM_COUNT = 51`,
-`AMERICAN_TEAMS`.

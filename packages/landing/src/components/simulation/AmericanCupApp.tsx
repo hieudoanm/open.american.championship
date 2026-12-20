@@ -11,7 +11,8 @@ import {
   simulateWholeAmericanCup,
   type CupMatch,
   type CupTournament,
-} from "@open.american.championship/simulation";
+  useSimulationWasmReady,
+} from "@/lib/simulation";
 import { useEffect, useRef, useState } from "react";
 import { KnockoutMatchCard } from "./KnockoutMatchCard";
 import { rankingLabel } from "@/lib/rankings";
@@ -65,6 +66,7 @@ const MatchCard = ({
 };
 
 export default function AmericanCupApp() {
+  const wasmReady = useSimulationWasmReady();
   const [cup, setCup] = useState<CupTournament | null>(null);
   const [seed, setSeed] = useState(DEFAULT_SEED);
   const [variance, setVariance] = useState(DEFAULT_MATCH_VARIANCE);
@@ -73,6 +75,7 @@ export default function AmericanCupApp() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    if (!wasmReady) return;
     const timer = setTimeout(() => {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -86,7 +89,7 @@ export default function AmericanCupApp() {
       }
     }, 0);
     return () => clearTimeout(timer);
-  }, []);
+  }, [wasmReady]);
 
   useEffect(() => {
     if (!cup) return;
@@ -97,7 +100,7 @@ export default function AmericanCupApp() {
     }
   }, [cup]);
 
-  if (!cup) {
+  if (!wasmReady || !cup) {
     return (
       <main className="mx-auto w-full max-w-7xl px-4 py-10">
         <div className="skeleton h-96 w-full" />

@@ -32,9 +32,33 @@ uses pinned `nightly-2025-06-01` because its LLVM 20 profiling format matches
 the `minicov` runtime required by `wasm-bindgen-test` 0.3.80. The coverage
 script enforces an 80% line-coverage floor for `american-champion-wasm`.
 
-## TypeScript engine (vitest, `packages/simulation/tests/`)
+## Rust engine (cargo test, `crates/american-champion-core`)
 
-Coverage areas:
+Coverage areas mirror the former TypeScript suite:
+
+- **RNG**: `hash_string` stability; `Rng` determinism per seed.
+- **Match**: `simulate_match` deterministic per `(seed, match_id)`; score
+  fields populated; decisive mode produces ET/pens fields when level.
+- **League**: schedule shape (pairings per round, bye for odd counts);
+  full simulation deterministic; standings invariants (played counts,
+  goal-difference consistency, points consistency); `league_champion` null
+  until complete.
+- **Cup**: 51-team creation invariants (19 qualifying ties, 16 R32,
+  50 total); qualifying winners propagate into R32 slots; full run
+  reaches a champion; round sequence order.
+- **Four-division**: division sizes `[13,13,13,12]`; 300 league + 26
+  knockout matches; promotion/relegation movement per division, including
+  loser-fed relegation finals in every division; full run to champion.
+- **Three-division**: division sizes `[16,16,19]`; 411 league + 24
+  knockout matches; top-six automatic championship qualifiers, positions 7–10
+  championship playoffs and re-seeded quarter-final slots, 2+1 promotion
+  outcomes, 2+1 demotion outcomes, loser-fed relegation finals, and a
+  deterministic full run to champion.
+- **Data**: `AMERICAN_TEAM_COUNT = 51`, rank ordering, ESTIMATED
+  marking.
+- **Edge cases**: deterministic pick bounds, zero variance, explicit
+  extra-time/penalty vectors, unknown ids, invalid team counts, no-op repeated
+  matches, incomplete knockouts, empty leagues, and zero-goal cup info.
 
 - **RNG**: `hashString` stability; `createRng` determinism per seed.
 - **Match**: `simulateMatch` deterministic per `(seed, matchId)`; score
@@ -59,11 +83,6 @@ Coverage areas:
 - **Edge cases**: deterministic pick bounds, zero variance, explicit
   extra-time/penalty vectors, unknown ids, invalid team counts, no-op repeated
   matches, incomplete knockouts, empty leagues, and zero-goal cup info.
-
-The TypeScript suite has 32 tests across two files. `pnpm test:coverage`
-uses v8 coverage and enforces 80% statement, branch, function, and line
-thresholds for `packages/simulation/src`; the generated ranking snapshot is
-excluded.
 
 ## Landing
 

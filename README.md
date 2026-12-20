@@ -8,7 +8,6 @@ A deterministic American football championship simulator — pnpm + Turborepo mo
 
 - `crates/american-champion-core` — pure Rust engine: embedded 51-team ranking snapshot, deterministic RNG, Poisson match simulation, round-robin leagues, divisional playoffs, movement outcomes, championship knockouts, and seeded cup
 - `crates/american-champion-wasm` — `wasm-bindgen` bindings exposing the Rust engine as plain JavaScript objects; build script emits consumable bundler and Node.js artifacts
-- `packages/simulation` — `@open.american.championship/simulation`, original pure TypeScript engine currently consumed by the landing app
 - `packages/landing` — `@open.american.championship/landing`, Next.js 16 static export → GitHub Pages (`/open.american.championship` basePath in production)
 - `packages/data` — uv Python project producing the 51-team CONCACAF/CONMEBOL rankings snapshot consumed by both engines
 - `docs/` — numbered spec series (see `docs/README.md`)
@@ -24,9 +23,8 @@ A deterministic American football championship simulator — pnpm + Turborepo mo
 ```bash
 pnpm install
 pnpm dev            # turbo dev — landing on :3000
-pnpm build          # turbo build — simulation dist/ + landing static export (out/)
+pnpm build          # turbo build — landing static export (out/)
 pnpm typecheck && pnpm lint && pnpm test
-pnpm test:coverage  # simulation coverage thresholds: 80% statements/branches/functions/lines
 pnpm rankings:sync  # regenerate ranking snapshot via packages/data (uv)
 ```
 

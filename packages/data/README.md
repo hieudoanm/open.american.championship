@@ -1,7 +1,7 @@
 # packages/data — open-american-championship-data
 
 uv Python project producing the American (CONCACAF + CONMEBOL) team
-snapshot consumed by `packages/simulation` (generated `*-rankings.ts`), embedded
+snapshot embedded
 in `crates/american-champion-core`, and mirrored into `packages/landing/src/data/`.
 
 ## Data
@@ -10,7 +10,6 @@ in `crates/american-champion-core`, and mirrored into `packages/landing/src/data
   associations sorted by rank (snapshot 2026-11-18), including six clearly
   marked estimated non-FIFA CONCACAF associations; JSON mirrors to
   `packages/landing/src/data/` via `sync-data.mjs`.
-- `packages/simulation/src/american-rankings.ts` — generated TypeScript engine data
   (`AMERICAN_TEAMS`, `AMERICAN_TEAM_COUNT`); do not hand-edit.
 - `crates/american-champion-core/data/american_teams.json` — embedded Rust
   engine data; do not hand-edit.

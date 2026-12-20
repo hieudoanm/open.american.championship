@@ -40,7 +40,7 @@
   (next bottom 4), and playoff-decided movement once finals complete.
 - **FR-9** `packages/data/sync_american.py` regenerates the 51-team
   snapshot (45 FIFA + 6 ESTIMATED) into `csv/`, `json/`, and
-  `packages/simulation/src/american-rankings.ts`, and
+  and
   `crates/american-champion-core/data/american_teams.json`.
 - **FR-10** Landing home page and `/simulation` hub present the formats;
   simulator routes render league tables, knockout brackets, standings,
@@ -50,7 +50,7 @@
 
 - **NFR-1** Determinism: identical `(seed, actions)` reproduce identical
   state; no `Math.random()`, system entropy, or wall-clock inside
-  `packages/simulation` or `crates/american-champion-core`.
+  `crates/american-champion-core`.
 - **NFR-2** The engine is framework-free, DOM-free, zero-runtime-dep;
   all persistence lives in the landing.
 - **NFR-3** All matches are neutral — no home/away concept.

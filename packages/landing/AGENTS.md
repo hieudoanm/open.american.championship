@@ -1,6 +1,6 @@
 # AGENTS.md — packages/landing
 
-Next.js 16 static-export application for the American championship simulator. Routes are `/`, `/simulation`, `/simulation/league` (hub), `/simulation/league/division-3`, `/simulation/league/division-4`, and `/simulation/cup`. UI state is persisted in browser localStorage; all competition logic comes from `@open.american.championship/simulation`.
+Next.js 16 static-export application for the American championship simulator. Routes are `/`, `/simulation`, `/simulation/league` (hub), `/simulation/league/division-3`, `/simulation/league/division-4`, and `/simulation/cup`. UI state is persisted in browser localStorage; all competition logic comes from the Rust `american-champion-core` engine through `@open.american.championship/simulation-wasm` and the typed adapter in `src/lib/simulation`.
 
 Keep `output: "export"` and the production `/open.american.championship` base path. Use the monochrome DaisyUI theme, with red reserved for errors. Validate with `pnpm --filter @open.american.championship/landing typecheck`, `lint`, `test`, `test:e2e`, and a root `pnpm build` after changes.
 

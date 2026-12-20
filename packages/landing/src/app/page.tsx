@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AMERICAN_TEAMS } from "@open.american.championship/simulation";
+import { AMERICAN_TEAMS } from "@/lib/simulation";
 import { flagEmoji } from "@/lib/flags";
 import {
   PiArrowRight,

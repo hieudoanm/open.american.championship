@@ -1,6 +1,6 @@
 //! Deterministic American football championship simulation engine.
 //!
-//! This crate is a behavioral Rust port of `packages/simulation`. It embeds the
+//! This crate embeds the
 //! frozen 51-team CONCACAF/CONMEBOL ranking snapshot and implements the generic
 //! round-robin league, three- and four-division tournaments, and seeded cup.
 //! All randomness is derived only from the tournament seed and match id.

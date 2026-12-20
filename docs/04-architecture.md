@@ -13,27 +13,16 @@ open.american.championship/
 │   │   ├── src/lib.rs
 │   │   └── scripts/{build-wasm.sh,smoke-wasm.mjs}
 ├── packages/
-│   ├── simulation/          @open.american.championship/simulation
-│   │   ├── src/
-│   │   │   ├── index.ts            # barrel exports
-│   │   │   ├── types.ts            # domain model
-│   │   │   ├── random.ts           # hashString, createRng, pick
-│   │   │   ├── match.ts            # ratingsFor, simulateMatch (xG/ET/pens)
-│   │   │   ├── league.ts           # round robin + standings
-│   │   │   ├── cup.ts              # 51-team cup
-│   │   │   ├── divisions.ts        # four-division league + knockout
-│   │   │   ├── divisions3.ts       # three-division league + knockout
-│   │   │   └── american-rankings.ts# GENERATED — do not hand-edit
-│   │   └── tests/engine.test.ts
 │   ├── landing/             @open.american.championship/landing
 │   │   ├── src/app/               # /, /simulation (+ simulator routes)
 │   │   ├── src/components/simulation/  # shared simulator components
+│   │   ├── src/lib/simulation/    # typed WASM adapter (types/data/wasm/index)
 │   │   ├── src/lib/                # seo.ts, flags.ts
 │   │   ├── src/data/               # mirrored american_teams.json
-│   │   ├── scripts/sync-data.mjs
+│   │   ├── scripts/{sync-data.mjs,sync-wasm.mjs}
 │   │   └── e2e/smoke.spec.ts
 │   └── data/                open-american-championship-data (uv)
-│       ├── sync_american.py        # FIFA snapshot → csv/json/TS/Rust JSON
+│       ├── sync_american.py        # FIFA snapshot → csv/json/Rust JSON
 │       ├── csv/american_teams.csv
 │       ├── json/american_teams.json
 │       └── .python-version         # 3.15.3
@@ -49,7 +38,6 @@ open.fifa.world.cup rankings.ts
         │  packages/data/sync_american.py (uv)
         ▼
 packages/data/{csv,json}/american_teams.*
-packages/simulation/src/american-rankings.ts   (generated, TypeScript data)
 crates/american-champion-core/data/american_teams.json (generated, Rust data)
         │  packages/landing/scripts/sync-data.mjs
         ▼
@@ -73,8 +61,8 @@ packages/landing/src/data/american_teams.json   (landing mirror)
 ## Conventions
 
 - Engines: pure functions, immutable value updates, deterministic per
-  `${seed}:${matchId}`. The Rust port has exact completed-tournament JSON
-  parity with the TypeScript engine.
+  `${seed}:${matchId}`. The landing talks to `american-champion-core`
+  exclusively through the WASM adapter.
 - Landing: `output: 'export'`, production basePath
   `/open.american.championship`, monochrome `american-light` DaisyUI
   theme, localStorage persistence keys per format.

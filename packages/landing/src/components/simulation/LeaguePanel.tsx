@@ -4,7 +4,7 @@ import {
   leagueInfo,
   leagueStandings,
   type LeagueTournament,
-} from "@open.american.championship/simulation";
+} from "@/lib/simulation";
 import { useState } from "react";
 import { flagEmoji } from "@/lib/flags";
 import { rankingLabel } from "@/lib/rankings";
