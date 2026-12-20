@@ -21,7 +21,7 @@ serde-wasm-bindgen.workspace = true
 wasm-bindgen-test = "=0.3.80"
 
 [target.'cfg(all(target_arch = "wasm32", wasm_bindgen_unstable_test_coverage))'.dependencies]
-minicov = "=0.3.9"
+minicov = "=0.3.8"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(wasm_bindgen_unstable_test_coverage)'] }
