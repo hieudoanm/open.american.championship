@@ -1,0 +1,22 @@
+{
+  "name": "@open.american.championship/simulation-wasm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WebAssembly bindings for the deterministic 51-team American championship simulation engine",
+  "license": "MIT",
+  "type": "module",
+  "main": "./american_champion_wasm.js",
+  "module": "./american_champion_wasm.js",
+  "types": "./american_champion_wasm.d.ts",
+  "files": [
+    "american_champion_wasm.js",
+    "american_champion_wasm_bg.js",
+    "american_champion_wasm_bg.wasm",
+    "american_champion_wasm.d.ts",
+    "american_champion_wasm_bg.wasm.d.ts"
+  ],
+  "scripts": {
+    "build": "./scripts/build-wasm.sh",
+    "test": "node ./scripts/smoke-wasm.mjs"
+  }
+}

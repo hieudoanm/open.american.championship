@@ -4,6 +4,11 @@ Deterministic American football championship engine — pure TypeScript, zero
 runtime dependencies, DOM-free. Consumed by `@open.american.championship/landing`
 as a workspace dependency.
 
+> Rust rewrite: `crates/american-champion-core` is the behaviorally exact Rust
+> port of this package, and `crates/american-champion-wasm` exposes it through
+> WebAssembly. This TypeScript package remains the engine currently consumed by
+> the landing application.
+
 ## What it owns
 
 - **51-team ranking snapshot** (`src/american-rankings.ts`, generated — do not
@@ -29,12 +34,12 @@ as a workspace dependency.
 
 ## Formats at a glance
 
-| Creator                          | Teams | Matches  | Structure                                                    |
-| -------------------------------- | ----- | -------- | ------------------------------------------------------------ |
-| `createLeague`                   | any   | n(n−1)/2 | single round robin, one bye per round for odd counts         |
-| `createAmericanCup`              | 51    | 50       | qualifying (19) → R32 → R16 → QF → SF → F                    |
-| `createAmericanThreeDivisionLeague` | 51 | 411 + 24 | 3 seeded divisions; movement playoffs + championship bracket |
-| `createAmericanDivisionalLeague` | 51    | 300 + 26 | 4 seeded divisions; promote/relegate + championship knockout |
+| Creator                             | Teams | Matches  | Structure                                                    |
+| ----------------------------------- | ----- | -------- | ------------------------------------------------------------ |
+| `createLeague`                      | any   | n(n−1)/2 | single round robin, one bye per round for odd counts         |
+| `createAmericanCup`                 | 51    | 50       | qualifying (19) → R32 → R16 → QF → SF → F                    |
+| `createAmericanThreeDivisionLeague` | 51    | 411 + 24 | 3 seeded divisions; movement playoffs + championship bracket |
+| `createAmericanDivisionalLeague`    | 51    | 300 + 26 | 4 seeded divisions; promote/relegate + championship knockout |
 
 ## Determinism
 

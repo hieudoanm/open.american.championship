@@ -4,7 +4,8 @@ frozen FIFA ranking snapshot and regenerate the derived data products:
 
   - csv/american_teams.csv      — flat CSV for spreadsheets
   - json/american_teams.json    — JSON mirror synced to the landing
-  - packages/simulation/src/american-rankings.ts — generated engine data
+  - packages/simulation/src/american-rankings.ts — generated TypeScript engine data
+  - crates/american-champion-core/data/american_teams.json — embedded Rust engine data
 
 Default input is the sibling checkout used as this project's upstream data
 source. Override with FIFA_RANKINGS_TS=/path/to/rankings.ts.
@@ -29,6 +30,7 @@ SOURCE_PATH = Path(
 TS_OUTPUT = ROOT / "packages/simulation/src/american-rankings.ts"
 CSV_OUTPUT = DATA / "csv/american_teams.csv"
 JSON_OUTPUT = DATA / "json/american_teams.json"
+RUST_JSON_OUTPUT = ROOT / "crates/american-champion-core/data/american_teams.json"
 
 CONFEDERATIONS = {"CONCACAF", "CONMEBOL"}
 STRING_FIELDS = ["id", "fifaTeamId", "countryCode", "flagUrl"]
@@ -179,11 +181,16 @@ def main() -> int:
     CSV_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     JSON_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     with CSV_OUTPUT.open("w", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=list(teams[0].keys()))
+        writer = csv.DictWriter(
+            fh, fieldnames=list(teams[0].keys()), lineterminator="\n"
+        )
         writer.writeheader()
         writer.writerows(teams)
 
-    JSON_OUTPUT.write_text(json.dumps(teams, indent=2) + "\n")
+    json_output = json.dumps(teams, indent=2) + "\n"
+    JSON_OUTPUT.write_text(json_output)
+    RUST_JSON_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    RUST_JSON_OUTPUT.write_text(json_output)
 
     body = f"""import type {{ AmericanTeam }} from './types.js';
 
@@ -205,7 +212,7 @@ export const AMERICAN_TEAMS: readonly AmericanTeam[] = {json.dumps(teams, indent
     print(f"Wrote {len(teams)} American (41 CONCACAF + 10 CONMEBOL) rankings from {SOURCE_PATH}")
     print("Includes six ESTIMATED non-FIFA CONCACAF associations; all others use official FIFA rows.")
     print(f"Snapshot: {snapshot_date.group(1)}")
-    print(f"Outputs: {CSV_OUTPUT}, {JSON_OUTPUT}, {TS_OUTPUT}")
+    print(f"Outputs: {CSV_OUTPUT}, {JSON_OUTPUT}, {TS_OUTPUT}, {RUST_JSON_OUTPUT}")
     return 0
 
 

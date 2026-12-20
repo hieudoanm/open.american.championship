@@ -1,6 +1,6 @@
 # 05 — Data Model
 
-All types live in `packages/simulation/src/types.ts` and are JSON-serializable.
+TypeScript types live in `packages/simulation/src/types.ts`; mirrored Serde types live in `crates/american-champion-core/src/types.rs`. Both representations are JSON-serializable and use the same field names, enum strings, nullability, and optional-field conventions.
 
 ## Teams
 
@@ -58,7 +58,7 @@ with losers feeding a relegation final whose loser is the third demoted
 team; Division A gets championship playoff semi-finals (3v6, 4v5); Division
 A top two auto-advance to two semi-finals; one final.
 
-Three-division knockout skeleton (22 matches): B/C each get promotion
+Three-division knockout skeleton (24 matches): B/C each get promotion
 playoffs (3v6, 4v5) + a promotion final whose winner takes the third
 promotion place; A/B/C each get two relegation playoffs among the four
 teams immediately above the bottom two, with losers feeding a relegation

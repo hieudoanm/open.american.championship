@@ -5,7 +5,8 @@ championship simulator covering the CONCACAF and CONMEBOL confederations.
 It follows the same architecture as the sibling `open.*.championship`
 projects: a frozen FIFA world-ranking snapshot (plus clearly marked
 estimated rankings for non-FIFA CONCACAF members), a framework-free
-TypeScript engine, and a static Next.js site.
+TypeScript engine, a behaviorally exact Rust/WebAssembly rewrite, and a static
+Next.js site.
 
 ## Field
 
@@ -27,11 +28,11 @@ USA (#16), Uruguay (#20).
 
 ## Formats
 
-| Format               | Engine                                            | Field    | Structure                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| -------------------- | ------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Format                | Engine                                                | Field    | Structure                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| --------------------- | ----------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Three Division League | `divisions3.ts` (`createAmericanThreeDivisionLeague`) | 51 teams | Divisions A (16), B (16), C (19) — contiguous rank slices, each a single round robin (411 league matches). Division A positions 1–6 auto-advance to championship quarter-finals, positions 7–10 playoff for the last two quarter-final places, then semi-finals and a final decide the champion. For movement between divisions, positions 1–2 promote automatically, positions 3–6 playoff for one more promotion place, the bottom two demote automatically, and the next four contest a relegation playoff whose final loser also demotes (24 knockout matches total). |
-| Four Division League | `divisions.ts` (`createAmericanDivisionalLeague`) | 51 teams | Divisions A (13), B (13), C (13), D (12) — contiguous rank slices, each a single round robin (300 league matches, one bye per round in odd divisions). Top two of B–D auto-promote; positions 3–6 play promotion playoffs (3v6, 4v5 → final) for one more promotion place. In every division, the bottom two demote automatically and the next four contest a relegation playoff whose final loser also demotes. Division A positions 1–2 auto-enter the championship semi-finals; positions 3–6 play two playoffs whose winners join them. |
-| American Cup         | `cup.ts` (`createAmericanCup`)                    | 51 teams | Seeds 1–13 auto-advance to the round of 32; seeds 14–51 play 19 qualifying ties (14v51 … 32v33). Winners fill the remaining R32 slots via a seeded bracket order. R32 → R16 → QF → SF → neutral final — 50 decisive matches, with extra time and penalties when required.                                                                                                                                                            |
+| Four Division League  | `divisions.ts` (`createAmericanDivisionalLeague`)     | 51 teams | Divisions A (13), B (13), C (13), D (12) — contiguous rank slices, each a single round robin (300 league matches, one bye per round in odd divisions). Top two of B–D auto-promote; positions 3–6 play promotion playoffs (3v6, 4v5 → final) for one more promotion place. In every division, the bottom two demote automatically and the next four contest a relegation playoff whose final loser also demotes. Division A positions 1–2 auto-enter the championship semi-finals; positions 3–6 play two playoffs whose winners join them.                               |
+| American Cup          | `cup.ts` (`createAmericanCup`)                        | 51 teams | Seeds 1–13 auto-advance to the round of 32; seeds 14–51 play 19 qualifying ties (14v51 … 32v33). Winners fill the remaining R32 slots via a seeded bracket order. R32 → R16 → QF → SF → neutral final — 50 decisive matches, with extra time and penalties when required.                                                                                                                                                                                                                                                                                                 |
 
 ## Match model
 
@@ -63,5 +64,5 @@ USA (#16), Uruguay (#20).
 
 ## Status
 
-Engine, simulator applications, deterministic tests, ranking sync, and
-static-export landing are implemented.
+TypeScript engine, Rust/WebAssembly engine port, simulator applications,
+deterministic tests, ranking sync, and static-export landing are implemented.

@@ -8,6 +8,9 @@ on:
     branches: [master]
     paths:
       - 'packages/**'
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
       - 'scripts/**'
       - '.github/workflows/ci.yaml'
       - 'pnpm-lock.yaml'
@@ -17,6 +20,9 @@ on:
   pull_request:
     paths:
       - 'packages/**'
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
       - 'scripts/**'
       - '.github/workflows/ci.yaml'
       - 'pnpm-lock.yaml'
@@ -62,6 +68,30 @@ jobs:
         uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: packages/landing/out
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Cache Rust artifacts
+        uses: Swatinem/rust-cache@v2.8.2
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --workspace
+      - name: Install wasm-bindgen CLI
+        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+      - name: Build WebAssembly package
+        run: ./crates/american-champion-wasm/scripts/build-wasm.sh
+      - name: Smoke test WebAssembly package
+        run: node crates/american-champion-wasm/scripts/smoke-wasm.mjs
 
   deploy:
     needs: build

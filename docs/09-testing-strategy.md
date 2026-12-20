@@ -1,6 +1,23 @@
 # 09 — Testing Strategy
 
-## Engine (vitest, `packages/simulation/tests/engine.test.ts`)
+## Rust engine (`cargo test --workspace`, `crates/american-champion-core/tests/engine.rs`)
+
+Coverage areas:
+
+- Exact PRNG/hash vectors from the TypeScript engine.
+- 51-team snapshot confederation and `ESTIMATED` counts.
+- Round-robin shape, completion, standings invariants, and repeatability.
+- Full cup/four-division/three-division runs: exact match counts, status,
+  champions, movement counts, and stable serialized-output fingerprints.
+- Error behavior for wrong team counts and unknown match/division ids.
+
+The serialized fingerprints were generated after verifying byte-level data
+parity with the TypeScript engine for all three completed default tournaments.
+`crates/american-champion-wasm/scripts/smoke-wasm.mjs` additionally validates
+that the generated Node WASM artifact produces the same champions, bracket
+sizes, plain-object round maps, null fields, and movement outputs.
+
+## TypeScript engine (vitest, `packages/simulation/tests/engine.test.ts`)
 
 Coverage areas:
 
