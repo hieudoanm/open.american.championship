@@ -34,7 +34,7 @@ Assets:
 
 ## CI
 
-`.github/workflows/ci.yaml` — pnpm 12.30.1, Node from `.nvmrc`,
+`.github/workflows/ci-rust.yaml` — pnpm 12.30.1, Node from `.nvmrc`,
 `pnpm install --frozen-lockfile`, lint → typecheck → test → build,
 Pages artifact + deploy on `master` only. A parallel `rust` job runs fmt,
 clippy, tests, the release WASM build, and the Node WASM smoke test.

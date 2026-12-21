@@ -1,4 +1,4 @@
-name: Landing
+name: CI / Rust
 
 permissions:
   contents: read
@@ -12,7 +12,7 @@ on:
       - 'Cargo.toml'
       - 'Cargo.lock'
       - 'scripts/**'
-      - '.github/workflows/ci.yaml'
+      - '.github/workflows/ci-rust.yaml'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       - 'turbo.json'
@@ -24,7 +24,7 @@ on:
       - 'Cargo.toml'
       - 'Cargo.lock'
       - 'scripts/**'
-      - '.github/workflows/ci.yaml'
+      - '.github/workflows/ci-rust.yaml'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       - 'turbo.json'

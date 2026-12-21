@@ -28,7 +28,7 @@ open.american.championship/
 │       └── .python-version         # 3.15.3
 ├── assets/                  # canonical branding + render/sync scripts
 ├── docs/                    # this series
-└── .github/workflows/ci.yaml
+└── .github/workflows/ci-rust.yaml
 ```
 
 ## Data flow

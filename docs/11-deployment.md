@@ -5,7 +5,7 @@ GitHub Pages static export, same pipeline as the sibling repos.
 - `packages/landing/next.config.ts`: `output: 'export'`,
   `trailingSlash: true`, production `basePath`/`assetPrefix` =
   `/open.american.championship` (empty in dev).
-- CI (`.github/workflows/ci.yaml`) runs on push to `master` (paths:
+- CI (`.github/workflows/ci-rust.yaml`) runs on push to `master` (paths:
   `packages/**`, `scripts/**`, lockfile/workspace/turbo/package.json,
   the workflow itself): install → lint → typecheck → test → build →
   `actions/upload-pages-artifact` from `packages/landing/out` →
