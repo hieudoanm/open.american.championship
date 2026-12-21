@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import * as wasm from '../pkg-node/american_champion_wasm.js';
 
-assert.equal(wasm.wasmVersion(), '0.1.0');
+assert.equal(wasm.wasmVersion(), '0.0.1');
 assert.equal(wasm.getAmericanTeamCount(), 51);
 assert.equal(wasm.getRankingSnapshotDate(), '2026-11-18');
 assert.equal(wasm.getAmericanTeams().length, 51);
