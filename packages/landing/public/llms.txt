@@ -1,0 +1,15 @@
+# American Championship Simulator
+
+> A deterministic football championship simulator for the Americas — CONCACAF and CONMEBOL member associations, entirely in your browser.
+
+- Site: https://hieudoanm.github.io/open.american.championship/
+- Source: https://github.com/hieudoanm/open.american.championship
+- License: MIT
+
+## Pages
+- [Home](https://hieudoanm.github.io/open.american.championship)
+- [Simulation](https://hieudoanm.github.io/open.american.championship/simulation/)
+- [Cup](https://hieudoanm.github.io/open.american.championship/simulation/cup/)
+- [League](https://hieudoanm.github.io/open.american.championship/simulation/league/)
+- [Division 3](https://hieudoanm.github.io/open.american.championship/simulation/league/division-3/)
+- [Division 4](https://hieudoanm.github.io/open.american.championship/simulation/league/division-4/)
