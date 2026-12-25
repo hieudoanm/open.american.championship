@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "Simulations",
   description:
-    "Choose the FIFA Open World Cup, American championship, CAF championship, OFC championship, Asian championship, or Champions League simulator collections powered by the unified deterministic football engine.",
+    "Choose the FIFA Open World Cup, American championship, CAF championship, OFC championship, Asian championship, or European club and international simulator collections powered by the unified deterministic football engine.",
 };
 
 const championships = [
@@ -64,15 +64,11 @@ const championships = [
   {
     href: "/simulation/europe",
     icon: PiTrophy,
-    name: "Champions League",
-    tagline: "European clubs from the Opta power rankings",
+    name: "Europe",
+    tagline: "Opta-ranked clubs plus all 55 UEFA associations",
     description:
-      "Six club formats: full Swiss, Swiss plus top-eight knockout, single and double round-robin leagues, and single or double-elimination cups.",
-    details: [
-      "6 simulator formats",
-      "16/32/128-club fields",
-      "Opta-rated clubs",
-    ],
+      "Six club formats — full Swiss, Swiss plus top-eight knockout, round-robin leagues and elimination cups — plus a UEFA international cup and a 20/20/15 three-division league.",
+    details: ["8 simulator formats", "16/32/128-club fields", "55 UEFA teams"],
   },
   {
     href: "/simulation/asian",

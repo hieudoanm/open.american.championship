@@ -8,7 +8,7 @@
 - FIFA bracket geometry tests
 - FIFA divisional tests for season creation, completion, movement, advancement, and validation
 - Asian structural invariants for every merged format
-- European Swiss pairing/venue/standings invariants plus league, cup, Swiss-knockout, and double-elimination structural tests
+- European Swiss pairing/venue/standings invariants plus league, cup, Swiss-knockout, double-elimination, and UEFA international structural tests
 - invalid-input and incomplete-tournament edge cases
 
 ## Rust coverage
@@ -18,16 +18,16 @@
 ## WASM
 
 - `wasm-bindgen-test` API coverage for all collections
-- generated Node artifact smoke test covering FIFA, American, Asian, and European APIs
+- generated Node artifact smoke test covering APIs for every collection
 - release build validated by `crates/football-championship-wasm/scripts/build-wasm.sh`
 
 ## Landing
 
 - Vitest/jsdom tests for static pages, hubs, metadata, blog rendering, and simulator initialization logic
 - FIFA component tests for seeded simulation, Monte Carlo, divisions, bracket/statistics/team/match views, persistence, export, and WASM adapter behavior
-- American/Asian/European component tests for standings, knockout logic, persistence, and adapters
+- American/CAF/OFC/Asian/UEFA/European component tests for standings, knockout logic, persistence, and adapters
 - WASM initialization test helper initializes the unified package before all adapters
-- Playwright smoke tests cover umbrella navigation, FIFA initialization plus preliminary/Monte Carlo execution, American completion, Asian completion, European initialization/completion, format links, blog rendering, and initialization of every Asian conference/variant route
+- Playwright smoke tests cover umbrella navigation, FIFA initialization plus preliminary/Monte Carlo execution, American completion, Asian completion, European club and UEFA international initialization/completion, format links, blog rendering, and initialization of every Asian conference/variant route
 
 ## Python data pipeline
 

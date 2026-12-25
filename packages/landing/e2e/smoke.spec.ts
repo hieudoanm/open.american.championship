@@ -26,9 +26,7 @@ test("simulation hub links all championship collections", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: /asian championship/i }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: /champions league/i }),
-  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /^europe/i })).toBeVisible();
 });
 
 test("American hub links all formats", async ({ page }) => {
@@ -197,11 +195,20 @@ test("American cup simulator completes qualifying and bracket rounds", async ({
   await expect(page.getByText("50/50")).toBeVisible();
 });
 
-test("Europe hub links Swiss, league, and cup formats", async ({ page }) => {
+test("Europe hubs link club and international formats", async ({ page }) => {
   await page.goto("/simulation/europe");
   await expect(
-    page.getByRole("heading", { name: /champions league/i }).first(),
+    page.getByRole("heading", { name: /europe simulations/i }).first(),
   ).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Clubs/ })).toHaveAttribute(
+    "href",
+    "/simulation/europe/clubs/",
+  );
+  await expect(
+    page.getByRole("link", { name: /^International/ }),
+  ).toHaveAttribute("href", "/simulation/europe/international/");
+
+  await page.goto("/simulation/europe/clubs");
   await expect(page.getByRole("link", { name: /swiss · full/i })).toBeVisible();
   await expect(
     page.getByRole("link", { name: /swiss \+ knockout/i }),
@@ -212,10 +219,51 @@ test("Europe hub links Swiss, league, and cup formats", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: /double elimination/i }),
   ).toBeVisible();
+
+  await page.goto("/simulation/europe/international");
+  await expect(
+    page.getByRole("link", { name: /UEFA Championship Cup/ }),
+  ).toHaveAttribute("href", "/simulation/europe/international/cup/");
+  await expect(
+    page.getByRole("link", { name: /UEFA Three-Division League/ }),
+  ).toHaveAttribute("href", "/simulation/europe/international/league/");
+});
+
+test("UEFA cup simulator completes qualifying and bracket rounds", async ({
+  page,
+}) => {
+  await page.goto("/simulation/europe/international/cup");
+  await expect(
+    page.getByRole("heading", { name: "UEFA Championship Cup" }),
+  ).toBeVisible();
+  await expect(page.getByText("0/54")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Qualifying round" }),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: "Simulate cup" }).click();
+  await expect(page.getByText("54/54")).toBeVisible({ timeout: 30_000 });
+});
+
+test("UEFA three-division league completes and advances season", async ({
+  page,
+}) => {
+  await page.goto("/simulation/europe/international/league");
+  await expect(
+    page.getByRole("heading", { name: "UEFA Three-Division League" }),
+  ).toBeVisible();
+  await expect(page.getByText("0/970")).toBeVisible();
+
+  await page.getByRole("button", { name: "Simulate season" }).click();
+  await expect(page.getByText("970/970")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("3/3")).toBeVisible();
+
+  await page.getByRole("button", { name: /^Advance to season 2$/ }).click();
+  await expect(page.getByText("0/970")).toBeVisible();
 });
 
 test("Europe single round-robin league completes", async ({ page }) => {
-  await page.goto("/simulation/europe/league/single");
+  await page.goto("/simulation/europe/clubs/league/single");
   await expect(
     page.getByRole("button", { name: "Simulate Round 1" }),
   ).toBeVisible({ timeout: 30_000 });
@@ -395,11 +443,31 @@ const initializationRoutes: { route: string; control: string }[] = [
   { route: "/simulation/african/league", control: "Simulate round 1" },
   { route: "/simulation/oceania/cup", control: "Simulate Qualifying round" },
   { route: "/simulation/oceania/league", control: "Simulate round 1" },
-  { route: "/simulation/europe/swiss/full", control: "Generate Round 1" },
-  { route: "/simulation/europe/swiss/knockout", control: "Generate Round 1" },
-  { route: "/simulation/europe/league/single", control: "Simulate Round 1" },
-  { route: "/simulation/europe/league/double", control: "Simulate Round 1" },
-  { route: "/simulation/europe/cup/single", control: "Simulate Round of 128" },
+  {
+    route: "/simulation/europe/international/cup",
+    control: "Simulate Qualifying round",
+  },
+  {
+    route: "/simulation/europe/international/league",
+    control: "Simulate round 1",
+  },
+  { route: "/simulation/europe/clubs/swiss/full", control: "Generate Round 1" },
+  {
+    route: "/simulation/europe/clubs/swiss/knockout",
+    control: "Generate Round 1",
+  },
+  {
+    route: "/simulation/europe/clubs/league/single",
+    control: "Simulate Round 1",
+  },
+  {
+    route: "/simulation/europe/clubs/league/double",
+    control: "Simulate Round 1",
+  },
+  {
+    route: "/simulation/europe/clubs/cup/single",
+    control: "Simulate Round of 128",
+  },
   {
     route: "/simulation/fifa/divisions",
     control: "Simulate next round in every division",
@@ -456,7 +524,7 @@ for (const { route, control } of initializationRoutes) {
 test("Europe double-elimination cup initializes the WASM simulator", async ({
   page,
 }) => {
-  await page.goto("/simulation/europe/cup/double");
+  await page.goto("/simulation/europe/clubs/cup/double");
   await expect(page.getByRole("button", { name: /^Simulate W1/ })).toBeVisible({
     timeout: 30_000,
   });

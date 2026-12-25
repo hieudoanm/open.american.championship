@@ -2,19 +2,25 @@
 
 ## Route hierarchy
 
-- `/` — marketing landing page with four collection cards.
-- `/simulation` — umbrella hub with FIFA, American, Asian, and European collection cards.
+- `/` — marketing landing page with six collection cards.
+- `/simulation` — umbrella hub with FIFA, American, CAF, OFC, Asian, and European collection cards.
 - `/simulation/fifa` — FIFA mode picker.
 - `/simulation/fifa/seed` — interactive seeded tournament with dashboard, preliminary, bracket, teams, matches, and statistics tabs.
 - `/simulation/fifa/monte-carlo` — Monte Carlo configuration and aggregate results.
 - `/simulation/fifa/divisions` — federation league pyramid.
 - `/simulation/american` — American format picker.
 - `/simulation/american/league` — divisional league picker.
+- `/simulation/african` — CAF cup and three-division league picker.
+- `/simulation/oceania` — OFC cup and single-division league picker.
 - `/simulation/asian` — Asian format picker grouped by ASEAN league, ASEAN cup, East Asia, and conference formats.
-- `/simulation/europe` — Europe picker grouped by Swiss, league, and cup formats.
-- `/simulation/europe/swiss/{full,knockout}` — Swiss simulators.
-- `/simulation/europe/league/{single,double}` — compact league simulators.
-- `/simulation/europe/cup/{single,double}` — 128-club cup simulators.
+- `/simulation/europe` — Europe picker for club and international collections.
+- `/simulation/europe/clubs` — club picker grouped by Swiss, league, and cup formats.
+- `/simulation/europe/clubs/swiss/{full,knockout}` — Swiss simulators.
+- `/simulation/europe/clubs/league/{single,double}` — compact league simulators.
+- `/simulation/europe/clubs/cup/{single,double}` — 128-club cup simulators.
+- `/simulation/europe/international` — UEFA international picker.
+- `/simulation/europe/international/cup` — 55-association UEFA cup simulator.
+- `/simulation/europe/international/league` — 20/20/15 three-division UEFA league simulator.
 - `/blog` — static blog index and article pages.
 
 ## Visual system

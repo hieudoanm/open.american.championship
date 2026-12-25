@@ -20,6 +20,15 @@ export const AFRICAN_TEAMS: AmericanTeam[] = (
   }));
 export const AFRICAN_TEAM_COUNT = AFRICAN_TEAMS.length;
 
+export const UEFA_TEAMS: AmericanTeam[] = (fifaTeamsJson as FifaTeamSnapshot[])
+  .filter((team) => team.confederation === "UEFA")
+  .map((team) => ({
+    ...team,
+    confederation: "UEFA",
+    rankingType: "FIFA",
+  }));
+export const UEFA_TEAM_COUNT = UEFA_TEAMS.length;
+
 const oceaniaEstimatedTeam = (
   id: string,
   name: string,

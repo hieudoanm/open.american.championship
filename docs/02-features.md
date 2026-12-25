@@ -25,6 +25,21 @@
 - movement summaries and zone-colored standings
 - browser persistence and JSON import/export
 
+## CAF Championship
+
+- seeded cup: all 54 CAF associations, seeds 1–10 advance to the round of 32, seeds 11–54 play 22 qualifying ties
+- three-division league: 18 teams per division in double round robins
+- direct three-up/three-down movement applied when advancing completed seasons
+- deterministic extra time and penalty shootouts
+- browser persistence and JSON import/export
+
+## OFC Championship
+
+- seeded cup: all 13 OFC associations, seeds 1–3 advance to the quarter-finals, seeds 4–13 play five qualifying ties
+- one-division league: 13 teams, 13 rounds, 78 matches, one bye per team
+- deterministic extra time and penalty shootouts
+- browser persistence and JSON import/export
+
 ## Asian Championship
 
 - ASEAN all league, tiered league, and top-eight format
@@ -33,6 +48,15 @@
 - AFC East–West conference championships in 1–4 division variants
 - AFC East–West–South–Central conference championships and four-conference cup
 - seeded promotion/relegation and cross-conference knockout rules
+- browser persistence and JSON import/export
+
+## UEFA international
+
+- seeded cup: all 55 UEFA associations, seeds 1–9 advance to the round of 32, seeds 10–55 play 23 qualifying ties
+- three-division league: seeded divisions of 20, 20 and 15 associations
+- double round robins: 38 rounds in Divisions A/B and 30 rounds in odd-sized Division C
+- direct three-up/three-down movement applied when advancing completed seasons
+- deterministic extra time and penalty shootouts
 - browser persistence and JSON import/export
 
 ## Europe / Champions League

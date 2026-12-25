@@ -1,12 +1,12 @@
 //! Deterministic football championship simulation engine.
 //!
-//! This crate embeds frozen FIFA, American, and Asian ranking snapshots plus a
-//! curated European club fallback database. Shared deterministic random, rating,
-//! Poisson-match, round-robin, extra-time, and penalty primitives live at the
-//! crate root; American competition formats live in `american`, Asian formats in
-//! `asian`, European club formats in `europe`, and the self-contained FIFA
-//! formats in `fifa`. All randomness is derived only from the tournament seed
-//! and match id.
+//! This crate embeds frozen FIFA, American, African, Asian, and UEFA national-team
+//! ranking snapshots plus curated OFC national-team and European club fallback data.
+//! Shared deterministic random, rating, Poisson-match, round-robin, extra-time, and
+//! penalty primitives live at the crate root; confederation-specific formats live in
+//! `american`, `african`, `asian`, `europe`, `oceania`, and `uefa`, and the
+//! self-contained FIFA formats live in `fifa`. All randomness is derived only from
+//! the tournament seed and match id.
 
 pub mod african;
 pub mod american;
@@ -18,6 +18,7 @@ pub mod oceania;
 pub mod random;
 pub(crate) mod seeded_cup;
 pub mod types;
+pub mod uefa;
 
 pub use american::*;
 pub use match_engine::*;

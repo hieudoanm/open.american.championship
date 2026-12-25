@@ -2,7 +2,7 @@
 
 ## Umbrella visitor
 
-- As a visitor, I can open `/simulation` and choose the FIFA, American, Asian, or European championship collection.
+- As a visitor, I can open `/simulation` and choose the FIFA, American, CAF, OFC, Asian, or European championship collection.
 - As a visitor, I can understand each format from its hub card before opening it.
 - As a visitor, I can navigate back and forth between formats without losing other saved simulations.
 - As a reader, I can open `/blog` and read engineering notes as static pages.
@@ -21,6 +21,20 @@
 - As a user, I can choose between three-division, four-division, and cup formats.
 - As a user, I can simulate round by round or complete the competition at once.
 - As a user, I can inspect promotion, relegation, playoff, and championship outcomes.
+- As a user, I can reset a competition with a new seed or export/import its JSON state.
+
+## CAF/OFC/UEFA national-team simulator user
+
+- As a user, I can choose a confederation cup or divisional league format.
+- As a user, I can simulate individual rounds or complete the competition at once.
+- As a user, I can inspect seeded brackets, tables, promotion/relegation movement, and champions.
+- As a user, I can advance completed divisional league seasons or export/import JSON state.
+
+## European club simulator user
+
+- As a user, I can choose Swiss, round-robin league, single-elimination cup, or double-elimination cup formats.
+- As a user, I can simulate rounds incrementally or complete the competition at once.
+- As a user, I can inspect pairings, standings, brackets, statistics, and champions.
 - As a user, I can reset a competition with a new seed or export/import its JSON state.
 
 ## Asian simulator user

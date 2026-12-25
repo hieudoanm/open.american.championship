@@ -22,7 +22,7 @@ The FIFA collection uses the 211-row `fifa_teams.json` snapshot directly. Associ
 
 ## Shared championship teams
 
-American and Asian collection team models embed ranking metadata plus deterministic ids. European clubs instead carry association, Opta coefficient/attack/defence or rating, seed, league, and club-rank metadata derived from the Opta power-ranking CSVs. Europe uses its own deterministic `matchsim`/`format` goal and knockout-resolution functions because venue orientation, coefficients, and club ratings differ from the national-team championship engines.
+American, CAF, OFC, Asian, and UEFA national-team models embed ranking metadata plus deterministic ids. European clubs instead carry association, Opta coefficient/attack/defence or rating, seed, league, and club-rank metadata derived from the Opta power-ranking CSVs. Europe uses its own deterministic `matchsim`/`format` goal and knockout-resolution functions because venue orientation, coefficients, and club ratings differ from the national-team championship engines.
 
 ## Matches
 
@@ -30,7 +30,7 @@ Matches include participant ids/placeholders, goals, expected goals, status, rou
 
 ## Leagues
 
-A league contains teams, rounds, pairings, byes, standings inputs, seed, variance, and completion metadata. Odd team counts produce one bye per round. FIFA federation divisions use double round robins; American/Asian league formats use their documented single or double round-robin rules.
+A league contains teams, rounds, pairings, byes, standings inputs, seed, variance, and completion metadata. Odd team counts produce one bye per round. FIFA federation divisions use double round robins; American/CAF/OFC/Asian/UEFA league formats use their documented single or double round-robin rules.
 
 ## FIFA tournament state
 
@@ -45,6 +45,15 @@ American state covers:
 - promotion/relegation/championship playoffs
 - movement outcomes
 - seeded cup brackets
+
+## CAF, OFC, and UEFA national-team collections
+
+CAF, OFC, and UEFA state covers:
+
+- seeded cup brackets with qualifying rounds feeding fixed knockout slots
+- CAF and UEFA multi-division league shells, memberships, movement outcomes, season state, and champions
+- OFC single-division round-robin league state and champion
+- ranking snapshot provenance and explicit estimated/unranked markers where applicable
 
 ## Asian collections
 

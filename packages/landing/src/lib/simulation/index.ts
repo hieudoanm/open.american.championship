@@ -23,6 +23,10 @@ import type {
   ThreeDivisionLeagueInfo,
   ThreeDivisionMovement,
   ThreeDivisionalTournament,
+  UefaDivisionId,
+  UefaDivisionMovement,
+  UefaDivisionalLeagueInfo,
+  UefaDivisionalTournament,
 } from "./types";
 import { simulationWasm } from "./wasm";
 
@@ -94,6 +98,22 @@ export const AFRICAN_DIVISION_MATCH_COUNT = 306;
 export const AFRICAN_DIVISIONAL_MATCH_COUNT = 918;
 export const AFRICAN_PROMOTION_COUNT = 3;
 export const AFRICAN_RELEGATION_COUNT = 3;
+
+export const UEFA_CUP_TEAM_COUNT = 55;
+export const UEFA_CUP_AUTO_SEEDS = 9;
+export const UEFA_CUP_QUALIFYING_TEAMS = 46;
+export const UEFA_CUP_QUALIFYING_MATCHES = 23;
+export const UEFA_CUP_TOTAL_MATCHES = 54;
+export const UEFA_CUP_ROUND_SEQUENCE = AMERICAN_CUP_ROUND_SEQUENCE;
+export const UEFA_CUP_ROUND_LABELS = AMERICAN_CUP_ROUND_LABELS;
+
+export const UEFA_DIVISION_IDS: readonly UefaDivisionId[] = ["A", "B", "C"];
+export const UEFA_DIVISION_SIZES = [20, 20, 15] as const;
+export const UEFA_DIVISION_ROUNDS = [38, 38, 30] as const;
+export const UEFA_DIVISION_MATCH_COUNTS = [380, 380, 210] as const;
+export const UEFA_DIVISIONAL_MATCH_COUNT = 970;
+export const UEFA_PROMOTION_COUNT = 3;
+export const UEFA_RELEGATION_COUNT = 3;
 
 export const DIVISION_IDS: readonly DivisionId[] = ["A", "B", "C", "D"];
 export const DIVISION_SIZES = { A: 13, B: 13, C: 13, D: 12 } as const;
@@ -493,6 +513,110 @@ export const advanceAfricanDivisionalSeason = (
     tournament,
     seed,
   ) as AfricanDivisionalTournament;
+
+// ---- UEFA championship formats --------------------------------------
+
+export const createUefaCup = (
+  seed = "uefa-championship-cup-2026",
+): CupTournament => wasm().createUefaCup(seed) as CupTournament;
+
+export const simulateUefaCupMatch = (
+  cup: CupTournament,
+  matchId: string,
+  variance = DEFAULT_MATCH_VARIANCE,
+): CupTournament =>
+  wasm().simulateUefaCupMatch(cup, matchId, variance) as CupTournament;
+
+export const simulateUefaCupRound = (
+  cup: CupTournament,
+  round: CupRound,
+  variance = DEFAULT_MATCH_VARIANCE,
+): CupTournament =>
+  wasm().simulateUefaCupRound(cup, round, variance) as CupTournament;
+
+export const simulateWholeUefaCup = (
+  cup: CupTournament,
+  variance = DEFAULT_MATCH_VARIANCE,
+): CupTournament => wasm().simulateWholeUefaCup(cup, variance) as CupTournament;
+
+export const uefaCupInfo = (cup: CupTournament): CupInfo =>
+  wasm().uefaCupInfo(cup) as CupInfo;
+
+export const createUefaDivisionalLeague = (
+  seed = "uefa-three-division-league-2026",
+): UefaDivisionalTournament =>
+  wasm().createUefaDivisionalLeague(seed) as UefaDivisionalTournament;
+
+export const simulateUefaDivisionalMatch = (
+  tournament: UefaDivisionalTournament,
+  divisionId: UefaDivisionId,
+  matchId: string,
+  variance = DEFAULT_MATCH_VARIANCE,
+): UefaDivisionalTournament =>
+  wasm().simulateUefaDivisionalMatch(
+    tournament,
+    divisionId,
+    matchId,
+    variance,
+  ) as UefaDivisionalTournament;
+
+export const simulateUefaDivisionalRound = (
+  tournament: UefaDivisionalTournament,
+  divisionId: UefaDivisionId,
+  roundNumber: number,
+  variance = DEFAULT_MATCH_VARIANCE,
+): UefaDivisionalTournament =>
+  wasm().simulateUefaDivisionalRound(
+    tournament,
+    divisionId,
+    roundNumber,
+    variance,
+  ) as UefaDivisionalTournament;
+
+export const simulateWholeUefaDivision = (
+  tournament: UefaDivisionalTournament,
+  divisionId: UefaDivisionId,
+  variance = DEFAULT_MATCH_VARIANCE,
+): UefaDivisionalTournament =>
+  wasm().simulateWholeUefaDivision(
+    tournament,
+    divisionId,
+    variance,
+  ) as UefaDivisionalTournament;
+
+export const simulateWholeUefaDivisionalLeague = (
+  tournament: UefaDivisionalTournament,
+  variance = DEFAULT_MATCH_VARIANCE,
+): UefaDivisionalTournament =>
+  wasm().simulateWholeUefaDivisionalLeague(
+    tournament,
+    variance,
+  ) as UefaDivisionalTournament;
+
+export const uefaDivisionalLeagueInfo = (
+  tournament: UefaDivisionalTournament,
+): UefaDivisionalLeagueInfo =>
+  wasm().uefaDivisionalLeagueInfo(tournament) as UefaDivisionalLeagueInfo;
+
+export const uefaDivisionMovement = (
+  tournament: UefaDivisionalTournament,
+  divisionId: UefaDivisionId,
+): UefaDivisionMovement =>
+  wasm().uefaDivisionMovement(tournament, divisionId) as UefaDivisionMovement;
+
+export const uefaDivisionalMovement = (
+  tournament: UefaDivisionalTournament,
+): UefaDivisionMovement[] =>
+  wasm().uefaDivisionalMovement(tournament) as UefaDivisionMovement[];
+
+export const advanceUefaDivisionalSeason = (
+  tournament: UefaDivisionalTournament,
+  seed?: string,
+): UefaDivisionalTournament =>
+  wasm().advanceUefaDivisionalSeason(
+    tournament,
+    seed,
+  ) as UefaDivisionalTournament;
 
 // ---- OFC / Oceania championship formats --------------------------------------
 

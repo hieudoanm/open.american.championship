@@ -827,6 +827,231 @@ pub fn advance_african_divisional_season(
     to_js(&next)
 }
 
+// ---- UEFA championship formats --------------------------------------
+
+#[wasm_bindgen(js_name = getUefaTeams)]
+pub fn get_uefa_teams() -> Result<JsValue, JsValue> {
+    to_js(core::uefa::uefa_teams())
+}
+
+#[wasm_bindgen(js_name = getUefaTeamCount)]
+pub fn get_uefa_team_count() -> usize {
+    core::uefa::UEFA_TEAM_COUNT
+}
+
+#[wasm_bindgen(js_name = getUefaCupConstants)]
+pub fn get_uefa_cup_constants() -> Result<JsValue, JsValue> {
+    to_js(&serde_json::json!({
+        "teamCount": core::uefa::UEFA_CUP_TEAM_COUNT,
+        "autoSeeds": core::uefa::UEFA_CUP_AUTO_SEEDS,
+        "qualifyingTeams": core::uefa::UEFA_CUP_QUALIFYING_TEAMS,
+        "qualifyingMatches": core::uefa::UEFA_CUP_QUALIFYING_MATCHES,
+        "totalMatches": core::uefa::UEFA_CUP_TOTAL_MATCHES,
+        "roundSequence": core::uefa::UEFA_CUP_ROUND_SEQUENCE,
+        "roundLabels": {
+            "QUALIFYING": core::uefa::uefa_cup_round_label(core::CupRound::Qualifying),
+            "ROUND_OF_32": core::uefa::uefa_cup_round_label(core::CupRound::RoundOf32),
+            "ROUND_OF_16": core::uefa::uefa_cup_round_label(core::CupRound::RoundOf16),
+            "QUARTER_FINALS": core::uefa::uefa_cup_round_label(core::CupRound::QuarterFinals),
+            "SEMI_FINALS": core::uefa::uefa_cup_round_label(core::CupRound::SemiFinals),
+            "FINAL": core::uefa::uefa_cup_round_label(core::CupRound::Final),
+        }
+    }))
+}
+
+#[wasm_bindgen(js_name = createUefaCup)]
+pub fn create_uefa_cup(seed: Option<String>) -> Result<JsValue, JsValue> {
+    let cup = engine_error(core::uefa::create_default_uefa_cup(
+        &seed.unwrap_or_else(|| "uefa-championship-cup-2026".to_string()),
+    ))?;
+    to_js(&cup)
+}
+
+#[wasm_bindgen(js_name = simulateUefaCupMatch)]
+pub fn simulate_uefa_cup_match(
+    cup: JsValue,
+    match_id: &str,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let cup: core::CupTournament = from_js(cup)?;
+    let next = engine_error(core::uefa::simulate_uefa_cup_match(
+        &cup,
+        match_id,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateUefaCupRound)]
+pub fn simulate_uefa_cup_round(
+    cup: JsValue,
+    round: &str,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let cup: core::CupTournament = from_js(cup)?;
+    let next = engine_error(core::uefa::simulate_uefa_cup_round(
+        &cup,
+        cup_round(round)?,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateWholeUefaCup)]
+pub fn simulate_whole_uefa_cup(cup: JsValue, variance: Option<f64>) -> Result<JsValue, JsValue> {
+    let cup: core::CupTournament = from_js(cup)?;
+    let next = engine_error(core::uefa::simulate_whole_uefa_cup(
+        &cup,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateWholeUefaCupFromSeed)]
+pub fn simulate_whole_uefa_cup_from_seed(seed: Option<String>) -> Result<JsValue, JsValue> {
+    let cup = engine_error(core::uefa::simulate_whole_default_uefa_cup(
+        &seed.unwrap_or_else(|| "uefa-championship-cup-2026".to_string()),
+    ))?;
+    to_js(&cup)
+}
+
+#[wasm_bindgen(js_name = uefaCupInfo)]
+pub fn uefa_cup_info(cup: JsValue) -> Result<JsValue, JsValue> {
+    let cup: core::CupTournament = from_js(cup)?;
+    to_js(&core::uefa::uefa_cup_info(&cup))
+}
+
+#[wasm_bindgen(js_name = getUefaDivisionConstants)]
+pub fn get_uefa_division_constants() -> Result<JsValue, JsValue> {
+    to_js(&serde_json::json!({
+        "teamCount": core::uefa::UEFA_TEAM_COUNT,
+        "divisionIds": core::uefa::UEFA_DIVISION_IDS,
+        "divisionCount": core::uefa::UEFA_DIVISION_COUNT,
+        "divisionSizes": core::uefa::UEFA_DIVISION_SIZES,
+        "divisionRounds": core::uefa::UEFA_DIVISION_ROUNDS,
+        "divisionMatchCounts": core::uefa::UEFA_DIVISION_MATCH_COUNTS,
+        "totalMatchCount": core::uefa::UEFA_DIVISIONAL_MATCH_COUNT,
+        "promotionCount": core::uefa::UEFA_PROMOTION_COUNT,
+        "relegationCount": core::uefa::UEFA_RELEGATION_COUNT,
+    }))
+}
+
+#[wasm_bindgen(js_name = createUefaDivisionalLeague)]
+pub fn create_uefa_divisional_league(seed: Option<String>) -> Result<JsValue, JsValue> {
+    let tournament = engine_error(core::uefa::create_default_uefa_divisional_league(
+        &seed.unwrap_or_else(|| "uefa-three-division-league-2026".to_string()),
+    ))?;
+    to_js(&tournament)
+}
+
+#[wasm_bindgen(js_name = simulateUefaDivisionalMatch)]
+pub fn simulate_uefa_divisional_match(
+    tournament: JsValue,
+    division: &str,
+    match_id: &str,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let tournament: core::uefa::UefaDivisionalTournament = from_js(tournament)?;
+    let next = engine_error(core::uefa::simulate_uefa_divisional_match(
+        &tournament,
+        division_id(division)?,
+        match_id,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateUefaDivisionalRound)]
+pub fn simulate_uefa_divisional_round(
+    tournament: JsValue,
+    division: &str,
+    round_number: u32,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let tournament: core::uefa::UefaDivisionalTournament = from_js(tournament)?;
+    let next = engine_error(core::uefa::simulate_uefa_divisional_round(
+        &tournament,
+        division_id(division)?,
+        round_number,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateWholeUefaDivision)]
+pub fn simulate_whole_uefa_division(
+    tournament: JsValue,
+    division: &str,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let tournament: core::uefa::UefaDivisionalTournament = from_js(tournament)?;
+    let next = engine_error(core::uefa::simulate_whole_uefa_division(
+        &tournament,
+        division_id(division)?,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateWholeUefaDivisionalLeague)]
+pub fn simulate_whole_uefa_divisional_league(
+    tournament: JsValue,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let tournament: core::uefa::UefaDivisionalTournament = from_js(tournament)?;
+    let next = engine_error(core::uefa::simulate_whole_uefa_divisional_league(
+        &tournament,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateWholeUefaDivisionalLeagueFromSeed)]
+pub fn simulate_whole_uefa_divisional_league_from_seed(
+    seed: Option<String>,
+) -> Result<JsValue, JsValue> {
+    let tournament = engine_error(core::uefa::simulate_whole_default_uefa_divisional_league(
+        &seed.unwrap_or_else(|| "uefa-three-division-league-2026".to_string()),
+    ))?;
+    to_js(&tournament)
+}
+
+#[wasm_bindgen(js_name = uefaDivisionalLeagueInfo)]
+pub fn uefa_divisional_league_info(tournament: JsValue) -> Result<JsValue, JsValue> {
+    let tournament: core::uefa::UefaDivisionalTournament = from_js(tournament)?;
+    to_js(&core::uefa::uefa_divisional_league_info(&tournament))
+}
+
+#[wasm_bindgen(js_name = uefaDivisionMovement)]
+pub fn uefa_division_movement(tournament: JsValue, division: &str) -> Result<JsValue, JsValue> {
+    let tournament: core::uefa::UefaDivisionalTournament = from_js(tournament)?;
+    let movement = engine_error(core::uefa::uefa_division_movement(
+        &tournament,
+        division_id(division)?,
+    ))?;
+    to_js(&movement)
+}
+
+#[wasm_bindgen(js_name = uefaDivisionalMovement)]
+pub fn uefa_divisional_movement(tournament: JsValue) -> Result<JsValue, JsValue> {
+    let tournament: core::uefa::UefaDivisionalTournament = from_js(tournament)?;
+    let movement = engine_error(core::uefa::uefa_divisional_movement(&tournament))?;
+    to_js(&movement)
+}
+
+#[wasm_bindgen(js_name = advanceUefaDivisionalSeason)]
+pub fn advance_uefa_divisional_season(
+    tournament: JsValue,
+    seed: Option<String>,
+) -> Result<JsValue, JsValue> {
+    let tournament: core::uefa::UefaDivisionalTournament = from_js(tournament)?;
+    let next = engine_error(core::uefa::advance_uefa_divisional_season(
+        &tournament,
+        seed.as_deref(),
+    ))?;
+    to_js(&next)
+}
+
 // ---- OFC / Oceania championship formats --------------------------------------
 
 #[wasm_bindgen(js_name = getOceaniaTeams)]

@@ -57,8 +57,8 @@ const features = [
   },
   {
     icon: PiTrophy,
-    title: "Champions League",
-    text: "European clubs from the Opta power rankings across Swiss systems, round-robin leagues and single or double-elimination cups.",
+    title: "European championships",
+    text: "Opta-ranked clubs across Swiss, league and cup formats plus all 55 UEFA associations in international cup and divisional-league simulations.",
   },
   {
     icon: PiGlobeHemisphereEast,
@@ -141,17 +141,17 @@ export default function HomePage() {
       <section className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-14">
         <div>
           <p className="mb-4 text-sm font-semibold tracking-[0.25em] uppercase">
-            6 collections · 32 formats · 1 engine
+            6 collections · 34 formats · 1 engine
           </p>
           <h1 className="max-w-4xl text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
             Simulate football championships from first whistle to trophy.
           </h1>
           <p className="mt-6 max-w-2xl text-lg opacity-75">
-            Run a 211-team FIFA Open World Cup plus American, CAF, OFC, Asian
-            and Champions League universes powered by one deterministic Rust
-            engine: global brackets, Monte Carlo analysis, divisional leagues,
-            promotion and relegation playoffs, conference systems, Swiss formats
-            and knockout cups — entirely in your browser.
+            Run a 211-team FIFA Open World Cup plus American, CAF, OFC, Asian,
+            UEFA international and Champions League universes powered by one
+            deterministic Rust engine: global brackets, Monte Carlo analysis,
+            divisional leagues, promotion and relegation playoffs, conference
+            systems, Swiss formats and knockout cups — entirely in your browser.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/simulation" className="btn btn-primary">
@@ -170,7 +170,7 @@ export default function HomePage() {
               Asian formats <PiGlobeHemisphereEast aria-hidden="true" />
             </Link>
             <Link href="/simulation/europe" className="btn btn-outline">
-              Champions League <PiTrophy aria-hidden="true" />
+              European formats <PiTrophy aria-hidden="true" />
             </Link>
             <Link href="/simulation/american" className="btn btn-outline">
               American formats <PiGlobeHemisphereWest aria-hidden="true" />
@@ -337,14 +337,15 @@ export default function HomePage() {
                 aria-hidden="true"
               />
             </div>
-            <h3 className="mt-5 text-3xl font-black">Champions League</h3>
+            <h3 className="mt-5 text-3xl font-black">Europe</h3>
             <p className="mt-2 text-sm font-semibold opacity-70">
-              16–128 clubs · 6 formats · Swiss, league and cup systems
+              16–128 clubs + 55 UEFA teams · 8 formats · clubs and
+              internationals
             </p>
             <p className="mt-4 text-sm opacity-75">
-              Opta-rated European clubs in a full 15-round Swiss marathon, a
-              10-round Swiss phase feeding a top-eight knockout, compact round
-              robins, and 128-club single or double-elimination cups. Top club:{" "}
+              Opta-rated European clubs in Swiss, round-robin and cup systems,
+              plus all 55 UEFA associations in a seeded international cup and a
+              20/20/15 three-division league. Top club:{" "}
               {europeTopThree[0].name}.
             </p>
           </Link>

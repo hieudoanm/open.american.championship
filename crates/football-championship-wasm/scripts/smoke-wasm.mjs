@@ -274,6 +274,124 @@ assert.ok(
   )
 );
 
+// Exercise the UEFA championship APIs from the same unified module.
+assert.equal(wasm.getUefaTeamCount(), 55);
+assert.equal(wasm.getUefaTeams().length, 55);
+assert.equal(wasm.getUefaTeams()[0].name, 'Spain');
+assert.equal(wasm.getUefaCupConstants().teamCount, 55);
+assert.equal(wasm.getUefaCupConstants().autoSeeds, 9);
+assert.equal(wasm.getUefaCupConstants().qualifyingMatches, 23);
+assert.equal(wasm.getUefaCupConstants().totalMatches, 54);
+assert.deepEqual(wasm.getUefaDivisionConstants().divisionSizes, [20, 20, 15]);
+assert.deepEqual(wasm.getUefaDivisionConstants().divisionRounds, [38, 38, 30]);
+assert.deepEqual(wasm.getUefaDivisionConstants().divisionMatchCounts, [
+  380, 380, 210
+]);
+assert.equal(wasm.getUefaDivisionConstants().totalMatchCount, 970);
+
+const uefaCup = wasm.simulateWholeUefaCupFromSeed();
+assert.equal(uefaCup.status, 'COMPLETED');
+assert.equal(uefaCup.championTeamId, 'fifa-43967');
+assert.equal(uefaCup.teams.length, 55);
+assert.equal(uefaCup.matches.length, 54);
+assert.equal(uefaCup.rounds.QUALIFYING.length, 23);
+assert.equal(wasm.uefaCupInfo(uefaCup).matchesPlayed, 54);
+
+const initialUefaCup = wasm.createUefaCup();
+const uefaCupAfterQualifying = wasm.simulateUefaCupRound(
+  initialUefaCup,
+  'QUALIFYING'
+);
+assert.equal(
+  uefaCupAfterQualifying.matches.filter(
+    (match) => match.round === 'QUALIFYING' && match.status === 'COMPLETED'
+  ).length,
+  23
+);
+const uefaCupAfterWhole = wasm.simulateWholeUefaCup(
+  uefaCupAfterQualifying
+);
+assert.deepEqual(uefaCupAfterWhole, uefaCup);
+const firstUefaCupMatch = initialUefaCup.matches.find(
+  (match) => match.round === 'QUALIFYING'
+);
+const uefaCupAfterMatch = wasm.simulateUefaCupMatch(
+  initialUefaCup,
+  firstUefaCupMatch.id
+);
+assert.equal(
+  uefaCupAfterMatch.matches.find((match) => match.id === firstUefaCupMatch.id)
+    .status,
+  'COMPLETED'
+);
+
+const uefaLeague = wasm.simulateWholeUefaDivisionalLeagueFromSeed();
+assert.equal(uefaLeague.status, 'COMPLETED');
+assert.equal(uefaLeague.championTeamId, 'fifa-43963');
+assert.equal(uefaLeague.divisions.length, 3);
+assert.deepEqual(
+  uefaLeague.divisions.map((division) => division.league.teams.length),
+  [20, 20, 15]
+);
+assert.deepEqual(
+  uefaLeague.divisions.map((division) => division.league.rounds.length),
+  [38, 38, 30]
+);
+assert.equal(
+  uefaLeague.divisions.flatMap((division) =>
+    division.league.rounds.flatMap((round) => round.matches)
+  ).length,
+  970
+);
+assert.equal(wasm.uefaDivisionalLeagueInfo(uefaLeague).playedCount, 970);
+
+const initialUefaLeague = wasm.createUefaDivisionalLeague();
+const firstUefaLeagueMatch =
+  initialUefaLeague.divisions[0].league.rounds[0].matches[0];
+const uefaAfterMatch = wasm.simulateUefaDivisionalMatch(
+  initialUefaLeague,
+  'A',
+  firstUefaLeagueMatch.id
+);
+assert.equal(
+  uefaAfterMatch.divisions[0].league.rounds[0].matches[0].firstGoals !== null,
+  true
+);
+const uefaAfterRound = wasm.simulateUefaDivisionalRound(
+  uefaAfterMatch,
+  'A',
+  1
+);
+assert.equal(
+  uefaAfterRound.divisions[0].league.rounds[0].matches.every(
+    (match) => match.firstGoals !== null
+  ),
+  true
+);
+const uefaAfterDivision = wasm.simulateWholeUefaDivision(
+  uefaAfterRound,
+  'A'
+);
+assert.equal(
+  wasm.uefaDivisionalLeagueInfo(uefaAfterDivision).playedCount,
+  380
+);
+const uefaAfterSeason = wasm.simulateWholeUefaDivisionalLeague(
+  uefaAfterDivision
+);
+assert.deepEqual(uefaAfterSeason, uefaLeague);
+const uefaMovement = wasm.uefaDivisionMovement(uefaLeague, 'B');
+assert.equal(uefaMovement.promotedTeamIds.length, 3);
+assert.equal(uefaMovement.relegatedTeamIds.length, 3);
+assert.equal(wasm.uefaDivisionalMovement(uefaLeague).length, 3);
+const uefaSeasonTwo = wasm.advanceUefaDivisionalSeason(uefaLeague);
+assert.equal(uefaSeasonTwo.season, 2);
+assert.equal(uefaSeasonTwo.status, 'SCHEDULED');
+assert.deepEqual(
+  uefaSeasonTwo.divisions.map((division) => division.league.teams.length),
+  [20, 20, 15]
+);
+
 // Exercise the OFC championship APIs from the same unified module.
 assert.equal(wasm.getOceaniaTeamCount(), 13);
 assert.equal(wasm.getOceaniaTeams().length, 13);

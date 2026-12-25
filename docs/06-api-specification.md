@@ -12,6 +12,16 @@ Exports are unprefixed and collection-specific names begin with `American`:
 - four divisions: `createAmericanDivisionalLeague`, league/knockout mutators, whole-tournament helpers, info, movement
 - three divisions: `createAmericanThreeDivisionLeague`, league/knockout mutators, whole-tournament helpers, info, movement
 
+## CAF/OFC/UEFA typed-object APIs
+
+These APIs follow the American typed-object pattern in `src/lib.rs`:
+
+- CAF names use `African`: `getAfricanTeams`, cup constants/create/simulate/info helpers, division constants/create/simulate/info/movement helpers, and `advanceAfricanDivisionalSeason`.
+- UEFA names use `Uefa`: `getUefaTeams`, cup constants/create/simulate/info helpers, division constants/create/simulate/info/movement helpers, and `advanceUefaDivisionalSeason`.
+- OFC names use `Oceania`: `getOceaniaTeams`, cup constants/create/simulate/info helpers, and league constants/create/simulate/info/standings helpers.
+
+The TypeScript adapter in `src/lib/simulation` is the supported consumer-facing interface; UI code should not call raw WASM functions directly.
+
 ## Asian JSON API
 
 Exports use snake-case JSON-in/JSON-out names, including:
