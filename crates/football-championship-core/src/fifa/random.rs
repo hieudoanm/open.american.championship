@@ -1,13 +1,6 @@
 /// FNV-1a 32-bit hash over UTF-16 code units, matching the TypeScript
 /// `charCodeAt` semantics of the original engine.
-pub fn hash_string(value: &str) -> u32 {
-    let mut hash: u32 = 2166136261;
-    for unit in value.encode_utf16() {
-        hash ^= unit as u32;
-        hash = hash.wrapping_mul(16777619);
-    }
-    hash
-}
+pub use crate::random::hash_string;
 
 #[derive(Clone, Debug)]
 pub struct Rng {

@@ -52,6 +52,14 @@ fn deterministic_prng_vectors_are_stable() {
         core::hash_string("football-championship-cup-2026:amcup-q-1"),
         1_883_547_680
     );
+    assert_eq!(
+        core::fifa::hash_string("american"),
+        core::hash_string("american")
+    );
+    assert_eq!(
+        core::europe::format::hash_string("american"),
+        core::hash_string("american")
+    );
     let mut rng = core::create_rng("football-championship-cup-2026:amcup-q-1");
     let expected = [
         0.496_916_797_710_582_6,

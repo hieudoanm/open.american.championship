@@ -12,14 +12,7 @@ pub const AWAY_DAMP: f64 = 0.78;
 pub const RATING_NORM: f64 = 72.0;
 pub const MAX_GOALS: u16 = 12;
 
-pub fn hash_string(value: &str) -> u32 {
-    let mut hash = 2_166_136_261u32;
-    for unit in value.encode_utf16() {
-        hash ^= u32::from(unit);
-        hash = hash.wrapping_mul(16_777_619);
-    }
-    hash
-}
+pub use crate::random::hash_string;
 
 #[derive(Debug, Clone)]
 pub struct FormatRng {
