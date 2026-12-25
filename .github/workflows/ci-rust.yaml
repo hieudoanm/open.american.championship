@@ -32,7 +32,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: landing-${{ github.workflow }}-${{ github.event.pull_request.number ||
+  group: rust-${{ github.workflow }}-${{ github.event.pull_request.number ||
     github.ref }}
   cancel-in-progress: true
 
@@ -55,8 +55,16 @@ jobs:
       - name: Test
         run: cargo test --workspace
       - name: Install wasm-bindgen CLI
-        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+        run: cargo install wasm-bindgen-cli --version 0.2.131 --locked
       - name: Build WebAssembly package
-        run: ./crates/american-champion-wasm/scripts/build-wasm.sh
+        run: ./crates/football-championship-wasm/scripts/build-wasm.sh
       - name: Smoke test WebAssembly package
-        run: node crates/american-champion-wasm/scripts/smoke-wasm.mjs
+        run: node crates/football-championship-wasm/scripts/smoke-wasm.mjs
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+      - name: Test ranking data pipeline
+        run: |
+          cd packages/data
+          uv sync --locked
+          uv run coverage run -m unittest discover -s tests
+          uv run coverage report

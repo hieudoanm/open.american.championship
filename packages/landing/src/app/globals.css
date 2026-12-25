@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @plugin "daisyui" {
-  themes: american-light --default;
+  themes: football-light --default;
 }
 
 @plugin "daisyui/theme" {
-  name: "american-light";
+  name: "football-light";
   default: true;
   color-scheme: "light";
   --color-base-100: oklch(1 0 0);

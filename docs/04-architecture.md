@@ -1,68 +1,48 @@
 # 04 — Architecture
 
-pnpm + Turborepo monorepo; same shape as `open.asian.championship`.
+## Monorepo layout
 
+```text
+crates/
+  football-championship-core/
+    src/
+      random.rs            # shared deterministic RNG/hash primitives
+      match_engine.rs      # shared ratings, xG, goals, ET, penalties
+      types.rs             # shared American-facing team/match types
+      american/            # American league/cup formats
+      asian/               # Asian leagues/cups/conference formats
+  football-championship-wasm/
+    src/lib.rs             # American typed-object wasm API
+    src/asian_api.rs       # Asian JSON-in/JSON-out wasm API
+packages/
+  landing/                 # shared Next.js static application
+  data/                    # unified Python/uv ranking pipeline
 ```
-open.american.championship/
-├── crates/
-│   ├── american-champion-core/   pure Rust behavioral port of the engine
-│   │   ├── src/{types,random,match_engine,league,cup,divisions,divisions3,rankings}.rs
-│   │   ├── data/american_teams.json # GENERATED — embedded Rust snapshot
-│   │   └── tests/engine.rs          # deterministic parity/invariant tests
-│   ├── american-champion-wasm/   wasm-bindgen JavaScript API
-│   │   ├── src/lib.rs
-│   │   └── scripts/{build-wasm.sh,smoke-wasm.mjs}
-├── packages/
-│   ├── landing/             @open.american.championship/landing
-│   │   ├── src/app/               # /, /simulation (+ simulator routes)
-│   │   ├── src/components/simulation/  # shared simulator components
-│   │   ├── src/lib/simulation/    # typed WASM adapter (types/data/wasm/index)
-│   │   ├── src/lib/                # seo.ts, flags.ts
-│   │   ├── src/data/               # mirrored american_teams.json
-│   │   ├── scripts/{sync-data.mjs,sync-wasm.mjs}
-│   │   └── e2e/smoke.spec.ts
-│   └── data/                open-american-championship-data (uv)
-│       ├── sync_american.py        # FIFA snapshot → csv/json/Rust JSON
-│       ├── csv/american_teams.csv
-│       ├── json/american_teams.json
-│       └── .python-version         # 3.15.3
-├── assets/                  # canonical branding + render/sync scripts
-├── docs/                    # this series
-└── .github/workflows/ci-rust.yaml
-```
+
+## Engine boundaries
+
+The core is pure Rust and side-effect-free. Shared deterministic primitives live at the crate root and are reused by both collections. Collection-specific tournament orchestration lives in `src/american` or `src/asian`.
+
+The WASM crate is a thin serialization shell. It owns no UI state and performs no browser I/O. American APIs serialize structured JavaScript values through `serde-wasm-bindgen`; Asian APIs use JSON strings because those formats historically exposed JSON-in/JSON-out contracts.
+
+## Landing boundaries
+
+- `src/lib/simulation` adapts the American WASM API into typed synchronous helpers.
+- `src/lib/asian-simulation` adapts the Asian WASM API into typed synchronous helpers.
+- Both adapters initialize the same WASM module instance.
+- Components own localStorage, JSON import/export, tab state, and rendering only.
+- Competition state always remains plain serializable data.
 
 ## Data flow
 
+```text
+open.fifa.world.cup rankings.json
+  -> packages/data sync scripts
+  -> packages/data/{csv,json}
+  -> crates/football-championship-core/data
+  -> compile-time include_str! embedding
+  -> football-championship-wasm
+  -> packages/landing adapters and UI
 ```
-open.fifa.world.cup rankings.ts
-        │  packages/data/sync_american.py (uv)
-        ▼
-packages/data/{csv,json}/american_teams.*
-crates/american-champion-core/data/american_teams.json (generated, Rust data)
-        │  packages/landing/scripts/sync-data.mjs
-        ▼
-packages/landing/src/data/american_teams.json   (landing mirror)
-```
 
-## Key flows
-
-- **League**: `createLeague` → per-round `simulateLeagueRound` →
-  `leagueStandings`.
-- **Cup**: `createAmericanCup` → `simulateAmericanCupRound(round)` in
-  `AMERICAN_CUP_ROUND_SEQUENCE` order → `propagateCup` fills winner
-  slots → `americanCupInfo`.
-- **Divisional**: `createAmericanDivisionalLeague` → four per-division
-  leagues + knockout skeleton → `simulateDivisionalLeagueRound(n)`
-  across all divisions → once a division completes,
-  `propagateDivisional` resolves position qualifiers →
-  `simulateDivisionalKnockoutMatch` / `simulateEntireDivisionalKnockout`
-  → champion + `divisionalMovement` per division.
-
-## Conventions
-
-- Engines: pure functions, immutable value updates, deterministic per
-  `${seed}:${matchId}`. The landing talks to `american-champion-core`
-  exclusively through the WASM adapter.
-- Landing: `output: 'export'`, production basePath
-  `/open.american.championship`, monochrome `american-light` DaisyUI
-  theme, localStorage persistence keys per format.
+`packages/landing/scripts/sync-data.mjs` also copies canonical JSON into `src/data/` for direct UI metadata use.

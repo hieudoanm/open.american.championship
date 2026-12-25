@@ -1,0 +1,23 @@
+{
+  "name": "@open.football.championship/simulation-wasm",
+  "version": "0.0.1",
+  "private": true,
+  "description": "WebAssembly bindings for the unified deterministic American and Asian football championship engine",
+  "license": "MIT",
+  "type": "module",
+  "main": "./pkg/football_championship_wasm.js",
+  "types": "./pkg/football_championship_wasm.d.ts",
+  "exports": {
+    ".": {
+      "types": "./pkg/football_championship_wasm.d.ts",
+      "import": "./pkg/football_championship_wasm.js"
+    }
+  },
+  "files": [
+    "pkg"
+  ],
+  "scripts": {
+    "build": "./scripts/build-wasm.sh",
+    "test": "node ./scripts/smoke-wasm.mjs"
+  }
+}

@@ -18,9 +18,12 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: `%s — ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   keywords: [
-    "American",
+    "Americas",
+    "Asia",
     "CONCACAF",
     "CONMEBOL",
+    "ASEAN",
+    "AFC",
     "football",
     "soccer",
     "championship",
@@ -44,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="american-light" suppressHydrationWarning>
+    <html lang="en" data-theme="football-light" suppressHydrationWarning>
       <body className="bg-base-100 text-base-content m-0 leading-relaxed antialiased">
         <header className="border-base-300 bg-base-100/95 sticky top-0 z-40 border-b backdrop-blur">
           <nav className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4">
@@ -61,7 +64,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 className="h-9 w-9"
               />
               <span className="hidden sm:inline">{SITE_NAME}</span>
-              <span className="sm:hidden">AMERICAN</span>
+              <span className="sm:hidden">FOOTBALL</span>
             </Link>
             <div className="flex items-center gap-1">
               <Link href="/simulation" className="btn btn-ghost btn-sm">
@@ -83,7 +86,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <footer className="border-base-300 border-t py-8">
           <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 text-sm sm:flex-row sm:items-center sm:justify-between">
-            <p>{SITE_NAME} — deterministic American football simulations.</p>
+            <p>
+              {SITE_NAME} — deterministic American and Asian football
+              simulations.
+            </p>
             <p>
               Rankings snapshot: FIFA men’s world ranking, 18 November 2026; six
               non-FIFA CONCACAF associations use marked estimates.

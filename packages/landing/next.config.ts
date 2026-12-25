@@ -12,8 +12,8 @@ const nextConfig: NextConfig = {
   },
   output: "export",
   trailingSlash: true,
-  basePath: NODE_ENV === "production" ? "/open.american.championship" : "",
-  assetPrefix: NODE_ENV === "production" ? "/open.american.championship" : "",
+  basePath: NODE_ENV === "production" ? "/open.football.championship" : "",
+  assetPrefix: NODE_ENV === "production" ? "/open.football.championship" : "",
   images: { unoptimized: true },
 };
 

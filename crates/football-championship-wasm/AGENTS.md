@@ -1,0 +1,32 @@
+# AGENTS.md — crates/football-championship-wasm
+
+`wasm-bindgen` shell over `football-championship-core`. Root `AGENTS.md` conventions apply.
+
+## Structure
+
+- `src/lib.rs` — American typed-object API (`JsValue` ↔ serde types): `Rng`, `hashString`, `create*`/`simulate*`/`*Info` functions, embedded dataset getters.
+- `src/asian_api.rs` — Asian JSON-in/JSON-out API (`*_json` functions returning `String`); imports core via `football_championship_core::asian::<module>` paths.
+- `scripts/build-wasm.sh` — builds `wasm32-unknown-unknown` release and emits `pkg/` (web) + `pkg-node/` (nodejs) via `wasm-bindgen` 0.2.131.
+- `scripts/smoke-wasm.mjs` — Node smoke test against `pkg-node/`; asserts deterministic champions and bracket shapes.
+- `tests/wasm_api.rs` — `wasm-bindgen-test` parity checks vs core (`cfg(target_arch = "wasm32")`); `tests/asian_json_api.rs` — host-side JSON API tests.
+- `pkg/`, `pkg-node/` — generated, gitignored; never hand-edit.
+
+## Commands
+
+```bash
+./scripts/build-wasm.sh
+node ./scripts/smoke-wasm.mjs
+cargo test -p football-championship-wasm
+```
+
+## Rules
+
+- Keep the crate a thin shell: no UI state, browser APIs, or logic that belongs in `football-championship-core`.
+- American API uses `serde_wasm_bindgen` JSON-compatible serialization; preserve absent-or-null `Option` conventions matching the core JSON shape.
+- Asian API boundary is JSON `String` in/out — landing owns parsing.
+- `package.json` `main`/`exports`/`files` point at `pkg/`; keep filenames in sync with `wasm-bindgen` output.
+- Determinism contract is inherited from core — do not introduce nondeterminism in bindings.
+
+## Validation
+
+`build-wasm.sh` + `smoke-wasm.mjs` must pass after binding changes; `cargo clippy -D warnings` and `fmt --check` clean; WASM line coverage ≥80% via root `./scripts/test-rust-coverage.sh` (needs `wasm-bindgen-test-runner` + pinned nightly).

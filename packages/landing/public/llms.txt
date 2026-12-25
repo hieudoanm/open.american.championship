@@ -1,15 +1,36 @@
-# American Championship Simulator
+# Football Championship Simulator
 
-> A deterministic football championship simulator for the Americas — CONCACAF and CONMEBOL member associations, entirely in your browser.
+> Deterministic American and Asian football championship simulators — CONCACAF, CONMEBOL, ASEAN and AFC member associations, entirely in your browser.
 
-- Site: https://hieudoanm.github.io/open.american.championship/
-- Source: https://github.com/hieudoanm/open.american.championship
+- Site: https://hieudoanm.github.io/open.football.championship/
+- Source: https://github.com/hieudoanm/open.football.championship
 - License: MIT
 
 ## Pages
-- [Home](https://hieudoanm.github.io/open.american.championship)
-- [Simulation](https://hieudoanm.github.io/open.american.championship/simulation/)
-- [Cup](https://hieudoanm.github.io/open.american.championship/simulation/cup/)
-- [League](https://hieudoanm.github.io/open.american.championship/simulation/league/)
-- [Division 3](https://hieudoanm.github.io/open.american.championship/simulation/league/division-3/)
-- [Division 4](https://hieudoanm.github.io/open.american.championship/simulation/league/division-4/)
+- [Home](https://hieudoanm.github.io/open.football.championship/)
+- [Simulation](https://hieudoanm.github.io/open.football.championship/simulation/)
+
+## American Championship
+- [American formats](https://hieudoanm.github.io/open.football.championship/simulation/american/)
+- [American league formats](https://hieudoanm.github.io/open.football.championship/simulation/american/league/)
+- [3 Divisions](https://hieudoanm.github.io/open.football.championship/simulation/american/league/division-3/)
+- [4 Divisions](https://hieudoanm.github.io/open.football.championship/simulation/american/league/division-4/)
+- [American Cup](https://hieudoanm.github.io/open.football.championship/simulation/american/cup/)
+
+## Asian Championship
+- [Asian formats](https://hieudoanm.github.io/open.football.championship/simulation/asian/)
+- [Asian league formats](https://hieudoanm.github.io/open.football.championship/simulation/asian/league/)
+- [ASEAN All League](https://hieudoanm.github.io/open.football.championship/simulation/asian/league/all/)
+- [ASEAN Tiered League](https://hieudoanm.github.io/open.football.championship/simulation/asian/league/tier/)
+- [ASEAN Top 8](https://hieudoanm.github.io/open.football.championship/simulation/asian/league/top8/)
+- [Asian cup formats](https://hieudoanm.github.io/open.football.championship/simulation/asian/cup/)
+- [ASEAN Single Elimination Cup](https://hieudoanm.github.io/open.football.championship/simulation/asian/cup/single/)
+- [ASEAN Double Elimination Cup](https://hieudoanm.github.io/open.football.championship/simulation/asian/cup/double/)
+- [League-Phase Cup](https://hieudoanm.github.io/open.football.championship/simulation/asian/cup/league/)
+- [East Asia formats](https://hieudoanm.github.io/open.football.championship/simulation/asian/east-asia/)
+- [East Asia League](https://hieudoanm.github.io/open.football.championship/simulation/asian/east-asia/league/)
+- [East Asia Tiered League](https://hieudoanm.github.io/open.football.championship/simulation/asian/east-asia/tier/)
+- [East Asia Cup](https://hieudoanm.github.io/open.football.championship/simulation/asian/east-asia/cup/)
+- [Conference formats](https://hieudoanm.github.io/open.football.championship/simulation/asian/conferences/)
+- [East–West Conferences](https://hieudoanm.github.io/open.football.championship/simulation/asian/conferences/east-west/)
+- [East–West–South–Central Conferences](https://hieudoanm.github.io/open.football.championship/simulation/asian/conferences/east-west-south-central/)

@@ -1,0 +1,21 @@
+id,fifaTeamId,name,countryCode,confederation,fifaRank,previousRank,totalPoints,ratedMatches,flagUrl
+fifa-43819,43819,Japan,JPN,AFC,17,17,1684.61342,74,https://api.fifa.com/api/v3/picture/flags-sq-2/JPN
+fifa-43822,43822,South Korea,KOR,AFC,30,30,1560.02066,77,https://api.fifa.com/api/v3/picture/flags-sq-2/KOR
+fifa-43839,43839,Thailand,THA,AFC,90,90,1257.911814,86,https://api.fifa.com/api/v3/picture/flags-sq-2/THA
+fifa-43812,43812,China,CHN,AFC,95,95,1245.570669,53,https://api.fifa.com/api/v3/picture/flags-sq-2/CHN
+fifa-43841,43841,Vietnam,VIE,AFC,99,99,1228.342323,74,https://api.fifa.com/api/v3/picture/flags-sq-2/VIE
+fifa-43816,43816,Indonesia,IDN,AFC,116,116,1166.50054,74,https://api.fifa.com/api/v3/picture/flags-sq-2/IDN
+fifa-43821,43821,North Korea,PRK,AFC,121,121,1151.052136,17,https://api.fifa.com/api/v3/picture/flags-sq-2/PRK
+fifa-43827,43827,Malaysia,MAS,AFC,133,133,1103.072496,70,https://api.fifa.com/api/v3/picture/flags-sq-2/MAS
+fifa-43833,43833,Philippines,PHI,AFC,135,135,1095.845783,54,https://api.fifa.com/api/v3/picture/flags-sq-2/PHI
+fifa-43836,43836,Singapore,SGP,AFC,149,149,1057.093924,66,https://api.fifa.com/api/v3/picture/flags-sq-2/SGP
+fifa-43814,43814,Hong Kong,HKG,AFC,152,152,1035.225054,55,https://api.fifa.com/api/v3/picture/flags-sq-2/HKG
+fifa-43829,43829,Myanmar,MYA,AFC,159,159,1008.083762,55,https://api.fifa.com/api/v3/picture/flags-sq-2/MYA
+fifa-44009,44009,Cambodia,CAM,AFC,176,176,920.829579,46,https://api.fifa.com/api/v3/picture/flags-sq-2/CAM
+fifa-43813,43813,Chinese Taipei,TPE,AFC,177,177,918.874526,28,https://api.fifa.com/api/v3/picture/flags-sq-2/TPE
+fifa-43824,43824,Laos,LAO,AFC,187,187,880.171858,36,https://api.fifa.com/api/v3/picture/flags-sq-2/LAO
+fifa-20008,20008,Mongolia,MNG,AFC,190,190,874.469074,21,https://api.fifa.com/api/v3/picture/flags-sq-2/MNG
+fifa-43826,43826,Macau,MAC,AFC,193,193,858.03342,12,https://api.fifa.com/api/v3/picture/flags-sq-2/MAC
+fifa-43810,43810,Brunei,BRU,AFC,196,196,846.279469,34,https://api.fifa.com/api/v3/picture/flags-sq-2/BRU
+fifa-1890334,1890334,Timor-Leste,TLS,AFC,202,202,823.159307,33,https://api.fifa.com/api/v3/picture/flags-sq-2/TLS
+fifa-20007,20007,Guam,GUM,AFC,203,203,819.540575,10,https://api.fifa.com/api/v3/picture/flags-sq-2/GUM

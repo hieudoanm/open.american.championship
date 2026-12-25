@@ -1,8 +1,8 @@
 {
-  "name": "@open.american.championship/workspace",
+  "name": "@open.football.championship/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "open.american.championship — deterministic 51-team American football championship simulator",
+  "description": "open.football.championship — deterministic American and Asian football championship simulators",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",
@@ -17,12 +17,19 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",
-    "test": "turbo run test",
+    "test": "cargo test --workspace && turbo run test",
     "test:coverage": "turbo run test:coverage",
     "typecheck": "turbo run typecheck",
     "format": "prettier --write .",
-    "rankings:sync": "cd packages/data && uv run python sync_american.py",
-    "prepare": "husky || true"
+    "rankings:sync": "cd packages/data && uv run python sync_american.py && uv run python sync_asean.py && uv run python sync_asian.py && uv run python sync_east_asean.py && uv run python sync_conferences.py",
+    "prepare": "husky || true",
+    "rust:check": "cargo check --workspace",
+    "rust:fmt": "cargo fmt --all -- --check",
+    "rust:clippy": "cargo clippy --workspace --all-targets -- -D warnings",
+    "wasm": "./crates/football-championship-wasm/scripts/build-wasm.sh",
+    "test:coverage:rust": "./scripts/test-rust-coverage.sh",
+    "test:coverage:data": "cd packages/data && uv run coverage run -m unittest discover -s tests && uv run coverage report",
+    "test:coverage:all": "pnpm test:coverage:rust && pnpm test:coverage && pnpm test:coverage:data"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",

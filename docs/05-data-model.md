@@ -1,94 +1,58 @@
 # 05 — Data Model
 
-TypeScript types live in `packages/landing/src/lib/simulation/types.ts`; mirrored Serde types live in `crates/american-champion-core/src/`. Both representations are JSON-serializable and use the same field names, enum strings, nullability, and optional-field conventions.
+## Team snapshots
 
-## Teams
+All embedded team rows use camelCase JSON fields:
 
-```ts
-interface AmericanTeam {
-  id: string; // 'fifa-43922' or 'concacaf-mtq'
-  fifaTeamId: string;
-  name: string;
-  countryCode: string; // FIFA/CONCACAF 3-letter, e.g. 'MEX'
-  confederation: 'CONCACAF' | 'CONMEBOL';
-  fifaRank: number; // may be fractional for ESTIMATED teams
-  previousRank: number;
-  totalPoints: number;
-  ratedMatches: number; // 0 for ESTIMATED teams
-  flagUrl: string; // '' for ESTIMATED teams
-  rankingType: 'FIFA' | 'ESTIMATED';
-}
-```
+- `id`
+- `fifaTeamId`
+- `name`
+- `countryCode`
+- `confederation`
+- `fifaRank`
+- `previousRank`
+- `totalPoints`
+- `ratedMatches`
+- `flagUrl`
 
-## League (generic round robin)
+Estimated non-FIFA or unranked entries use explicit deterministic sentinel values and are never presented as official FIFA-ranked rows.
 
-- `LeagueMatch` — `id` (`r{n}-m{m}`), `round`, `firstTeamId`,
-  `secondTeamId`, `firstGoals`/`secondGoals` (`null` until played),
-  optional `expectedGoalsFirst/Second`. Byes are represented on the round,
-  not as matches.
-- `LeagueRound` — `number`, `matches[]`, `byeTeamId | null`.
-- `LeagueTournament` — `format: 'ROUND_ROBIN_LEAGUE'`, `id`, `name`,
-  `seed`, `teams` (rank-ordered), `rounds[]`, `championTeamId`.
-- `LeagueStandingRow` — rank, team identity fields (incl.
-  `countryCode`, `confederation`, `fifaRank`, `rankingType`), W-D-L,
-  GF/GA/GD, points.
+## Shared core concepts
 
-## Divisional league
+### Team and ratings
 
-- `DivisionId` = `'A' | 'B' | 'C' | 'D'`; `DIVISION_SIZES` =
-  `{ A: 13, B: 13, C: 13, D: 12 }`.
-- `DivisionLeague` — `{ id, label, league: LeagueTournament }`.
-- `DivisionPositionQualifier` — `{ divisionId, position }`.
-- `LeagueKnockoutStage` = `'PROMOTION_PLAYOFF' | 'RELEGATION_PLAYOFF'
-| 'CHAMPIONSHIP_PLAYOFF' | 'QUARTER_FINALS' | 'SEMI_FINALS' | 'FINAL'`.
-- `LeagueKnockoutMatch` — `id`, `stage`, optional `divisionId`,
-  `matchNumber`, `label`, `status`, team slots (`firstTeamId`/
-  `secondTeamId`), source labels (`firstSource`/`secondSource`,
-  `firstQualifier`/`secondQualifier`), `winnerTarget` and optional
-  `loserTarget` (`{ matchId, slot }`), scores incl. ET/pens, xG, `winnerTeamId`,
-  `decidedBy`.
-- `DivisionalTournament` — `format: 'FOUR_DIVISION_LEAGUE'`, identity
-  fields, `rankingSnapshotDate`, `teams`, `divisions[]`, `matches[]`
-  (knockout skeleton), `status`, `championTeamId`.
+Teams derive deterministic attack, midfield, defense, and overall ratings from ranking data. Shared `match_engine` functions convert rating differentials into expected goals, Poisson goals, extra time, and penalties.
 
-Knockout skeleton (26 matches): B/C/D each get promotion playoff
-semi-finals (3v6, 4v5) + promotion final; every division gets two
-relegation playoffs among the four teams immediately above the bottom two,
-with losers feeding a relegation final whose loser is the third demoted
-team; Division A gets championship playoff semi-finals (3v6, 4v5); Division
-A top two auto-advance to two semi-finals; one final.
+### Match state
 
-Three-division knockout skeleton (24 matches): B/C each get promotion
-playoffs (3v6, 4v5) + a promotion final whose winner takes the third
-promotion place; A/B/C each get two relegation playoffs among the four
-teams immediately above the bottom two, with losers feeding a relegation
-final whose loser is the third demoted team; Division A positions 7–10
-contest two championship playoffs whose winners are re-seeded by league
-position into the last two quarter-final slots alongside positions 1–6,
-then semi-finals and a final.
+Matches include participant ids/placeholders, goals, expected goals, status, round/group metadata, and knockout resolution details. Optional fields are omitted consistently in serialized JSON.
 
-## Cup
+### Round-robin league state
 
-- `CupRound` = `'QUALIFYING' | 'ROUND_OF_32' | 'ROUND_OF_16' |
-'QUARTER_FINALS' | 'SEMI_FINALS' | 'FINAL'`.
-- `CupMatch` — `id`, `round`, `matchNumber`, `label`, `status`, team
-  slots, source labels, scores incl. ET/pens, xG, `winnerTeamId`,
-  `decidedBy`.
-- `CupTournament` — `format: 'AMERICAN_CUP'`, identity fields,
-  `rankingSnapshotDate`, `teams`, `matches[]` (50), `rounds` (map of
-  round → match ids), `status`, `currentRound`, `championTeamId`.
+A league contains teams, rounds, pairings, byes, standings inputs, seed, variance, and completion metadata. Odd team counts produce one bye per round.
 
-Bracket: seeds 1–13 auto to R32; qualifying winners (19 ties, seeds
-14–32 v 51–33) fill remaining R32 slots via `R32_SEED_ORDER`.
+### Knockout state
 
-## Decision types
+Knockout ties are single-legged and decisive. Winners propagate deterministically into placeholders in later rounds. Incomplete upstream ties leave downstream participants unresolved.
 
-`DecisionType` = `'REGULATION' | 'EXTRA_TIME' | 'PENALTIES'` — recorded
-on every completed knockout match.
+## American collections
 
-## Browser persistence
+- `LeagueTournament` — generic round-robin league.
+- `CupTournament` — qualifying plus round-of-32 single elimination.
+- `DivisionalTournament` — four-division league plus playoff/knockout state.
+- `ThreeDivisionalTournament` — three-division league plus playoff/knockout state.
+- Movement DTOs expose automatic promotion, playoff, automatic relegation, relegation playoff, championship, and final outcomes.
 
-Landing simulator apps persist whole tournament JSON in localStorage,
-one key per format (`american-three-division-league-v3`,
-`american-four-division-league-v2` and `american-championship-cup-v1`), with JSON export/import as the
-portable format.
+## Asian collections
+
+Asian modules expose serde-serializable state for:
+
+- ASEAN round-robin and tiered leagues
+- ASEAN single/double elimination cups
+- league-phase cup
+- top-eight format
+- East Asia league/tier/cup
+- conference championships and divisional variants
+- four-conference cup
+
+The historical camelCase JSON shapes consumed by the UI are preserved through serde attributes, even though deterministic match behavior is now unified with the shared engine.

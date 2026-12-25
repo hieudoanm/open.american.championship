@@ -114,7 +114,7 @@ export const roundRobinSchedule = (
 export const createLeague = (
   teams: readonly AmericanTeam[] = AMERICAN_TEAMS,
   seed: string,
-  name = "American Championship League",
+  name = "Football Championship League",
 ): LeagueTournament =>
   wasm().createLeague([...teams], seed, name) as LeagueTournament;
 
@@ -158,7 +158,7 @@ export const leagueInfo = (tournament: LeagueTournament): LeagueInfo =>
 // ---- four-division league ----------------------------------------------------
 
 export const createAmericanDivisionalLeague = (
-  seed = "american-four-division-league-2026",
+  seed = "football-four-division-league-2026",
 ): DivisionalTournament =>
   wasm().createAmericanDivisionalLeague(seed) as DivisionalTournament;
 
@@ -238,7 +238,7 @@ export const divisionalMovement = (
 // ---- three-division league ---------------------------------------------------
 
 export const createAmericanThreeDivisionLeague = (
-  seed = "american-three-division-league-2026",
+  seed = "football-three-division-league-2026",
 ): ThreeDivisionalTournament =>
   wasm().createAmericanThreeDivisionLeague(seed) as ThreeDivisionalTournament;
 
@@ -318,7 +318,7 @@ export const threeDivisionMovement = (
 // ---- championship cup --------------------------------------------------------
 
 export const createAmericanCup = (
-  seed = "american-championship-cup-2026",
+  seed = "football-championship-cup-2026",
 ): CupTournament => wasm().createAmericanCup(seed) as CupTournament;
 
 export const simulateAmericanCupMatch = (

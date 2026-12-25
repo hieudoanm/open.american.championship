@@ -1,21 +1,33 @@
 # 11 — Deployment
 
-GitHub Pages static export, same pipeline as the sibling repos.
+## Static export
 
-- `packages/landing/next.config.ts`: `output: 'export'`,
-  `trailingSlash: true`, production `basePath`/`assetPrefix` =
-  `/open.american.championship` (empty in dev).
-- CI (`.github/workflows/ci-rust.yaml`) runs on push to `master` (paths:
-  `packages/**`, `scripts/**`, lockfile/workspace/turbo/package.json,
-  the workflow itself): install → lint → typecheck → test → build →
-  `actions/upload-pages-artifact` from `packages/landing/out` →
-  `actions/deploy-pages`.
-- Repo settings need Pages source = "GitHub Actions" (same as siblings).
-- Live URL: `https://hieudoanm.github.io/open.american.championship/`.
+The landing application is a Next.js static export. Production uses:
 
-## Checklist for first deploy
+- `basePath`: `/open.football.championship`
+- `assetPrefix`: `/open.football.championship`
+- output: `packages/landing/out`
 
-1. `gh repo create hieudoanm/open.american.championship --public
---source . --push`
-2. Enable Pages → Source: GitHub Actions.
-3. Verify `/open.american.championship/` serves the static export.
+`pnpm build` first builds the WASM package, copies generated data, compiles the static application, and emits the Pages artifact.
+
+## GitHub Pages
+
+`ci-landing.yaml` builds the site and deploys `packages/landing/out` to GitHub Pages on pushes to `master`.
+
+Production URL:
+
+`https://hieudoanm.github.io/open.football.championship/`
+
+## Rust/WASM CI
+
+`ci-rust.yaml` runs formatting, clippy, core tests, release WASM build, and the Node smoke test. The landing workflow also builds the WASM package because it is a workspace dependency of the static export.
+
+## Data regeneration
+
+Ranking snapshots are generated before build/sync through:
+
+```bash
+pnpm rankings:sync
+```
+
+The command expects the sibling `open.fifa.world.cup` checkout by default. Set `FIFA_RANKINGS_JSON` to use a different upstream `rankings.json` snapshot.

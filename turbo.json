@@ -5,12 +5,28 @@
     "build": {
       "cache": true,
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "out/**"]
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "out/**", "pkg/**"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/Cargo.toml",
+        "$TURBO_ROOT$/Cargo.lock",
+        "$TURBO_ROOT$/crates/football-championship-core/**",
+        "$TURBO_ROOT$/crates/football-championship-wasm/src/**",
+        "$TURBO_ROOT$/packages/data/json/**"
+      ]
     },
     "typecheck": {
       "cache": true,
       "dependsOn": ["^build"],
-      "outputs": []
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/Cargo.toml",
+        "$TURBO_ROOT$/Cargo.lock",
+        "$TURBO_ROOT$/crates/football-championship-core/**",
+        "$TURBO_ROOT$/crates/football-championship-wasm/src/**",
+        "$TURBO_ROOT$/packages/data/json/**"
+      ]
     },
     "lint": {
       "cache": true,
@@ -20,12 +36,28 @@
     "test": {
       "cache": true,
       "dependsOn": ["^build"],
-      "outputs": []
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/Cargo.toml",
+        "$TURBO_ROOT$/Cargo.lock",
+        "$TURBO_ROOT$/crates/football-championship-core/**",
+        "$TURBO_ROOT$/crates/football-championship-wasm/src/**",
+        "$TURBO_ROOT$/packages/data/json/**"
+      ]
     },
     "test:coverage": {
       "cache": true,
       "dependsOn": ["^build"],
-      "outputs": []
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/Cargo.toml",
+        "$TURBO_ROOT$/Cargo.lock",
+        "$TURBO_ROOT$/crates/football-championship-core/**",
+        "$TURBO_ROOT$/crates/football-championship-wasm/src/**",
+        "$TURBO_ROOT$/packages/data/json/**"
+      ]
     },
     "dev": {
       "cache": true,

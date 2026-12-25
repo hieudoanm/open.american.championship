@@ -1,17 +1,18 @@
 [workspace]
 resolver = "3"
 members = [
-  "crates/american-champion-core",
-  "crates/american-champion-wasm",
+  "crates/football-championship-core",
+  "crates/football-championship-wasm",
 ]
 
 [workspace.package]
 version = "0.0.1"
 edition = "2024"
 license = "MIT"
-repository = "https://github.com/hieudoanm/open.american.championship"
+repository = "https://github.com/hieudoanm/open.football.championship"
 
 [workspace.dependencies]
+anyhow = "=1.0.105"
 serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = "=1.0.157"
 wasm-bindgen = "=0.2.131"

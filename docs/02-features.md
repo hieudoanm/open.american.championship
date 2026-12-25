@@ -1,40 +1,44 @@
 # 02 — Features
 
-## crates/american-champion-core
+## American Championship
 
-| Module                     | Purpose                                                                              |
-| -------------------------- | ------------------------------------------------------------------------------------ |
-| `types.rs`                 | Serde domain model matching the TypeScript JSON shapes                               |
-| `random.rs`                | UTF-16-aware FNV-1a hashing and JavaScript-compatible seeded PRNG                    |
-| `match_engine.rs`          | Rating-derived xG, Poisson goals, extra time, and penalties                          |
-| `league.rs`                | Generic circle-method round robin and standings                                      |
-| `cup.rs`                   | 51-team qualifying + single-elimination cup                                          |
-| `divisions.rs`             | Four-division league, movement, and championship knockout                            |
-| `divisions3.rs`            | Three-division league, movement, re-seeded quarter-finals, and championship knockout |
-| `rankings.rs`              | Embedded 51-team ranking snapshot                                                    |
-| `data/american_teams.json` | Generated Rust ranking snapshot — do not hand-edit                                   |
+### Three-division league
 
-## crates/american-champion-wasm
+- 51 teams split into seeded A/B/C divisions of 16/16/19.
+- Single round robin in each division.
+- Positions 1–2 promote automatically; positions 3–6 playoff for one additional promotion place.
+- Bottom two demote automatically; the next bottom four playoff for one additional demotion.
+- Division A positions 1–6 auto-advance to championship quarter-finals; positions 7–10 playoff for the final two places.
 
-`wasm-bindgen` + `serde-wasm-bindgen` bindings expose rankings, hashing/PRNG helpers, team ratings, round-robin schedules, direct match simulation, tournament creation, stepwise simulation, whole-tournament simulation, standings/info, and movement functions as plain JavaScript objects. `scripts/build-wasm.sh` builds web-target artifacts in `pkg/` (the consumable pnpm package `@open.american.championship/simulation-wasm`) plus Node artifacts in `pkg-node/`; `scripts/smoke-wasm.mjs` validates the WASM runtime. Generated artifacts are ignored.
+### Four-division league
 
-## packages/landing/src/lib/simulation
+- 51 teams split into seeded A/B/C/D divisions of 13/13/13/12.
+- Single round robin in each division.
+- Lower divisions use 2+1 promotion and 2+1 relegation outcomes.
+- Division A positions 1–2 auto-enter championship semi-finals; positions 3–6 playoff for the other two places.
 
-Typed TypeScript adapter over the WASM JSON API — owns no competition logic. `types.ts` mirrors the Serde domain model, `data.ts` exposes the generated `AMERICAN_TEAMS` snapshot, `wasm.ts`/`useSimulationWasmReady.ts` initialize the module, and `index.ts` wraps every engine call plus the `AMERICAN_CUP_*`, `DIVISION_*`, `THREE_DIVISION_*`, and `LEAGUE_KNOCKOUT_STAGE_LABELS` constants.
+### Cup
 
-## packages/landing
+- Seeds 1–13 advance directly to the round of 32.
+- Seeds 14–51 contest 19 qualifying ties.
+- Single-elimination bracket; every tie is decisive.
 
-| Surface                      | Contents                                                                                 |
-| ---------------------------- | ---------------------------------------------------------------------------------------- |
-| `/`                          | Hero with top-8 ranking card, feature cards, format accordion                            |
-| `/simulation`                | Format-picker hub grouped by League / Cup                                                |
-| `src/lib/flags.ts`           | FIFA/CONCACAF country-code → flag-emoji map (51 codes)                                   |
-| `src/lib/seo.ts`             | Site metadata, URLs, basePath                                                            |
-| `src/components/simulation/` | Shared simulator UI: `SimulationHeader`, `TeamLabel`, `LeaguePanel`, `KnockoutMatchCard` |
-| `scripts/sync-data.mjs`      | Mirrors `american_teams.json` into `src/data/` (tolerant of missing files)               |
+## Asian Championship
 
-## packages/data
+- ASEAN all league: 11-team single round robin.
+- ASEAN tiered league: seeds 1–6 Elite and 7–11 Challenger, each double round robin.
+- ASEAN top-eight format: ranks 8–11 qualifying round robin, then eight-team final round robin.
+- ASEAN single and double elimination cups with seeded preliminaries.
+- ASEAN + Australia league-phase cup: two seeded groups, one combined table, playoffs, semi-finals, and final.
+- East Asia + ASEAN league, tier, and cup formats.
+- AFC East–West conference championship in 1–4 divisions.
+- AFC East/West/Southeast/Central South conference championship and seeded four-conference cup.
 
-| Script             | Output                                                                                                                                                                                                             |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `sync_american.py` | `csv/american_teams.csv`, `json/american_teams.json`, `crates/american-champion-core/data/american_teams.json` — 45 parsed FIFA rows + 6 hard-coded ESTIMATED rows |
+## Shared interface features
+
+- Umbrella simulation hub
+- Standings, fixtures, teams, playoffs/knockouts, progress, and champion displays
+- Match xG display
+- JSON export/import
+- Browser localStorage persistence using reset `football-*` keys
+- Responsive static pages optimized for GitHub Pages

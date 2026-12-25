@@ -1,0 +1,14 @@
+[run]
+branch = true
+source =
+    rankings_source
+    sync_american
+    sync_asean
+    sync_asian
+    sync_east_asean
+    sync_conferences
+
+[report]
+fail_under = 80
+show_missing = true
+skip_empty = true

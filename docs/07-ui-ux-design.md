@@ -1,64 +1,32 @@
 # 07 — UI/UX Design
 
-Next.js 16 static export, monochrome `american-light` DaisyUI theme,
-red reserved for errors, fully-rounded buttons — same design system as
-the sibling sites.
+## Information architecture
 
-## Routes
+- `/` — umbrella landing page with both collections and format counts.
+- `/simulation` — two large collection cards.
+- `/simulation/american` — American format picker.
+- `/simulation/american/league` — divisional league picker.
+- `/simulation/asian` — Asian format picker grouped by ASEAN league, ASEAN cup, East Asia, and conference formats.
 
-| Route                | Status | Contents                                                   |
-| -------------------- | ------ | ---------------------------------------------------------- |
-| `/`                  | live   | Hero (top-8 ranking card), feature cards, format links     |
-| `/simulation`        | live   | Format-picker hub: division-3, division-4 and cup          |
-| `/simulation/league` | live   | League-format picker                                       |
-| `/simulation/league/division-3` | live | Three-division league app                    |
-| `/simulation/league/division-4` | live | Four-division league app                     |
-| `/simulation/cup`    | live   | American cup app                                           |
+## Shared design language
 
-## Shared simulator components (`src/components/simulation/`)
+- Monochrome DaisyUI `football-light` theme.
+- Fully rounded flat controls.
+- Red reserved for destructive/error/degradation signaling.
+- Position-zone colors encode outcomes:
+  - green: automatic advancement/promotion
+  - yellow: advancement/promotion playoff
+  - purple: relegation playoff
+  - red: automatic relegation/demotion
+- Cards use explicit title/header sections; dividers separate playoff rounds rather than unnecessary nested cards.
+- xG is shown under each completed match.
 
-- `SimulationHeader` — back link, format title/description, seed and
-  variance controls, New-tournament button with `?` tooltip
-  ("Use Random seed…"), JSON export/import.
-- `TeamLabel` — flag emoji + country code + name (+ `title` tooltip).
-- `LeaguePanel` — standings table with rank tints (green =
-  auto-advance/promotion, yellow = promotion playoff zone, purple =
-  relegation playoff zone, red = relegation),
-  fixture cards with centered scores.
-- `KnockoutMatchCard` — shared knockout card: label + status badge
-  (Simulate / Pens / Extra time / Regulation / Waiting / If needed),
-  teams with centered score block (main + ET + pens sub-scores), xG
-  line, bold winner.
+## Simulator shell
 
-## League apps
+Each simulator keeps competition controls near progress and status. League-oriented formats expose standings, fixtures, teams, and playoff/knockout views. Multi-division knockout views use division tabs. Progress counters show league and knockout completion separately where applicable.
 
-Three-division division tabs switch between A–C in both the divisions and
-playoffs/knockout views. In Division A the top six are green and positions
-7–10 yellow for the championship playoffs; in Divisions B/C the top two
-are green and positions 3–6 yellow. In every division the bottom two are
-red and the next four purple. Each knockout tab shows only that division's
-championship/promotion and relegation sections, with ties and finals on
-separate divider rows.
+## Persistence and portability
 
-Four-division division tabs switch between A–D in both the divisions and
-playoffs/knockout views; the selected division renders standings, round
-fixtures and teams via `LeaguePanel`, with movement summary lines for
-promotion, relegation and championship qualification. Each knockout tab
-shows only that division's championship/promotion and relegation sections.
-Within those cards, every round has its own divider row: playoffs,
-promotion/championship/relegation finals, semi-finals and final.
-
-## Cup app
-
-A qualifying-round section is followed by one titled section per knockout
-round (R32, R16, QF, SF) via `KnockoutMatchCard`, then a separated final
-section. The teams tab lists all 51 seeds with qualifying/R32 entry labels;
-stats cards, variance/seed controls, JSON export/import and localStorage
-persistence are implemented.
-
-## Conventions
-
-- Standings tints: green = auto-advance/promote, yellow = promotion playoff
-  zone, purple = relegation playoff zone, red = relegated.
-- Summary lines show flag + code with full name in `title` attribute.
-- Knockout rounds each render on their own row.
+- Browser saves use reset `football-*` keys; no migration from the former `american-*`, `asean-*`, or `afc-*` keys is required.
+- JSON export filenames are football-championship branded.
+- Import validates through the same adapter/API boundary before replacing UI state.

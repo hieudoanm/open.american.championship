@@ -1,26 +1,28 @@
 # 10 — Implementation Plan
 
-## Done
+## Completed foundations
 
-- [x] Workspace scaffold (pnpm + turbo, CI, husky, renovate)
-- [x] Engine: RNG, match model (xG/ET/pens), league, cup, divisions
-- [x] Rust engine rewrite (`american-champion-core`) plus WASM bindings (`american-champion-wasm`)
-- [x] 51-team ranking snapshot pipeline (45 FIFA + 6 ESTIMATED)
-- [x] Branding assets pipeline (`assets/` → `public/`)
-- [x] Landing: home page, `/simulation` hub, shared components
-- [x] Simulator apps: `/simulation/league/division-3`, `/simulation/league/division-4`, `/simulation/cup`
-- [x] localStorage persistence + JSON import/export wiring
-- [x] Playwright e2e per simulator route
-- [x] GitHub repo creation + first push
-- [x] Docs series
+1. Build the original deterministic American engine and static simulator.
+2. Port the engine to Rust and expose it through WebAssembly.
+3. Rebrand the repository and product to `open.football.championship`.
+4. Move American routes under `/simulation/american`.
+5. Copy the Asian implementation into the umbrella repository.
+6. Move Asian routes under `/simulation/asian` while preserving their subroute structure.
+7. Merge shared deterministic RNG and match-engine primitives at the Rust core root.
+8. Separate American formats into `crates/football-championship-core/src/american` and keep Asian formats in `src/asian`.
+9. Merge the WASM crate into `football-championship-wasm` and expose both APIs from one module.
+10. Merge ranking-data scripts into one `packages/data` pipeline using the upstream JSON snapshot.
 
-## Remaining
+## Remaining operational work
 
-- [ ] Pages deploy verification
-- [ ] `hieudoanm.github.io` projects.csv entry + screenshots
+1. Keep documentation synchronized as formats evolve.
+2. Maintain unified coverage and browser gates in CI.
+3. Publish the completed umbrella implementation.
+4. After validation and publication, remove the superseded standalone `open.asian.championship` repository only with explicit owner confirmation.
 
-## Possible extensions
+## Evolution guidelines
 
-- Switch the landing runtime from the TypeScript package to the WASM engine
-- Additional formats (plain round robin, other cup variants)
-- Dark theme, team-detail pages, statistics dashboard
+- Add shared mechanics at the core root only when both collections can use them.
+- Add collection-specific rules in `src/american` or `src/asian`.
+- Add routes below the appropriate `/simulation/{american,asian}` namespace.
+- Update data sync scripts, generated mirrors, docs, unit tests, WASM smoke tests, and Playwright initialization coverage together.

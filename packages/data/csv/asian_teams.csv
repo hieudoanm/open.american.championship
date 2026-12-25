@@ -1,0 +1,47 @@
+id,fifaTeamId,name,countryCode,confederation,fifaRank,previousRank,totalPoints,ratedMatches,flagUrl
+fifa-43819,43819,Japan,JPN,AFC,17,17,1684.61342,74,https://api.fifa.com/api/v3/picture/flags-sq-2/JPN
+fifa-43817,43817,IR Iran,IRN,AFC,23,23,1597.590555,63,https://api.fifa.com/api/v3/picture/flags-sq-2/IRN
+fifa-43976,43976,Australia,AUS,AFC,27,27,1576.896608,63,https://api.fifa.com/api/v3/picture/flags-sq-2/AUS
+fifa-43822,43822,Korea Republic,KOR,AFC,30,30,1560.02066,77,https://api.fifa.com/api/v3/picture/flags-sq-2/KOR
+fifa-43835,43835,Saudi Arabia,KSA,AFC,54,54,1443.941269,86,https://api.fifa.com/api/v3/picture/flags-sq-2/KSA
+fifa-44005,44005,Uzbekistan,UZB,AFC,60,60,1418.099729,61,https://api.fifa.com/api/v3/picture/flags-sq-2/UZB
+fifa-43834,43834,Qatar,QAT,AFC,61,61,1409.339272,80,https://api.fifa.com/api/v3/picture/flags-sq-2/QAT
+fifa-43818,43818,Iraq,IRQ,AFC,62,62,1400.664956,74,https://api.fifa.com/api/v3/picture/flags-sq-2/IRQ
+fifa-43840,43840,United Arab Emirates,UAE,AFC,66,66,1385.906912,69,https://api.fifa.com/api/v3/picture/flags-sq-2/UAE
+fifa-43820,43820,Jordan,JOR,AFC,72,72,1357.973526,68,https://api.fifa.com/api/v3/picture/flags-sq-2/JOR
+fifa-43831,43831,Oman,OMA,AFC,82,82,1298.49054,75,https://api.fifa.com/api/v3/picture/flags-sq-2/OMA
+fifa-43838,43838,Syria,SYR,AFC,88,88,1269.297598,54,https://api.fifa.com/api/v3/picture/flags-sq-2/SYR
+fifa-43839,43839,Thailand,THA,AFC,90,90,1257.911814,86,https://api.fifa.com/api/v3/picture/flags-sq-2/THA
+fifa-43989,43989,Palestine,PLE,AFC,92,92,1250.886722,44,https://api.fifa.com/api/v3/picture/flags-sq-2/PLE
+fifa-43812,43812,China PR,CHN,AFC,95,95,1245.570669,53,https://api.fifa.com/api/v3/picture/flags-sq-2/CHN
+fifa-43808,43808,Bahrain,BHR,AFC,96,96,1243.719895,68,https://api.fifa.com/api/v3/picture/flags-sq-2/BHR
+fifa-43841,43841,Vietnam,VIE,AFC,99,99,1228.342323,74,https://api.fifa.com/api/v3/picture/flags-sq-2/VIE
+fifa-44003,44003,Tajikistan,TJK,AFC,100,100,1219.954246,51,https://api.fifa.com/api/v3/picture/flags-sq-2/TJK
+fifa-43999,43999,Kyrgyz Republic,KGZ,AFC,102,102,1207.59184,44,https://api.fifa.com/api/v3/picture/flags-sq-2/KGZ
+fifa-43825,43825,Lebanon,LBN,AFC,111,111,1173.137663,51,https://api.fifa.com/api/v3/picture/flags-sq-2/LBN
+fifa-43816,43816,Indonesia,IDN,AFC,116,116,1166.50054,74,https://api.fifa.com/api/v3/picture/flags-sq-2/IDN
+fifa-43821,43821,DPR Korea,PRK,AFC,121,121,1151.052136,17,https://api.fifa.com/api/v3/picture/flags-sq-2/PRK
+fifa-43827,43827,Malaysia,MAS,AFC,133,133,1103.072496,70,https://api.fifa.com/api/v3/picture/flags-sq-2/MAS
+fifa-43823,43823,Kuwait,KUW,AFC,134,134,1102.65856,63,https://api.fifa.com/api/v3/picture/flags-sq-2/KUW
+fifa-43833,43833,Philippines,PHI,AFC,135,135,1095.845783,54,https://api.fifa.com/api/v3/picture/flags-sq-2/PHI
+fifa-43815,43815,India,IND,AFC,141,141,1079.987894,59,https://api.fifa.com/api/v3/picture/flags-sq-2/IND
+fifa-44004,44004,Turkmenistan,TKM,AFC,142,142,1078.652346,25,https://api.fifa.com/api/v3/picture/flags-sq-2/TKM
+fifa-43842,43842,Yemen,YEM,AFC,148,148,1059.453776,32,https://api.fifa.com/api/v3/picture/flags-sq-2/YEM
+fifa-43836,43836,Singapore,SGP,AFC,149,149,1057.093924,66,https://api.fifa.com/api/v3/picture/flags-sq-2/SGP
+fifa-43814,43814,Hong Kong,HKG,AFC,152,152,1035.225054,55,https://api.fifa.com/api/v3/picture/flags-sq-2/HKG
+fifa-43829,43829,Myanmar,MYA,AFC,159,159,1008.083762,55,https://api.fifa.com/api/v3/picture/flags-sq-2/MYA
+fifa-20000,20000,Afghanistan,AFG,AFC,169,169,968.073401,33,https://api.fifa.com/api/v3/picture/flags-sq-2/AFG
+fifa-43828,43828,Maldives,MDV,AFC,172,172,935.925809,38,https://api.fifa.com/api/v3/picture/flags-sq-2/MDV
+fifa-44009,44009,Cambodia,CAM,AFC,176,176,920.829579,46,https://api.fifa.com/api/v3/picture/flags-sq-2/CAM
+fifa-43813,43813,Chinese Taipei,TPE,AFC,177,177,918.874526,28,https://api.fifa.com/api/v3/picture/flags-sq-2/TPE
+fifa-43830,43830,Nepal,NEP,AFC,178,178,914.541224,42,https://api.fifa.com/api/v3/picture/flags-sq-2/NEP
+fifa-43809,43809,Bangladesh,BAN,AFC,182,182,892.864137,52,https://api.fifa.com/api/v3/picture/flags-sq-2/BAN
+fifa-43837,43837,Sri Lanka,SRI,AFC,185,185,885.669186,38,https://api.fifa.com/api/v3/picture/flags-sq-2/SRI
+fifa-43824,43824,Laos,LAO,AFC,187,187,880.171858,36,https://api.fifa.com/api/v3/picture/flags-sq-2/LAO
+fifa-20008,20008,Mongolia,MNG,AFC,190,190,874.469074,21,https://api.fifa.com/api/v3/picture/flags-sq-2/MNG
+fifa-20003,20003,Bhutan,BHU,AFC,192,192,870.806447,21,https://api.fifa.com/api/v3/picture/flags-sq-2/BHU
+fifa-43826,43826,"Macau, China",MAC,AFC,193,193,858.03342,12,https://api.fifa.com/api/v3/picture/flags-sq-2/MAC
+fifa-43810,43810,Brunei,BRU,AFC,196,196,846.279469,34,https://api.fifa.com/api/v3/picture/flags-sq-2/BRU
+fifa-43832,43832,Pakistan,PAK,AFC,197,197,844.593751,29,https://api.fifa.com/api/v3/picture/flags-sq-2/PAK
+fifa-1890334,1890334,Timor-Leste,TLS,AFC,202,202,823.159307,33,https://api.fifa.com/api/v3/picture/flags-sq-2/TLS
+fifa-20007,20007,Guam,GUM,AFC,203,203,819.540575,10,https://api.fifa.com/api/v3/picture/flags-sq-2/GUM

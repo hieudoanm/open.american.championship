@@ -4,10 +4,10 @@ frozen FIFA ranking snapshot and regenerate the derived data products:
 
   - csv/american_teams.csv      — flat CSV for spreadsheets
   - json/american_teams.json    — JSON mirror synced to the landing
-  - crates/american-champion-core/data/american_teams.json — embedded Rust engine data
+  - crates/football-championship-core/data/american_teams.json — embedded Rust engine data
 
 Default input is the sibling checkout used as this project's upstream data
-source. Override with FIFA_RANKINGS_TS=/path/to/rankings.ts.
+source. Override with FIFA_RANKINGS_JSON=/path/to/rankings.json.
 """
 
 import csv
@@ -21,17 +21,16 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent
 SOURCE_PATH = Path(
     os.environ.get(
-        "FIFA_RANKINGS_TS",
-        ROOT.parent / "open.fifa.world.cup/packages/simulation/src/rankings.ts",
+        "FIFA_RANKINGS_JSON",
+        ROOT.parent
+        / "open.fifa.world.cup/packages/landing/src/data/rankings.json",
     )
 )
 CSV_OUTPUT = DATA / "csv/american_teams.csv"
 JSON_OUTPUT = DATA / "json/american_teams.json"
-RUST_JSON_OUTPUT = ROOT / "crates/american-champion-core/data/american_teams.json"
+RUST_JSON_OUTPUT = ROOT / "crates/football-championship-core/data/american_teams.json"
 
 CONFEDERATIONS = {"CONCACAF", "CONMEBOL"}
-STRING_FIELDS = ["id", "fifaTeamId", "countryCode", "flagUrl"]
-NUMBER_FIELDS = ["fifaRank", "previousRank", "totalPoints", "ratedMatches"]
 
 # CONCACAF has 41 member associations, but six are not FIFA members and are
 # therefore absent from the FIFA world-ranking snapshot. Their positions are
@@ -120,56 +119,58 @@ ESTIMATED_NON_FIFA_TEAMS = [
 ]
 
 
-def field(block: str, name: str, kind: str):
-    pattern = rf"{name}: '([^']*)'" if kind == "str" else rf"{name}: ([0-9.]+)"
-    match = re.search(pattern, block)
-    if not match:
-        raise ValueError(f"missing field {name}")
-    return match.group(1) if kind == "str" else float(match.group(1))
+def clean_number(value):
+    number = float(value)
+    return int(number) if number.is_integer() else number
 
 
-def parse_team(block: str):
-    team = {f: field(block, f, "str") for f in STRING_FIELDS}
-    team["name"] = field(block, "name", "str")
-    team["confederation"] = field(block, "confederation", "str")
-    team.update({f: field(block, f, "num") for f in NUMBER_FIELDS})
-
-    def num(field_name: str):
-        value = team[field_name]
-        return int(value) if float(value).is_integer() else value
-
+def parse_upstream_row(row):
+    team_id = str(row["team_id"])
     return {
-        "id": team["id"],
-        "fifaTeamId": team["fifaTeamId"],
-        "name": team["name"],
-        "countryCode": team["countryCode"],
-        "confederation": team["confederation"],
-        "fifaRank": num("fifaRank"),
-        "previousRank": num("previousRank"),
-        "totalPoints": team["totalPoints"],
-        "ratedMatches": int(team["ratedMatches"]),
-        "flagUrl": team["flagUrl"],
+        "id": f"fifa-{team_id}",
+        "fifaTeamId": team_id,
+        "name": row["team"],
+        "countryCode": row["country_code"],
+        "confederation": row["confederation"],
+        "fifaRank": clean_number(row["rank"]),
+        "previousRank": clean_number(row["prev_rank"]),
+        "totalPoints": row["total_points"],
+        "ratedMatches": int(row["rated_matches"]),
+        "flagUrl": f"https://api.fifa.com/api/v3/picture/flags-sq-2/{row['country_code']}",
         "rankingType": "FIFA",
     }
 
 
-def main() -> int:
-    source = SOURCE_PATH.read_text()
-    ranking_source = re.search(
-        r"export const RANKING_SOURCE =\s*'([^']+)'", source
-    )
-    snapshot_date = re.search(
-        r"export const RANKING_SNAPSHOT_DATE = '([^']+)'", source
-    )
-    if not ranking_source or not snapshot_date:
-        raise ValueError(f"could not read ranking provenance from {SOURCE_PATH}")
+def parse_normalized_row(row):
+    team = dict(row)
+    team["rankingType"] = team.get("rankingType", "FIFA")
+    return team
 
-    # Team blocks are flat objects — grab every block tagged CONCACAF or CONMEBOL.
-    teams = [
-        parse_team(block)
-        for block in re.findall(r"\{[^{}]*\}", source)
-        if re.search(r"confederation: '(CONCACAF|CONMEBOL)'", block)
-    ]
+
+def main() -> int:
+    payload = json.loads(SOURCE_PATH.read_text())
+    if isinstance(payload, dict):
+        schedule_id = str(payload.get("schedule", ""))
+        rows = payload["rankings"]
+        teams = [
+            parse_upstream_row(row)
+            for row in rows
+            if row["confederation"] in CONFEDERATIONS
+        ]
+    else:
+        schedule_id = ""
+        teams = [
+            parse_normalized_row(row)
+            for row in payload
+            if row["confederation"] in CONFEDERATIONS
+        ]
+
+    date_match = re.search(r"(\d{4})(\d{2})(\d{2})$", schedule_id)
+    snapshot_date = (
+        f"{date_match.group(1)}-{date_match.group(2)}-{date_match.group(3)}"
+        if date_match
+        else "unknown"
+    )
     teams.extend(ESTIMATED_NON_FIFA_TEAMS)
     teams.sort(key=lambda t: t["fifaRank"])
     if len(teams) != 51 or any(v is None for t in teams for v in t.values()):
@@ -191,7 +192,7 @@ def main() -> int:
 
     print(f"Wrote {len(teams)} American (41 CONCACAF + 10 CONMEBOL) rankings from {SOURCE_PATH}")
     print("Includes six ESTIMATED non-FIFA CONCACAF associations; all others use official FIFA rows.")
-    print(f"Snapshot: {snapshot_date.group(1)}")
+    print(f"Snapshot: {snapshot_date}")
     print(f"Outputs: {CSV_OUTPUT}, {JSON_OUTPUT}, {RUST_JSON_OUTPUT}")
     return 0
 

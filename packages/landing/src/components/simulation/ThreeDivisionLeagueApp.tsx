@@ -31,13 +31,13 @@ import {
 import { KnockoutMatchCard } from "./KnockoutMatchCard";
 import LeaguePanel from "./LeaguePanel";
 
-const STORAGE_KEY = "american-three-division-league-v3";
-const DEFAULT_SEED = "american-three-division-league-2026";
-const FILE_PREFIX = "american-three-division-league";
+const STORAGE_KEY = "football-three-division-league-v3";
+const DEFAULT_SEED = "football-three-division-league-2026";
+const FILE_PREFIX = "football-three-division-league";
 const DIVISION_IDS: readonly ThreeDivisionId[] = ["A", "B", "C"];
 
 const randomSeed = () =>
-  `american-three-division-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
+  `football-three-division-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 
 const divisionRule = (divisionId: ThreeDivisionId): string => {
   if (divisionId === "A")

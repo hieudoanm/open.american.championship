@@ -1,0 +1,38 @@
+# football-championship-wasm
+
+`wasm-bindgen` bindings exposing `football-championship-core` to JavaScript. Two API surfaces share one crate:
+
+- **American API** (`src/lib.rs`) — typed objects in/out via `serde_wasm_bindgen` (JS objects matching the serialized core types).
+- **Asian API** (`src/asian_api.rs`) — JSON-in/JSON-out functions (`*_json` suffix) returning `String`; the landing parses them itself.
+
+The crate must remain a thin shell — no UI state ownership or browser APIs in Rust.
+
+## Layout
+
+- `src/lib.rs` — American typed-object API: `Rng` class, `hashString`, ratings/match helpers, league/cup/division constructors and stepwise simulators (`create*`, `simulate*Match/Round/Whole*`, `*Info`, standings/movement getters), embedded dataset exports (`get_american_teams`, `get_american_team_count`, `get_ranking_snapshot_date`, `wasm_version`).
+- `src/asian_api.rs` — Asian JSON API: dataset/metadata getters (`*_teams_json`, `ranking_metadata_json`), league/tiered-league/top-8/league-phase cup factories and simulators, ASEAN single/double-elimination cups, East Asia formats, and 47-team AFC conference league/division/cup functions.
+- `scripts/build-wasm.sh` — release-builds `wasm32-unknown-unknown`, runs `wasm-bindgen` twice into `pkg/` (`--target web`, bundler) and `pkg-node/` (`--target nodejs` + `package.json` `{"type":"commonjs"}`).
+- `scripts/smoke-wasm.mjs` — Node smoke test over `pkg-node` asserting deterministic champions, bracket shapes, and stepwise state transitions.
+- `tests/wasm_api.rs` — `wasm-bindgen-test` suite (`#![cfg(target_arch = "wasm32")]`) comparing WASM exports against core directly.
+- `tests/asian_json_api.rs` — host-side tests for the Asian JSON API.
+- `pkg/`, `pkg-node/` — generated artifacts; gitignored build output, not hand-edited.
+
+## Commands
+
+From repo root:
+
+```bash
+./crates/football-championship-wasm/scripts/build-wasm.sh   # emits pkg/ + pkg-node/
+node crates/football-championship-wasm/scripts/smoke-wasm.mjs
+cargo test -p football-championship-wasm
+cargo clippy -p football-championship-wasm --all-targets -- -D warnings
+```
+
+Requires `wasm32-unknown-unknown` target and `wasm-bindgen-cli` 0.2.131 (see root README). WASM coverage uses pinned `nightly-2025-06-01` + `wasm-bindgen-test-runner`; gate is 80% lines via `./scripts/test-rust-coverage.sh`.
+
+## Conventions
+
+- `Option` fields follow the same absent-or-null conventions as the serialized data model; keep `serde_wasm_bindgen` JSON-compatible serialization.
+- The landing consumes `pkg/` via `@open.football.championship/simulation-wasm` (`main`/`exports` point at `pkg/`); keep `package.json` exports in sync with generated filenames.
+- Asian API functions take/return JSON `String`s — do not leak Rust types across that boundary.
+- Error mapping: `JsValue::from_str` on wasm32, `JsValue::NULL` off-target (see `asian_api::err`).

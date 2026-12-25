@@ -31,13 +31,13 @@ import {
 import { KnockoutMatchCard } from "./KnockoutMatchCard";
 import LeaguePanel from "./LeaguePanel";
 
-const STORAGE_KEY = "american-four-division-league-v2";
-const DEFAULT_SEED = "american-four-division-league-2026";
-const FILE_PREFIX = "american-four-division-league";
+const STORAGE_KEY = "football-four-division-league-v2";
+const DEFAULT_SEED = "football-four-division-league-2026";
+const FILE_PREFIX = "football-four-division-league";
 const DIVISION_IDS: readonly DivisionId[] = ["A", "B", "C", "D"];
 
 const randomSeed = () =>
-  `american-league-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
+  `football-league-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 
 const divisionRule = (divisionId: DivisionId): string => {
   if (divisionId === "A")

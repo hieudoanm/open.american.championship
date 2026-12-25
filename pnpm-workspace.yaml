@@ -1,5 +1,5 @@
 packages:
   - 'packages/*'
-  - 'crates/american-champion-wasm'
+  - 'crates/football-championship-wasm'
 
 minimumReleaseAge: 0

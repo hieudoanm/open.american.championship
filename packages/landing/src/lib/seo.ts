@@ -1,10 +1,10 @@
-export const SITE_NAME = "American Championship";
-export const SITE_TITLE = "American Championship Simulator";
+export const SITE_NAME = "Football Championship";
+export const SITE_TITLE = "Football Championship Simulator";
 export const SITE_DESCRIPTION =
-  "A deterministic football championship simulator for the Americas — CONCACAF and CONMEBOL member associations, entirely in your browser.";
+  "A deterministic football championship simulator for the Americas and Asia — CONCACAF, CONMEBOL, ASEAN, East Asia and AFC formats, entirely in your browser.";
 export const SITE_URL =
-  "https://hieudoanm.github.io/open.american.championship";
+  "https://hieudoanm.github.io/open.football.championship";
 export const BASE_PATH =
-  process.env.NODE_ENV === "production" ? "/open.american.championship" : "";
+  process.env.NODE_ENV === "production" ? "/open.football.championship" : "";
 export const GITHUB_URL =
-  "https://github.com/hieudoanm/open.american.championship";
+  "https://github.com/hieudoanm/open.football.championship";

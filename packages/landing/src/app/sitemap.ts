@@ -3,15 +3,41 @@ import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
+const paths = [
+  "",
+  "/simulation",
+  "/simulation/american",
+  "/simulation/american/league",
+  "/simulation/american/league/division-3",
+  "/simulation/american/league/division-4",
+  "/simulation/american/cup",
+  "/simulation/asian",
+  "/simulation/asian/league",
+  "/simulation/asian/league/all",
+  "/simulation/asian/league/tier",
+  "/simulation/asian/league/top8",
+  "/simulation/asian/cup",
+  "/simulation/asian/cup/single",
+  "/simulation/asian/cup/double",
+  "/simulation/asian/cup/league",
+  "/simulation/asian/east-asia",
+  "/simulation/asian/east-asia/league",
+  "/simulation/asian/east-asia/tier",
+  "/simulation/asian/east-asia/cup",
+  "/simulation/asian/conferences",
+  "/simulation/asian/conferences/east-west",
+  "/simulation/asian/conferences/east-west/1-division",
+  "/simulation/asian/conferences/east-west/2-division",
+  "/simulation/asian/conferences/east-west/3-division",
+  "/simulation/asian/conferences/east-west/4-division",
+  "/simulation/asian/conferences/east-west-south-central",
+  "/simulation/asian/conferences/east-west-south-central/1-division",
+  "/simulation/asian/conferences/east-west-south-central/2-division",
+  "/simulation/asian/conferences/east-west-south-central/cup",
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    "",
-    "/simulation",
-    "/simulation/league",
-    "/simulation/league/division-3",
-    "/simulation/league/division-4",
-    "/simulation/cup",
-  ].map((path) => ({
+  return paths.map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: "2026-12-18",
     changeFrequency: "monthly",

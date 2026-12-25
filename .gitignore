@@ -1,8 +1,8 @@
 node_modules/
 dist/
 target/
-crates/american-champion-wasm/pkg-node/
-crates/american-champion-wasm/pkg/
+crates/football-championship-wasm/pkg-node/
+crates/football-championship-wasm/pkg/
 .next/
 out/
 coverage/

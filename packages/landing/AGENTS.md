@@ -1,8 +1,8 @@
 # AGENTS.md — packages/landing
 
-Next.js 16 static-export application for the American championship simulator. Routes are `/`, `/simulation`, `/simulation/league` (hub), `/simulation/league/division-3`, `/simulation/league/division-4`, and `/simulation/cup`. UI state is persisted in browser localStorage; all competition logic comes from the Rust `american-champion-core` engine through `@open.american.championship/simulation-wasm` and the typed adapter in `src/lib/simulation`.
+Shared Next.js 16 static-export application for the umbrella football championship product. `/simulation` is the hub; American routes live under `/simulation/american` and Asian routes under `/simulation/asian`, preserving the merged Asian subroute structure. UI state is persisted in browser localStorage with `football-*` keys; all competition logic comes from the unified Rust `football-championship-core` engine through `@open.football.championship/simulation-wasm` and the typed adapters in `src/lib/simulation` (American) and `src/lib/asian-simulation` (Asian).
 
-Keep `output: "export"` and the production `/open.american.championship` base path. Use the monochrome DaisyUI theme, with red reserved for errors. Validate with `pnpm --filter @open.american.championship/landing typecheck`, `lint`, `test`, `test:e2e`, and a root `pnpm build` after changes.
+Keep `output: "export"` and the production `/open.football.championship` base path. Use the monochrome DaisyUI theme, with red reserved for errors. Validate with `pnpm --filter @open.football.championship/landing typecheck`, `lint`, `test`, `test:e2e`, and a root `pnpm build` after changes.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

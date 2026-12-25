@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE_TITLE,
-    short_name: "American Sim",
+    short_name: "Football Sim",
     description: SITE_DESCRIPTION,
     start_url: `${BASE_PATH}/`,
     display: "standalone",

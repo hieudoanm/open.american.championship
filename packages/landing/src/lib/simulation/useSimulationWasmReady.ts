@@ -13,7 +13,7 @@ export const useSimulationWasmReady = (): boolean => {
         if (active) setReady(true);
       })
       .catch((error) => {
-        console.error("Failed to initialize American championship WASM", error);
+        console.error("Failed to initialize football championship WASM", error);
       });
     return () => {
       active = false;

@@ -1,82 +1,33 @@
 # 06 — API Specification
 
-Engine surface (the `@/lib/simulation` adapter over
-`@open.american.championship/simulation-wasm`), all pure and
-framework-free.
+The public runtime API is the generated `@open.football.championship/simulation-wasm` package. There is no network API.
 
-## random.ts
+## American typed-object API
 
-- `hashString(value: string): number` — FNV-1a 32-bit hash.
-- `createRng(seed: string): () => number` — deterministic PRNG in
-  [0, 1); state seeded by `hashString` (fallback constant when 0).
-- `pick<T>(rng, items): T` — uniform pick.
+Representative exports:
 
-## match.ts
+- metadata: `wasmVersion`, `getAmericanTeams`, `getAmericanTeamCount`, `getRankingSource`, `getRankingSnapshotDate`
+- primitives: `hashString`, `createRng`, `pick`, `ratingsFor`, `roundRobinSchedule`, `simulateMatch`
+- generic league: `createLeague`, `simulateLeagueMatch`, `simulateLeagueRound`, `simulateWholeLeague`, `leagueStandings`, `leagueInfo`, `leagueChampion`
+- cup: `createAmericanCup`, `simulateAmericanCupMatch`, `simulateAmericanCupRound`, `simulateWholeAmericanCup`, `simulateWholeAmericanCupFromSeed`, `americanCupInfo`
+- four divisions: `createAmericanDivisionalLeague`, league/knockout mutators, whole-tournament helpers, info, movement
+- three divisions: `createAmericanThreeDivisionLeague`, league/knockout mutators, whole-tournament helpers, info, movement
 
-- `DEFAULT_MATCH_VARIANCE = 0.35`.
-- `ratingsFor(team): TeamRatings` — `{ overall, attack, defense,
-goalkeeper }` derived from FIFA rank (45%) + total points (55%),
-  clamped 48–99; per-team variance hashed from `team.id`.
-- `simulateMatch(first, second, matchId, tournamentSeed, variance?,
-decisive?) → MatchScore` — `{ firstGoals, secondGoals,
-extraTime*Goals?, penalty*Goals?, expectedGoalsFirst,
-expectedGoalsSecond, winnerSide?, decidedBy }`.
-  - xG: `1.34 × exp((attack − oppDefence)/25)` clamped 0.1–5, jittered
-    by seeded log-uniform factor (`variance × 0.9`), Poisson (cap 12).
-  - `decisive: true` → extra time at 0.34× lambda when level, then
-    goalkeeper-rated penalties (best of 5, sudden death).
+These functions accept and return plain JavaScript objects serialized with serde-compatible camelCase fields. Invalid inputs return rejected/error values rather than panicking.
 
-## league.ts
+## Asian JSON API
 
-- `roundRobinSchedule(teamIds) → { pairings, byeTeamId }[]` — circle
-  method; odd counts yield one bye per round.
-- `createLeague(teams, seed, name?) → LeagueTournament` — teams sorted
-  by `fifaRank`; match ids `r{n}-m{m}`.
-- `simulateLeagueMatch(t, matchId, variance?) → LeagueTournament` —
-  no-op on played/bye matches.
-- `simulateLeagueRound(t, roundNumber, variance?)`.
-- `simulateWholeLeague(t, variance?)`.
-- `leagueStandings(t) → LeagueStandingRow[]` — 3-1-0, GD, GF, wins,
-  seed order.
-- `leagueChampion(t) → AmericanTeam | null` — null until complete.
-- `leagueInfo(t)` — counts `{ format, teamCount, roundCount,
-matchCount, playedCount }`.
+Representative snake_case exports include:
 
-## cup.ts
+- embedded data: `ranking_metadata_json`, `asean_teams_json`, `asian_teams_json`, `east_asia_teams_json`, `conference_teams_json`
+- league: `new_league`, `simulate_match_json`, `simulate_round_json`, `simulate_whole_league_json`, `league_standings_json`, `league_info_json`
+- cups: creation, per-match/per-round/whole simulation, bracket/info helpers
+- league phase, top-eight, East Asia, conference, divisional, and four-conference cup creation/mutation/info helpers
 
-- Constants: `AMERICAN_CUP_TEAM_COUNT = 51`,
-  `AMERICAN_CUP_AUTO_SEEDS = 13`, `AMERICAN_CUP_QUALIFYING_TEAMS = 38`,
-  `AMERICAN_CUP_QUALIFYING_MATCHES = 19`,
-  `AMERICAN_CUP_TOTAL_MATCHES = 50`,
-  `AMERICAN_CUP_ROUND_SEQUENCE`, `AMERICAN_CUP_ROUND_LABELS`.
-- `createAmericanCup(seed?, teams?) → CupTournament` — throws unless
-  exactly 51 teams.
-- `simulateAmericanCupMatch(cup, matchId, variance?)` — decisive
-  scoring, sets `winnerTeamId`, runs `propagateCup`.
-- `simulateAmericanCupRound(cup, round, variance?)`.
-- `simulateWholeAmericanCup(cup, variance?)`.
-- `americanCupInfo(cup)` — `{ matchesPlayed, matchesTotal,
-currentRound, currentRoundLabel, complete, championTeamId, goals }`.
+The TypeScript adapter in `src/lib/asian-simulation` is the supported consumer-facing interface; UI code should not call raw WASM functions directly.
 
-## divisions.ts
+## Errors and determinism
 
-- Constants: `DIVISION_IDS`, `DIVISION_SIZES`,
-  `AMERICAN_LEAGUE_MATCH_COUNT = 300`,
-  `AMERICAN_LEAGUE_KNOCKOUT_MATCH_COUNT = 14`,
-  `LEAGUE_KNOCKOUT_STAGE_LABELS`.
-- `createAmericanDivisionalLeague(seed?, teams?) →
-DivisionalTournament` — throws unless 51 teams.
-- `simulateDivisionalLeagueMatch(t, divisionId, matchId, variance?)`.
-- `simulateDivisionalLeagueRound(t, roundNumber, variance?)` — same
-  round number across all divisions that have it.
-- `simulateWholeDivisionalLeague(t, variance?)`.
-- `simulateDivisionalKnockoutMatch(t, matchId, variance?)` — decisive.
-- `simulateEntireDivisionalKnockout(t, variance?)` — resolves every
-  ready knockout match (≤20 iterations).
-- `simulateWholeAmericanDivisionalLeague(t, variance?)` — league +
-  full knockout.
-- `divisionalLeagueInfo(t)` — league/knockout played+total, complete,
-  champion.
-- `divisionalMovement(t, divisionId)` — `{ automaticPromotionTeamIds,
-playoffTeamIds, relegatedTeamIds, championshipAutoTeamIds }`.
-
+- Invalid JSON, invalid enum strings, missing ids, and malformed tournament states return structured errors at the WASM boundary.
+- No API reads wall-clock time or ambient randomness.
+- A seed change may change results; identical inputs must produce identical serialized output.

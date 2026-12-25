@@ -1,6 +1,6 @@
 # assets/
 
-Canonical branding for **open.american.championship** — open, machine-readable data for the American championship simulator.
+Canonical branding for **open.football.championship** — open, machine-readable data for the football championship simulator.
 
 ## Layout
 

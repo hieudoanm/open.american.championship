@@ -1,6 +1,6 @@
 # AGENTS.md — assets
 
-Canonical branding for open.american.championship.
+Canonical branding for open.football.championship.
 
 ## Layout
 

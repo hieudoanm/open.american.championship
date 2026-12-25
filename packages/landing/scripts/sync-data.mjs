@@ -12,7 +12,14 @@ const sourceDir = resolve(repoRoot, "packages/data/json");
 const targetDir = resolve(landingRoot, "src/data");
 mkdirSync(targetDir, { recursive: true });
 
-for (const name of ["american_teams.json"]) {
+for (const name of [
+  "american_teams.json",
+  "asean_teams.json",
+  "asian_teams.json",
+  "east_asia_teams.json",
+  "conference_teams.json",
+  "ranking_metadata.json",
+]) {
   const source = resolve(sourceDir, name);
   if (!existsSync(source)) {
     console.log(`skip ${name} (not generated yet)`);

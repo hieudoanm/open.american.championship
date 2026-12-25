@@ -17,9 +17,10 @@
 
   <!-- Wordmark + tagline: right column, clear of the mark (mark ends x=470) -->
   <g font-family="Inter, Arial, Helvetica, sans-serif" fill="#111111">
-    <text x="540" y="350" font-size="110" font-weight="700" letter-spacing="-2">American Championship</text>
-    <text x="542" y="415" font-size="30">The American Championship — league &amp; cup simulator.</text>
+    <text x="540" y="285" font-size="92" font-weight="700" letter-spacing="-2">Football</text>
+    <text x="540" y="395" font-size="92" font-weight="700" letter-spacing="-2">Championship</text>
+    <text x="542" y="455" font-size="28">American &amp; Asian championship simulators.</text>
   </g>
 
-  <text x="1150" y="600" text-anchor="end" font-size="20" fill="#111111" font-family="Inter, Arial, Helvetica, sans-serif">hieudoanm.github.io/open.american.championship</text>
+  <text x="1150" y="600" text-anchor="end" font-size="20" fill="#111111" font-family="Inter, Arial, Helvetica, sans-serif">hieudoanm.github.io/open.football.championship</text>
 </svg>

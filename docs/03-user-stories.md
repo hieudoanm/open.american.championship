@@ -1,18 +1,27 @@
 # 03 — User Stories
 
-- **US-1** As a visitor, I want to see the top American teams at a glance
-  so I can judge the field before simulating.
-- **US-2** As a simulator, I want to pick a format (cup or four-division
-  league) from the hub and start a tournament with one click.
-- **US-3** As a simulator, I want to advance the tournament round by
-  round or all at once, and watch standings/brackets update live.
-- **US-4** As a simulator, I want a shared seed + variance control so I
-  can reproduce or vary outcomes deterministically.
-- **US-5** As a simulator, I want to export/import tournament JSON and
-  have my progress persist in the browser.
-- **US-6** As a returning user, I want my saved tournament to restore
-  after reload.
-- **US-7** As a viewer, I want knockout ties to show regulation /
-  extra-time / penalty outcomes distinctly.
-- **US-8** As a viewer, I want promotion/relegation outcomes (auto
-  promote, playoff, demote) visible per division.
+## Umbrella visitor
+
+- As a visitor, I can open `/simulation` and choose either the American or Asian championship collection.
+- As a visitor, I can understand which confederations and teams are included.
+- As a visitor, I can navigate back and forth between formats without losing other saved simulations.
+
+## American simulator user
+
+- As a user, I can simulate one match, one round, or an entire league/cup.
+- As a user, I can inspect division standings, fixtures, teams, promotion/relegation zones, playoffs, and championship knockouts.
+- As a user, I can export a tournament and import it later.
+- As a user, I can reset deterministic state and reproduce the same result from the same seed.
+
+## Asian simulator user
+
+- As a user, I can choose among ASEAN league/cup formats, East Asia formats, and AFC conference formats.
+- As a user, I can initialize every simulator in the browser without a server.
+- As a user, I can simulate complete multi-stage competitions while inspecting group/league tables and knockout propagation.
+- As a user, I can compare deterministic outcomes by changing the seed.
+
+## Maintainer
+
+- As a maintainer, I can regenerate all ranking datasets with one command.
+- As a maintainer, I can validate Rust, WASM, TypeScript, Python, and browser behavior with documented commands.
+- As a maintainer, I can deploy a static artifact to GitHub Pages without a backend.

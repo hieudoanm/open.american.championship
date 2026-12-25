@@ -1,0 +1,12 @@
+id,fifaTeamId,name,countryCode,confederation,fifaRank,previousRank,totalPoints,ratedMatches,flagUrl
+fifa-43839,43839,Thailand,THA,AFC,90,90,1257.911814,86,https://api.fifa.com/api/v3/picture/flags-sq-2/THA
+fifa-43841,43841,Vietnam,VIE,AFC,99,99,1228.342323,74,https://api.fifa.com/api/v3/picture/flags-sq-2/VIE
+fifa-43816,43816,Indonesia,IDN,AFC,116,116,1166.50054,74,https://api.fifa.com/api/v3/picture/flags-sq-2/IDN
+fifa-43827,43827,Malaysia,MAS,AFC,133,133,1103.072496,70,https://api.fifa.com/api/v3/picture/flags-sq-2/MAS
+fifa-43833,43833,Philippines,PHI,AFC,135,135,1095.845783,54,https://api.fifa.com/api/v3/picture/flags-sq-2/PHI
+fifa-43836,43836,Singapore,SGP,AFC,149,149,1057.093924,66,https://api.fifa.com/api/v3/picture/flags-sq-2/SGP
+fifa-43829,43829,Myanmar,MYA,AFC,159,159,1008.083762,55,https://api.fifa.com/api/v3/picture/flags-sq-2/MYA
+fifa-44009,44009,Cambodia,CAM,AFC,176,176,920.829579,46,https://api.fifa.com/api/v3/picture/flags-sq-2/CAM
+fifa-43824,43824,Laos,LAO,AFC,187,187,880.171858,36,https://api.fifa.com/api/v3/picture/flags-sq-2/LAO
+fifa-43810,43810,Brunei,BRU,AFC,196,196,846.279469,34,https://api.fifa.com/api/v3/picture/flags-sq-2/BRU
+fifa-1890334,1890334,Timor-Leste,TLS,AFC,202,202,823.159307,33,https://api.fifa.com/api/v3/picture/flags-sq-2/TLS

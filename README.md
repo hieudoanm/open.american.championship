@@ -1,31 +1,44 @@
-# open.american.championship
+# open.football.championship
 
-A deterministic American football championship simulator — pnpm + Turborepo monorepo with a framework-free TypeScript engine powering the current static site, plus a behaviorally exact Rust/WebAssembly rewrite in `crates/`.
+A deterministic football championship monorepo — Rust + pnpm/Turborepo with one unified pure Rust engine, WebAssembly bindings, a shared static Next.js site, and one Python data pipeline.
 
-> Includes all 51 CONCACAF and CONMEBOL member associations: 45 FIFA-ranked teams plus six clearly marked estimated non-FIFA CONCACAF associations.
+The umbrella product contains two championship collections:
+
+- **American Championship** — all 51 CONCACAF and CONMEBOL member associations, including six clearly marked estimated non-FIFA CONCACAF associations.
+- **Asian Championship** — the 11 ASEAN associations, 46 FIFA-ranked AFC associations, the 20-team East Asia + ASEAN set, and the 47-team AFC conference set including unranked Northern Mariana Islands.
 
 ## Structure
 
-- `crates/american-champion-core` — pure Rust engine: embedded 51-team ranking snapshot, deterministic RNG, Poisson match simulation, round-robin leagues, divisional playoffs, movement outcomes, championship knockouts, and seeded cup
-- `crates/american-champion-wasm` — `wasm-bindgen` bindings exposing the Rust engine as plain JavaScript objects; build script emits consumable bundler and Node.js artifacts
-- `packages/landing` — `@open.american.championship/landing`, Next.js 16 static export → GitHub Pages (`/open.american.championship` basePath in production)
-- `packages/data` — uv Python project producing the 51-team CONCACAF/CONMEBOL rankings snapshot consumed by both engines
-- `docs/` — numbered spec series (see `docs/README.md`)
+- `crates/football-championship-core` — pure Rust engine. Shared deterministic RNG, ratings, Poisson match simulation, round-robin scheduling, standings, knockout resolution, extra time, and penalties live at the crate root; American formats live in `src/american`; Asian formats live in `src/asian`.
+- `crates/football-championship-wasm` — `wasm-bindgen` bindings exposing the unified Rust engine as plain JavaScript objects plus the Asian JSON API; build script emits consumable bundler and Node.js artifacts.
+- `packages/landing` — `@open.football.championship/landing`, a shared Next.js 16 static export deployed to GitHub Pages under `/open.football.championship`.
+- `packages/data` — one uv Python project producing all American and Asian ranking snapshots consumed by Rust and the landing app.
+- `docs/` — numbered product and architecture specification series.
 
-## Formats
+## Routes
 
-- **Three-Division League** — divisions A/B/C of 16/16/19 teams, single round robins, 2+1 promotion playoffs, relegation playoffs, and a Division A championship knockout where positions 7–10 playoff for the final two quarter-final places.
-- **Four-Division League** — divisions A/B/C/D of 13/13/13/12 teams, single round robins, promotion playoffs, relegation playoffs, and a four-team Division A championship knockout.
-- **Championship Cup** — seeds 1–13 advance to the round of 32; seeds 14–51 play 19 qualifying ties before a single-elimination bracket.
+- `/simulation` — umbrella hub
+- `/simulation/american` — American formats
+  - `/simulation/american/league/division-3`
+  - `/simulation/american/league/division-4`
+  - `/simulation/american/cup`
+- `/simulation/asian` — Asian formats
+  - `/simulation/asian/league/{all,tier,top8}`
+  - `/simulation/asian/cup/{single,double,league}`
+  - `/simulation/asian/east-asia/{league,tier,cup}`
+  - `/simulation/asian/conferences/east-west/{1,2,3,4}-division`
+  - `/simulation/asian/conferences/east-west-south-central/{1,2}-division`
+  - `/simulation/asian/conferences/east-west-south-central/cup`
 
 ## Commands
 
 ```bash
 pnpm install
 pnpm dev            # turbo dev — landing on :3000
-pnpm build          # turbo build — landing static export (out/)
+pnpm build          # WASM + landing static export (out/)
 pnpm typecheck && pnpm lint && pnpm test
-pnpm rankings:sync  # regenerate ranking snapshot via packages/data (uv)
+pnpm test:coverage:all
+pnpm rankings:sync  # regenerate all ranking snapshots via packages/data (uv)
 ```
 
 Rust validation:
@@ -43,12 +56,12 @@ WebAssembly build and smoke test:
 
 ```bash
 rustup target add wasm32-unknown-unknown
-cargo install wasm-bindgen-cli --version 0.2.130 --locked  # once, if missing
-./crates/american-champion-wasm/scripts/build-wasm.sh
-node crates/american-champion-wasm/scripts/smoke-wasm.mjs
+cargo install wasm-bindgen-cli --version 0.2.131 --locked  # once, if missing
+./crates/football-championship-wasm/scripts/build-wasm.sh
+node crates/football-championship-wasm/scripts/smoke-wasm.mjs
 ```
 
-Generated WASM artifacts are written to ignored `pkg/` (bundler target) and `pkg-node/` (Node smoke-test target) directories. The Rust engine is validated for exact JSON parity with the TypeScript engine for completed cup, three-division, and four-division tournaments.
+Generated WASM artifacts are written to ignored `pkg/` (bundler target) and `pkg-node/` (Node smoke-test target) directories. The unified engine is validated with deterministic serialized-output fingerprints, Asian structural invariants, WASM API tests, and a runtime smoke test covering both collections.
 
 ## License
 

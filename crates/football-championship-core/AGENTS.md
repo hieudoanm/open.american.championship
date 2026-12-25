@@ -1,0 +1,33 @@
+# AGENTS.md — crates/football-championship-core
+
+Pure Rust deterministic engine for the umbrella football championship product (American + Asian formats). Root `AGENTS.md` conventions apply; this file covers crate-specific rules.
+
+## Structure
+
+- `src/types.rs`, `src/random.rs`, `src/match_engine.rs` — shared primitives at crate root: domain types, deterministic PRNG (`hash_string`-seeded), ratings/expected-goals/Poisson match simulation, extra time, penalties.
+- `src/american/` — `league.rs` (round robin), `divisions.rs` (four-division 13/13/13/12), `divisions3.rs` (three-division 16/16/19), `cup.rs` (seeded cup, seeds 14–51 play 19 qualifying ties), `rankings.rs` (embedded snapshot accessor).
+- `src/asian/` — `data.rs` snapshot accessors; `league.rs`/`leaguephase.rs`/`top8.rs` (ASEAN leagues); `cup.rs` (single/double/league-phase cups); `eastasia.rs` (20-team East Asia + ASEAN); `conferences.rs`/`confcup.rs` (47-team AFC); `divisions.rs` (divisional conferences); `matchsim.rs`/`types.rs` shared helpers. Asian modules are namespaced — use `football_championship_core::asian::<module>` paths.
+- `data/` — generated ranking snapshots embedded via `include_str!`; produced by `pnpm rankings:sync` (`packages/data`), mirrored to `packages/landing/src/data/` by `sync-data.mjs`.
+- `tests/engine.rs`, `tests/asian_invariants.rs` — format invariants and deterministic PRNG vectors.
+
+## Commands
+
+```bash
+cargo test -p football-championship-core
+cargo clippy -p football-championship-core --all-targets -- -D warnings
+./scripts/test-rust-coverage.sh   # from repo root; 80% line coverage gate
+```
+
+## Rules
+
+- Determinism is load-bearing: randomness derives only from tournament seed and match id. No system entropy, wall-clock time, or unordered iteration affecting results.
+- All matches are neutral — no home/away concept; fixture orientation is display-only.
+- Tournament JSON uses camelCase consumed by the landing; preserve serde renames and `skip_serializing_if` behavior.
+- Framework-free and side-effect-free: no browser APIs, UI state, or I/O beyond embedded `include_str!` data.
+- Non-FIFA/estimated associations (6 CONCACAF, Northern Mariana Islands) must stay explicitly marked — never present interpolated values as official FIFA ranks.
+- Do not hand-edit `data/*_teams.json` or `ranking_metadata.json`; regenerate via `pnpm rankings:sync`.
+- Domain names like `AmericanTeam`, `american_teams.json`, `AMERICAN_*` describe the data model, not branding — do not rename for the umbrella product name.
+
+## Validation
+
+`cargo test -p football-championship-core`, clippy `-D warnings`, `cargo fmt --check`, and the root `test-rust-coverage.sh` (≥80% lines) must pass. Engine changes also require the WASM build + smoke test and landing tests per root `AGENTS.md`.

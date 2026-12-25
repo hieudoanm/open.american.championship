@@ -1,9 +1,15 @@
-# @open.american.championship/landing
+# @open.football.championship/landing
 
-Static-export Next.js site for the American championship simulator → GitHub Pages at `https://hieudoanm.github.io/open.american.championship/`.
+Shared static-export Next.js site for the American and Asian football championship simulators → GitHub Pages at `https://hieudoanm.github.io/open.football.championship/`.
 
 ```bash
-pnpm --filter @open.american.championship/landing dev    # http://localhost:3000
-pnpm --filter @open.american.championship/landing build  # static export → out/
-pnpm --filter @open.american.championship/landing test:e2e
+pnpm --filter @open.football.championship/landing dev    # http://localhost:3000
+pnpm --filter @open.football.championship/landing build  # static export → out/
+pnpm --filter @open.football.championship/landing test:e2e
 ```
+
+Routes:
+
+- `/simulation` — umbrella hub
+- `/simulation/american` — American league and cup formats
+- `/simulation/asian` — ASEAN, East Asia, AFC league-phase/top-eight, divisional, cup, and conference formats

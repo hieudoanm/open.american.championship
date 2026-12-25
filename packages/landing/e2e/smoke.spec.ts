@@ -4,13 +4,23 @@ test("landing page renders", async ({ page }) => {
   await page.goto("/");
   await expect(
     page.getByRole("heading", {
-      name: /simulate an american championship/i,
+      name: /simulate football championships/i,
     }),
   ).toBeVisible();
 });
 
-test("simulation hub links all formats", async ({ page }) => {
+test("simulation hub links both championship collections", async ({ page }) => {
   await page.goto("/simulation");
+  await expect(
+    page.getByRole("link", { name: /american championship/i }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /asian championship/i }),
+  ).toBeVisible();
+});
+
+test("American hub links all formats", async ({ page }) => {
+  await page.goto("/simulation/american");
   await expect(
     page.getByRole("link", { name: /three-division league/i }),
   ).toBeVisible();
@@ -22,8 +32,8 @@ test("simulation hub links all formats", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("league hub links both divisional formats", async ({ page }) => {
-  await page.goto("/simulation/league");
+test("American league hub links both divisional formats", async ({ page }) => {
+  await page.goto("/simulation/american/league");
   await expect(
     page.getByRole("heading", { name: "Choose a divisional league." }),
   ).toBeVisible();
@@ -31,11 +41,11 @@ test("league hub links both divisional formats", async ({ page }) => {
   await expect(page.getByRole("link", { name: /4 divisions/i })).toBeVisible();
 });
 
-test("three-division league simulator completes", async ({ page }) => {
-  await page.goto("/simulation/league/division-3");
+test("American three-division league simulator completes", async ({ page }) => {
+  await page.goto("/simulation/american/league/division-3");
   await expect(
     page.getByRole("heading", {
-      name: "American Championship League — 3 Divisions",
+      name: "Football Championship League — 3 Divisions",
     }),
   ).toBeVisible();
   await expect(page.getByText("0/411")).toBeVisible();
@@ -48,11 +58,11 @@ test("three-division league simulator completes", async ({ page }) => {
   await expect(page.getByText("24/24")).toBeVisible();
 });
 
-test("four-division league simulator completes", async ({ page }) => {
-  await page.goto("/simulation/league/division-4");
+test("American four-division league simulator completes", async ({ page }) => {
+  await page.goto("/simulation/american/league/division-4");
   await expect(
     page.getByRole("heading", {
-      name: "American Championship League — 4 Divisions",
+      name: "Football Championship League — 4 Divisions",
     }),
   ).toBeVisible();
   await expect(page.getByText("0/300")).toBeVisible();
@@ -65,12 +75,12 @@ test("four-division league simulator completes", async ({ page }) => {
   await expect(page.getByText("26/26")).toBeVisible();
 });
 
-test("cup simulator completes qualifying and bracket rounds", async ({
+test("American cup simulator completes qualifying and bracket rounds", async ({
   page,
 }) => {
-  await page.goto("/simulation/cup");
+  await page.goto("/simulation/american/cup");
   await expect(
-    page.getByRole("heading", { name: "American Championship Cup" }),
+    page.getByRole("heading", { name: "Football Championship Cup" }),
   ).toBeVisible();
   await expect(page.getByText("0/50")).toBeVisible();
   await expect(
@@ -80,3 +90,150 @@ test("cup simulator completes qualifying and bracket rounds", async ({
   await page.getByRole("button", { name: "Simulate cup" }).click();
   await expect(page.getByText("50/50")).toBeVisible();
 });
+
+test("Asian league simulator completes the 55-match round robin", async ({
+  page,
+}) => {
+  await page.goto("/simulation/asian/league/all");
+  await expect(
+    page.getByRole("button", { name: "Simulate round 1" }),
+  ).toBeVisible({ timeout: 30_000 });
+
+  await page.getByRole("button", { name: "Simulate league" }).click();
+  await expect(page.getByText("55/55")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Champion", { exact: true })).toBeVisible();
+  await expect(page.getByText("Thailand").first()).toBeVisible();
+});
+
+test("Asian tiered league simulator completes both tiers", async ({ page }) => {
+  await page.goto("/simulation/asian/league/tier");
+  await expect(
+    page.getByRole("button", { name: "Simulate round 1" }),
+  ).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Elite").first()).toBeVisible();
+  await expect(page.getByText("Challenger").first()).toBeVisible();
+
+  await page.getByRole("button", { name: "Simulate league" }).click();
+  await expect(page.getByText("50/50")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Thailand").first()).toBeVisible();
+  await expect(page.getByText("Myanmar").first()).toBeVisible();
+});
+
+test("Asian league format chooser links to all and tier types", async ({
+  page,
+}) => {
+  await page.goto("/simulation/asian/league");
+  await expect(
+    page.getByRole("heading", { name: "Choose a league type" }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /All/ })).toHaveAttribute(
+    "href",
+    "/simulation/asian/league/all/",
+  );
+  await expect(page.getByRole("link", { name: /Tier/ })).toHaveAttribute(
+    "href",
+    "/simulation/asian/league/tier/",
+  );
+});
+
+test("Asian cup format chooser links to single and double elimination", async ({
+  page,
+}) => {
+  await page.goto("/simulation/asian/cup");
+  await expect(
+    page.getByRole("heading", { name: "Choose a cup type" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Single elimination/ }),
+  ).toHaveAttribute("href", "/simulation/asian/cup/single/");
+  await expect(
+    page.getByRole("link", { name: /Double elimination/ }),
+  ).toHaveAttribute("href", "/simulation/asian/cup/double/");
+});
+
+test("Asian double-elimination cup completes winners and losers brackets", async ({
+  page,
+}) => {
+  await page.goto("/simulation/asian/cup/double");
+  await expect(
+    page.getByRole("button", { name: "Simulate Preliminary round" }),
+  ).toBeVisible({ timeout: 30_000 });
+  await expect(
+    page.getByRole("heading", { name: "Winners bracket" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Losers bracket" }),
+  ).toBeVisible();
+  await expect(page.getByText("Bracket reset").first()).toBeVisible();
+
+  await page.getByRole("button", { name: "Simulate cup" }).click();
+  await expect(page.getByText("17/17")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Complete")).toBeVisible();
+  await expect(page.getByText("Thailand").first()).toBeVisible();
+  await expect(page.getByText("If needed").first()).toBeVisible();
+});
+
+test("Asian cup simulator completes the preliminary-to-final bracket", async ({
+  page,
+}) => {
+  await page.goto("/simulation/asian/cup/single");
+  await expect(
+    page.getByRole("button", { name: "Simulate Preliminary round" }),
+  ).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Winner preliminary 3").first()).toBeVisible();
+
+  await page.getByRole("button", { name: "Simulate cup" }).click();
+  await expect(page.getByText("10/10")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Complete")).toBeVisible();
+  await expect(page.getByText("Singapore").first()).toBeVisible();
+});
+
+const initializationRoutes: { route: string; control: string }[] = [
+  { route: "/simulation/asian/league/top8", control: "Simulate qualifying" },
+  { route: "/simulation/asian/cup/league", control: "Simulate league phase" },
+  { route: "/simulation/asian/east-asia/league", control: "Simulate round 1" },
+  { route: "/simulation/asian/east-asia/tier", control: "Simulate round 1" },
+  {
+    route: "/simulation/asian/east-asia/cup",
+    control: "Simulate Qualifying round",
+  },
+  {
+    route: "/simulation/asian/conferences/east-west/1-division",
+    control: "Simulate league phase",
+  },
+  {
+    route: "/simulation/asian/conferences/east-west/2-division",
+    control: "Simulate league phase",
+  },
+  {
+    route: "/simulation/asian/conferences/east-west/3-division",
+    control: "Simulate league phase",
+  },
+  {
+    route: "/simulation/asian/conferences/east-west/4-division",
+    control: "Simulate league phase",
+  },
+  {
+    route: "/simulation/asian/conferences/east-west-south-central/1-division",
+    control: "Simulate league phase",
+  },
+  {
+    route: "/simulation/asian/conferences/east-west-south-central/2-division",
+    control: "Simulate league phase",
+  },
+  {
+    route: "/simulation/asian/conferences/east-west-south-central/cup",
+    control: "Simulate Qualifying round",
+  },
+];
+
+for (const { route, control } of initializationRoutes) {
+  test(`${route} initializes the WASM simulator`, async ({ page }) => {
+    await page.goto(route);
+    await expect(
+      page.getByRole("button", { name: control, exact: true }),
+    ).toBeVisible({
+      timeout: 30_000,
+    });
+  });
+}

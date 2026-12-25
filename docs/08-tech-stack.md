@@ -1,12 +1,39 @@
 # 08 — Tech Stack
 
-| Layer    | Choice                                                                                                                                        |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Monorepo | pnpm workspaces + Turborepo                                                                                                                   |
-| Engine   | TypeScript 6, ESM, zero runtime dependencies, vitest                                                                                          |
-| Landing  | Next.js 16 (`output: 'export'`), React 19, Tailwind 4 + DaisyUI 5 (`american-light`), react-icons (Phosphor)                                  |
-| Data     | Python 3.15 via uv (`packages/data`, no deps)                                                                                                 |
-| Tests    | vitest unit tests; Playwright e2e (`packages/landing/e2e`)                                                                                    |
-| Tooling  | eslint (typescript-eslint + eslint-config-next), prettier + tailwind plugin, commitlint (Conventional Commits), husky + lint-staged, renovate |
-| CI       | GitHub Actions: install → lint → typecheck → test → build → Pages deploy on `master`                                                          |
-| Hosting  | GitHub Pages at `https://hieudoanm.github.io/open.american.championship/`                                                                     |
+## Core
+
+- Rust 2024 edition
+- serde/serde_json for serializable tournament state
+- anyhow for Asian module error propagation
+- no system randomness or time in core logic
+
+## WebAssembly
+
+- wasm-bindgen 0.131-compatible CLI/crate versions
+- serde-wasm-bindgen for typed American object APIs
+- JSON-string APIs for Asian formats
+- wasm-pack-compatible bundler output generated with `wasm-bindgen --target web`
+- Node-target output for runtime smoke tests
+
+## Frontend
+
+- Node.js 26
+- pnpm 12 + Turborepo
+- Next.js 16 static export
+- React 19
+- TypeScript
+- Tailwind CSS + DaisyUI
+- Vitest + Testing Library + jsdom
+- Playwright for browser end-to-end tests
+
+## Data
+
+- Python 3.12+ through uv
+- standard-library JSON/CSV extraction and generation
+- coverage.py for the Python test gate
+
+## Infrastructure
+
+- GitHub Actions
+- GitHub Pages static deployment
+- cargo-llvm-cov and pinned nightly-2025-06-01 for WASM coverage measurement
