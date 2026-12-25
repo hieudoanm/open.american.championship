@@ -2,7 +2,7 @@
   "name": "@open.football.championship/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "open.football.championship \u2014 deterministic global, American and Asian football simulators",
+  "description": "open.football.championship \u2014 deterministic global, American, Asian and European football simulators",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",
@@ -21,7 +21,7 @@
     "test:coverage": "turbo run test:coverage",
     "typecheck": "turbo run typecheck",
     "format": "prettier --write .",
-    "rankings:sync": "cd packages/data && uv run python sync_fifa.py && uv run python sync_american.py && uv run python sync_asean.py && uv run python sync_asian.py && uv run python sync_east_asean.py && uv run python sync_conferences.py && node ../landing/scripts/sync-data.mjs",
+    "rankings:sync": "cd packages/data && uv run python sync_fifa.py && uv run python sync_american.py && uv run python sync_asean.py && uv run python sync_asian.py && uv run python sync_east_asean.py && uv run python sync_conferences.py && uv run python sync_europe.py && node ../landing/scripts/sync-data.mjs",
     "prepare": "husky || true",
     "rust:check": "cargo check --workspace",
     "rust:fmt": "cargo fmt --all -- --check",

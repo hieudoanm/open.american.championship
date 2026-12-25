@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Mirror team JSON snapshots from packages/data into the landing.
+// Mirror canonical JSON snapshots from packages/data into the landing.
 // Tolerant: skips snapshots that do not exist yet (pre-data scaffold).
 
 import { copyFileSync, existsSync, mkdirSync } from "node:fs";
@@ -21,6 +21,9 @@ for (const name of [
   "east_asia_teams.json",
   "conference_teams.json",
   "ranking_metadata.json",
+  "europe_participants.json",
+  "europe_league_participants.json",
+  "europe_participants128.json",
 ]) {
   const source = resolve(sourceDir, name);
   if (!existsSync(source)) {

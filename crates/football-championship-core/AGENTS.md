@@ -1,15 +1,16 @@
 # AGENTS.md — crates/football-championship-core
 
-Pure Rust deterministic engine for the umbrella football championship product (FIFA + American + Asian formats). Root `AGENTS.md` conventions apply; this file covers crate-specific rules.
+Pure Rust deterministic engine for the umbrella football championship product (FIFA + American + Asian + Europe/Champions League formats). Root `AGENTS.md` conventions apply; this file covers crate-specific rules.
 
 ## Structure
 
 - `src/types.rs`, `src/random.rs`, `src/match_engine.rs` — shared primitives at crate root: domain types, deterministic PRNG (`hash_string`-seeded), ratings/expected-goals/Poisson match simulation, extra time, penalties.
 - `src/american/` — `league.rs` (round robin), `divisions.rs` (four-division 13/13/13/12), `divisions3.rs` (three-division 16/16/19), `cup.rs` (seeded cup, seeds 14–51 play 19 qualifying ties), `rankings.rs` (embedded snapshot accessor).
 - `src/fifa/` — self-contained FIFA Open World Cup engine: `engine.rs` (211-team tournament), `bracket.rs` geometry, `divisions.rs` federation pyramid, `league.rs`, `statistics.rs`, `export.rs`, `random.rs`, `types.rs`. It intentionally preserves original FIFA deterministic semantics, including worse-rank hosting.
+- `src/europe/` — self-contained Champions League club engines: Swiss pairing/venue/standings/stats (`pairing.rs`, `blossom.rs`, `venue.rs`, `standings.rs`, `stats.rs`, `tournament.rs`), 32-club Swiss+top-eight knockout (`swiss_knockout.rs`), 16-club single/double round-robin leagues (`league.rs`), 128-club single-elimination cup (`cup.rs`), 128-club double-elimination cup (`double_elim.rs`), curated default clubs (`clubs.rs`), and deterministic format primitives (`format.rs`, `matchsim.rs`, `rng.rs`).
 - `src/asian/` — `data.rs` snapshot accessors; `league.rs`/`leaguephase.rs`/`top8.rs` (ASEAN leagues); `cup.rs` (single/double/league-phase cups); `eastasia.rs` (20-team East Asia + ASEAN); `conferences.rs`/`confcup.rs` (47-team AFC); `divisions.rs` (divisional conferences); `matchsim.rs`/`types.rs` shared helpers. Asian modules are namespaced — use `football_championship_core::asian::<module>` paths.
-- `data/` — generated ranking snapshots embedded via `include_str!`; produced by `pnpm rankings:sync` (`packages/data`), mirrored to `packages/landing/src/data/` by `sync-data.mjs`.
-- `tests/engine.rs`, `tests/fifa_engine.rs`, `tests/fifa_bracket.rs`, `tests/fifa_divisions.rs`, `tests/asian_invariants.rs` — format invariants and deterministic vectors.
+- `data/` — generated national-team ranking snapshots embedded via `include_str!` plus the curated `europe_default_clubs.csv` fallback database. Ranking snapshots are produced by `pnpm rankings:sync` (`packages/data`) and mirrored to `packages/landing/src/data/` by `sync-data.mjs`.
+- `tests/engine.rs`, `tests/fifa_engine.rs`, `tests/fifa_bracket.rs`, `tests/fifa_divisions.rs`, `tests/asian_invariants.rs`, `tests/europe_invariants.rs`, `tests/europe_cup.rs`, `tests/europe_formats.rs` — format invariants and deterministic vectors.
 
 ## Commands
 
@@ -22,7 +23,7 @@ cargo clippy -p football-championship-core --all-targets -- -D warnings
 ## Rules
 
 - Determinism is load-bearing: randomness derives only from tournament seed and match id. No system entropy, wall-clock time, or unordered iteration affecting results.
-- American and Asian matches are neutral — no home/away concept; fixture orientation is display-only. The FIFA module intentionally implements the original worse-rank-hosts rule except for the neutral final.
+- American and Asian matches are neutral — no home/away concept; fixture orientation is display-only. The FIFA module intentionally implements the original worse-rank-hosts rule except for the neutral final. European club matches use venue orientation and home advantage because those formats model club competitions.
 - Tournament JSON uses camelCase consumed by the landing; preserve serde renames and `skip_serializing_if` behavior.
 - Framework-free and side-effect-free: no browser APIs, UI state, or I/O beyond embedded `include_str!` data.
 - Non-FIFA/estimated associations (6 CONCACAF, Northern Mariana Islands) must stay explicitly marked — never present interpolated values as official FIFA ranks.

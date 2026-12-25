@@ -1,6 +1,6 @@
 # AGENTS.md — packages/data
 
-uv Python project for the canonical FIFA ranking snapshot and all football championship ranking datasets.
+uv Python project for the canonical FIFA ranking snapshot, regional football championship ranking datasets, and European club participant datasets.
 
 - `query.py` — fetches the public FIFA API v3 men's ranking into `out/rankings.csv` and `out/rankings.json`, and refreshes canonical `json/rankings.json`; run `pnpm rankings:sync` afterward.
 - `scrape.py` — scrapes public FIFA API v3 competition data into `out/scrape/`; network-dependent inspection tooling, not a simulator input.
@@ -10,6 +10,8 @@ uv Python project for the canonical FIFA ranking snapshot and all football champ
 - `sync_asian.py` — extracts all 46 FIFA-ranked AFC associations.
 - `sync_east_asean.py` — merges ASEAN output with nine East Asian associations (20 total); it requires `json/asean_teams.json` and must run after `sync_asean.py`.
 - `sync_conferences.py` — builds the 47-team AFC conference set, appending unranked Northern Mariana Islands.
+- `sync_europe.py` — builds the 32/16/128-club European participant datasets from committed Opta power-ranking CSVs.
+- `fetch_europe_leagues.py` / `fetch_europe_clubs.py` — network-dependent Opta refresh tools; deterministic builds consume the committed CSV outputs.
 - `rankings_source.py` — shared loader/writer helpers for upstream and normalized ranking JSON formats. Override the source with `FIFA_RANKINGS_JSON`.
 - Outputs go to `csv/`, `json/`, and embedded `crates/football-championship-core/data/`; `packages/landing/scripts/sync-data.mjs` mirrors JSON into `src/data/`.
 

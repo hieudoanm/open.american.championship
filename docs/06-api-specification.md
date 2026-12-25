@@ -23,6 +23,18 @@ Exports use snake-case JSON-in/JSON-out names, including:
 
 The TypeScript adapter in `src/lib/asian-simulation` is the supported consumer-facing interface; UI code should not call raw WASM functions directly.
 
+## Europe JSON API
+
+The Europe API uses JSON-in/JSON-out helpers exposed from `src/europe_api.rs`, including:
+
+- embedded club parsing and Swiss lifecycle/statistics helpers (`europe_*` core functions)
+- cup creation, match/round simulation, manual result recording, and info helpers
+- league creation, round simulation, manual result recording, standings, and info helpers
+- Swiss top-eight knockout construction, round simulation, manual leg recording, and info helpers
+- double-elimination creation, round stepping, whole-bracket simulation, team status, and info helpers
+
+The TypeScript adapter in `src/lib/europe-simulation` is the supported consumer-facing interface.
+
 ## FIFA typed-object API
 
 Exports are prefixed with `fifa` to avoid collisions in the unified module:

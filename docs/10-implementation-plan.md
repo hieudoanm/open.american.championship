@@ -14,6 +14,7 @@
 10. Merge ranking-data scripts into one `packages/data` pipeline.
 11. Port the FIFA engine into `src/fifa`, expose it with `fifa*` WASM exports, and merge the FIFA UI under `/simulation/fifa`.
 12. Merge the FIFA blog and make the FIFA ranking pipeline canonical inside `packages/data`.
+13. Port the Champions League Swiss core and CLI, add the missing league/cup/double-elimination/Swiss-knockout logic to Rust/WASM, merge the UI under `/simulation/europe`, and integrate the Opta participant pipeline.
 
 ## Ongoing maintenance flow
 
@@ -26,6 +27,6 @@
 
 ## Extension guidelines
 
-- Add routes below the appropriate `/simulation/{fifa,american,asian}` namespace.
+- Add routes below the appropriate `/simulation/{fifa,american,asian,europe}` namespace.
 - Keep collection-specific deterministic semantics inside the corresponding Rust module.
 - Update data sync scripts, generated mirrors, docs, unit tests, WASM smoke tests, and Playwright initialization coverage together.

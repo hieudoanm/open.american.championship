@@ -12,7 +12,7 @@
 
 - wasm-bindgen
 - serde-wasm-bindgen for typed American/FIFA object APIs
-- JSON-string APIs for Asian formats
+- JSON-string APIs for Asian and European formats
 - wasm-bindgen-test for wasm32 API tests
 - generated bundler artifact consumed as `@open.football.championship/simulation-wasm`
 
@@ -29,7 +29,7 @@
 
 ## Data pipeline
 
-- Python 3.14 through uv
+- Python 3.15 through uv
 - standard-library FIFA API scraping/sync implementation
 - coverage.py for the Python test gate
 

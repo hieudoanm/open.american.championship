@@ -1,7 +1,7 @@
 [project]
 name = "open-football-championship-data"
 version = "0.0.1"
-description = "Canonical FIFA ranking and regional championship data pipeline"
+description = "Canonical FIFA, Opta and regional championship data pipeline"
 requires-python = "==3.15.3"
 dependencies = []
 

@@ -13,6 +13,7 @@ import sync_asean
 import sync_asian
 import sync_conferences
 import sync_east_asean
+import sync_europe
 import sync_fifa
 
 DATA_DIR = Path(__file__).resolve().parents[1]
@@ -296,6 +297,143 @@ class SyncScriptTest(unittest.TestCase):
             self.assertEqual(teams[-1]["ratedMatches"], 0)
             self.assertEqual(len([team for team in teams if team["fifaRank"] != 212]), 46)
             self.assertIn("Iran", {team["name"] for team in teams})
+
+
+    def write_europe_fixture(self):
+        leagues_path = self.tmp / "europe_leagues.csv"
+        clubs_path = self.tmp / "europe_clubs.csv"
+        with leagues_path.open("w", newline="") as fh:
+            writer = csv.DictWriter(
+                fh,
+                fieldnames=["leagueId", "leagueName", "countryName", "confederationName", "confederationRank"],
+            )
+            writer.writeheader()
+            for index in range(15):
+                writer.writerow(
+                    {
+                        "leagueId": f"league-{index}",
+                        "leagueName": f"League {index}",
+                        "countryName": f"Country {index}",
+                        "confederationName": "Europe",
+                        "confederationRank": index + 1,
+                    }
+                )
+            writer.writerow(
+                {
+                    "leagueId": "league-second",
+                    "leagueName": "Second Division",
+                    "countryName": "Country 0",
+                    "confederationName": "Europe",
+                    "confederationRank": 99,
+                }
+            )
+            writer.writerow(
+                {
+                    "leagueId": "non-europe",
+                    "leagueName": "Non Europe",
+                    "countryName": "Elsewhere",
+                    "confederationName": "South America",
+                    "confederationRank": 1,
+                }
+            )
+        with clubs_path.open("w", newline="") as fh:
+            writer = csv.DictWriter(
+                fh,
+                fieldnames=["leagueId", "contestantId", "contestantName", "rank", "confederation", "currentRating"],
+            )
+            writer.writeheader()
+            rank = 1
+            for league_index in range(15):
+                for club_index in range(10):
+                    writer.writerow(
+                        {
+                            "leagueId": f"league-{league_index}",
+                            "contestantId": f"club-{league_index}-{club_index}",
+                            "contestantName": f"Club {league_index}-{club_index}",
+                            "rank": rank,
+                            "confederation": "Europe",
+                            "currentRating": 99.0 - rank * 0.1,
+                        }
+                    )
+                    rank += 1
+            for club_index in range(10):
+                writer.writerow(
+                    {
+                        "leagueId": "league-second",
+                        "contestantId": f"second-{club_index}",
+                        "contestantName": f"Second Division Club {club_index}",
+                        "rank": club_index + 1,
+                        "confederation": "Europe",
+                        "currentRating": 99.0,
+                    }
+                )
+            writer.writerow(
+                {
+                    "leagueId": "non-europe",
+                    "contestantId": "non-europe-club",
+                    "contestantName": "Non Europe Club",
+                    "rank": rank,
+                    "confederation": "South America",
+                    "currentRating": 50.0,
+                }
+            )
+        return leagues_path, clubs_path
+
+    def test_sync_europe_writes_three_participant_sets(self):
+        leagues_path, clubs_path = self.write_europe_fixture()
+        out_dir = self.tmp / "out"
+        out_dir.mkdir()
+        json_dir = self.tmp / "json-out"
+        json_dir.mkdir()
+        with (
+            patch.object(sync_europe, "LEAGUES_CSV", leagues_path),
+            patch.object(sync_europe, "CLUBS_CSV", clubs_path),
+            patch.object(sync_europe, "OUT_DIR", out_dir),
+            patch.object(sync_europe, "JSON_DIR", json_dir),
+        ):
+            run_main(sync_europe)
+        expected = {
+            "europe_participants_swiss.csv": 32,
+            "europe_participants_league.csv": 16,
+            "europe_participants_cup.csv": 128,
+        }
+        for filename, count in expected.items():
+            with (out_dir / filename).open() as fh:
+                rows = list(csv.DictReader(fh))
+            self.assertEqual(len(rows), count)
+            self.assertNotIn("Non Europe Club", {row["club"] for row in rows})
+            self.assertNotIn("Second Division", {row["league"] for row in rows})
+        with (out_dir / "europe_participants_swiss.csv").open() as fh:
+            swiss = list(csv.DictReader(fh))
+        self.assertEqual(len({row["association"] for row in swiss}), 14)
+        self.assertEqual(sum(1 for row in swiss if row["association"] == "Country 0"), 4)
+        self.assertEqual(sum(1 for row in swiss if row["association"] == "Country 13"), 1)
+        json_expected = {
+            "europe_participants.json": 32,
+            "europe_league_participants.json": 16,
+            "europe_participants128.json": 128,
+        }
+        for filename, count in json_expected.items():
+            rows = json.loads((json_dir / filename).read_text())
+            self.assertEqual(len(rows), count)
+            self.assertEqual(len({row["id"] for row in rows}), count)
+            self.assertIsInstance(rows[0]["associationRank"], int)
+            self.assertIsInstance(rows[0]["rating"], float)
+
+    def test_europe_association_ranking_prefers_best_league(self):
+        leagues = {
+            "second": {
+                "leagueId": "second",
+                "countryName": "England",
+                "confederationRank": "30",
+            },
+            "first": {
+                "leagueId": "first",
+                "countryName": "England",
+                "confederationRank": "1",
+            },
+        }
+        self.assertEqual(sync_europe.association_ranking(leagues)[0]["leagueId"], "first")
 
     def test_east_asia_requires_asean_json_first(self):
         with patched_outputs(sync_east_asean, self.tmp, "east_asia", self.source):

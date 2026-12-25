@@ -235,4 +235,100 @@ assert.equal(
   20
 );
 
+// Exercise the Europe/Champions League API from the same unified module.
+const europeClubs = JSON.parse(wasm.europeDefaultClubsJson());
+assert.equal(europeClubs.length, 58);
+const europeSwiss = JSON.parse(wasm.europeNewDefaultTournament(42n, false));
+assert.equal(europeSwiss.clubs.length, 32);
+const europeSwissRound = JSON.parse(
+  wasm.europeSimulateRound(
+    wasm.europeGenerateRound(JSON.stringify(europeSwiss))
+  )
+);
+assert.equal(
+  europeSwissRound.rounds[0].matches.every(
+    (match) => match.home_goals !== null
+  ),
+  true
+);
+assert.equal(
+  JSON.parse(wasm.europeInfo(JSON.stringify(europeSwissRound))).rounds_played,
+  1
+);
+
+const europeRatedClubs = Array.from({ length: 16 }, (_, index) => ({
+  id: `club-${index}`,
+  name: `Club ${index}`,
+  country: 'Testland',
+  rating: 98 - index * 0.2
+}));
+let europeLeague = JSON.parse(
+  wasm.europeNewLeague(JSON.stringify(europeRatedClubs), 42n, false)
+);
+assert.equal(europeLeague.rounds.length, 15);
+for (let round = 0; round < europeLeague.rounds.length; round += 1) {
+  europeLeague = JSON.parse(
+    wasm.europeSimulateLeagueRound(JSON.stringify(europeLeague), round)
+  );
+}
+assert.equal(
+  JSON.parse(wasm.europeLeagueInfo(JSON.stringify(europeLeague))).complete,
+  true
+);
+
+const europeQualifiers = europeRatedClubs.slice(0, 8).map((club, index) => ({
+  ...club,
+  rank: index + 1
+}));
+let europeKnockout = JSON.parse(
+  wasm.europeBuildKnockout(42n, JSON.stringify(europeQualifiers))
+);
+for (const round of ['QF', 'SF', 'F']) {
+  europeKnockout = JSON.parse(
+    wasm.europeSimulateKoRound(JSON.stringify(europeKnockout), round)
+  );
+}
+assert.equal(
+  JSON.parse(wasm.europeKnockoutInfo(JSON.stringify(europeKnockout))).complete,
+  true
+);
+
+const europeCupClubs = Array.from({ length: 128 }, (_, index) => ({
+  id: `cup-club-${index}`,
+  name: `Cup Club ${index}`,
+  country: 'Testland',
+  coefficient: 98 - index * 0.1,
+  attack: 98 - index * 0.1,
+  defence: 98 - index * 0.1
+}));
+const europeCup = JSON.parse(
+  wasm.europeNewCup(JSON.stringify(europeCupClubs), 42n)
+);
+const europeCupRound = JSON.parse(
+  wasm.europeCupSimulateRound(JSON.stringify(europeCup), 0)
+);
+assert.equal(
+  JSON.parse(wasm.europeCupInfo(JSON.stringify(europeCupRound))).matches_played,
+  128
+);
+
+const europeDoubleElimClubs = europeCupClubs.map((club, index) => ({
+  id: club.id,
+  name: club.name,
+  country: club.country,
+  rating: club.coefficient,
+  seed: index + 1
+}));
+const europeDoubleElim = JSON.parse(
+  wasm.europeCreateDoubleElim(42n, JSON.stringify(europeDoubleElimClubs))
+);
+const europeDoubleElimRound = JSON.parse(
+  wasm.europeSimulateDoubleElimNextRound(JSON.stringify(europeDoubleElim))
+);
+assert.equal(
+  JSON.parse(wasm.europeDoubleElimInfo(JSON.stringify(europeDoubleElimRound)))
+    .matchesPlayed,
+  64
+);
+
 console.log('football-championship-wasm smoke test passed');

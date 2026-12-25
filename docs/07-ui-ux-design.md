@@ -2,8 +2,8 @@
 
 ## Route hierarchy
 
-- `/` — marketing landing page with three collection cards.
-- `/simulation` — umbrella hub with FIFA, American, and Asian collection cards.
+- `/` — marketing landing page with four collection cards.
+- `/simulation` — umbrella hub with FIFA, American, Asian, and European collection cards.
 - `/simulation/fifa` — FIFA mode picker.
 - `/simulation/fifa/seed` — interactive seeded tournament with dashboard, preliminary, bracket, teams, matches, and statistics tabs.
 - `/simulation/fifa/monte-carlo` — Monte Carlo configuration and aggregate results.
@@ -11,6 +11,10 @@
 - `/simulation/american` — American format picker.
 - `/simulation/american/league` — divisional league picker.
 - `/simulation/asian` — Asian format picker grouped by ASEAN league, ASEAN cup, East Asia, and conference formats.
+- `/simulation/europe` — Europe picker grouped by Swiss, league, and cup formats.
+- `/simulation/europe/swiss/{full,knockout}` — Swiss simulators.
+- `/simulation/europe/league/{single,double}` — compact league simulators.
+- `/simulation/europe/cup/{single,double}` — 128-club cup simulators.
 - `/blog` — static blog index and article pages.
 
 ## Visual system

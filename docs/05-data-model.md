@@ -22,7 +22,7 @@ The FIFA collection uses the 211-row `fifa_teams.json` snapshot directly. Associ
 
 ## Shared championship teams
 
-American and Asian collection team models embed ranking metadata plus deterministic ids. Ratings derive from rank/points and feed the shared championship `match_engine` functions for expected goals, Poisson goals, extra time, and penalties.
+American and Asian collection team models embed ranking metadata plus deterministic ids. European clubs instead carry association, Opta coefficient/attack/defence or rating, seed, league, and club-rank metadata derived from the Opta power-ranking CSVs. Europe uses its own deterministic `matchsim`/`format` goal and knockout-resolution functions because venue orientation, coefficients, and club ratings differ from the national-team championship engines.
 
 ## Matches
 
@@ -54,3 +54,13 @@ Asian modules expose serde-serializable state for:
 - East Asia league/tier/cup formats
 - AFC conference league and divisional formats
 - four-conference league and cup formats
+
+## European club competitions
+
+European state covers:
+
+- Swiss tournament clubs, opponents, venue history, floating history, rounds, standings inputs, and deterministic RNG state
+- 16-club single/double round-robin league state
+- 128-club two-legged single-elimination cup state, including extra time and penalties
+- full winners/losers/final double-elimination bracket topology and per-club loss status
+- Swiss top-eight knockout ties and legs

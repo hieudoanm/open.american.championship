@@ -1,7 +1,7 @@
 # packages/data — open-football-championship-data
 
-uv Python project owning the canonical FIFA ranking pipeline and all global,
-American, and Asian ranking snapshots embedded in
+uv Python project owning the canonical FIFA ranking pipeline, Opta European club inputs,
+and all global, American, Asian, and European datasets embedded in
 `crates/football-championship-core` and mirrored into
 `packages/landing/src/data/`.
 
@@ -15,8 +15,10 @@ American, and Asian ranking snapshots embedded in
 - `east_asia_teams` — 11 ASEAN plus nine East Asian associations (20 total).
 - `conference_teams` — 47 AFC conference associations, including unranked Northern Mariana Islands.
 - `ranking_metadata.json` — shared FIFA source and snapshot date provenance.
+- `europe_leagues` / `europe_clubs` — committed Opta power-ranking inputs for European club competitions.
+- `europe_participants_swiss`, `europe_participants_league`, `europe_participants_cup` — generated 32/16/128-club participant sets.
 
-Each dataset is emitted as canonical `csv/*.csv` and `json/*.json` output, copied to `crates/football-championship-core/data/` for embedding, and mirrored into `packages/landing/src/data/` by `sync-data.mjs`. Do not hand-edit generated files.
+National-team datasets are emitted as canonical `csv/*.csv` and `json/*.json` output, copied to `crates/football-championship-core/data/` for embedding, and mirrored into `packages/landing/src/data/` by `sync-data.mjs`. European participant outputs are CSV-only in `packages/data` and are converted to landing JSON by `sync-data.mjs`. Do not hand-edit generated files.
 
 ## FIFA API tools
 
@@ -35,6 +37,8 @@ All sync scripts parse the canonical local `json/rankings.json` snapshot by defa
 - `sync_asian.py` — AFC dataset.
 - `sync_east_asean.py` — East Asia + ASEAN dataset; requires `json/asean_teams.json`, so run after `sync_asean.py`.
 - `sync_conferences.py` — AFC conference dataset.
+- `sync_europe.py` — European club participant datasets from the committed Opta CSV inputs.
+- `fetch_europe_leagues.py` / `fetch_europe_clubs.py` — network-dependent refresh tools for Opta CSV inputs.
 - `rankings_source.py` — shared JSON loader, normalization, canonical writers, and provenance helpers.
 
 ```bash

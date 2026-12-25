@@ -12,6 +12,10 @@ import AmericanLeagueHub from "./simulation/american/league/page";
 import AsianHub from "./simulation/asian/page";
 import AsianLeagueHub from "./simulation/asian/league/page";
 import AsianCupHub from "./simulation/asian/cup/page";
+import EuropeHub from "./simulation/europe/page";
+import EuropeSwissHub from "./simulation/europe/swiss/page";
+import EuropeLeagueHub from "./simulation/europe/league/page";
+import EuropeCupHub from "./simulation/europe/cup/page";
 import EastAsiaHub from "./simulation/asian/east-asia/page";
 import ConferencesHub from "./simulation/asian/conferences/page";
 import { flagEmoji } from "@/lib/flags";
@@ -34,6 +38,8 @@ describe("static metadata and utilities", () => {
       `${SITE_URL}/simulation/asian/conferences/east-west-south-central/cup`,
     );
     expect(urls).toContain(`${SITE_URL}/simulation/fifa/seed`);
+    expect(urls).toContain(`${SITE_URL}/simulation/europe/swiss/knockout`);
+    expect(urls).toContain(`${SITE_URL}/simulation/europe/cup/double`);
     expect(urls).toContain(`${SITE_URL}/blog/how-the-simulation-works`);
     expect(SITE_NAME).toBe("Football Championship");
     expect(GITHUB_URL).toContain(
@@ -60,7 +66,7 @@ describe("static pages", () => {
   });
 
   it.each([
-    ["home", <HomePage key="home" />, "American and Asian championship"],
+    ["home", <HomePage key="home" />, "Champions League universes"],
     [
       "simulation hub",
       <SimulationHub key="sim" />,
@@ -72,6 +78,14 @@ describe("static pages", () => {
       <AmericanLeagueHub key="am-league" />,
       "4 Divisions",
     ],
+    ["europe hub", <EuropeHub key="europe" />, "Swiss \\+ knockout"],
+    ["europe swiss hub", <EuropeSwissHub key="eu-swiss" />, "Full Swiss"],
+    [
+      "europe league hub",
+      <EuropeLeagueHub key="eu-league" />,
+      "Double round robin",
+    ],
+    ["europe cup hub", <EuropeCupHub key="eu-cup" />, "Double elimination"],
     ["asian hub", <AsianHub key="asian" />, "ASEAN Championship"],
     ["asian league hub", <AsianLeagueHub key="as-league" />, "Top 8"],
     ["asian cup hub", <AsianCupHub key="as-cup" />, "Single elimination"],

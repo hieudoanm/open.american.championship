@@ -5,12 +5,13 @@ import {
   PiGlobe,
   PiGlobeHemisphereEast,
   PiGlobeHemisphereWest,
+  PiTrophy,
 } from "react-icons/pi";
 
 export const metadata: Metadata = {
   title: "Simulations",
   description:
-    "Choose the FIFA Open World Cup, American championship, or Asian championship simulator collections powered by the unified deterministic football engine.",
+    "Choose the FIFA Open World Cup, American championship, Asian championship, or Champions League simulator collections powered by the unified deterministic football engine.",
 };
 
 const championships = [
@@ -35,6 +36,19 @@ const championships = [
     description:
       "Three- and four-division league systems with promotion, relegation and championship playoffs, plus the 51-team seeded championship cup.",
     details: ["3 league/cup formats", "CONCACAF + CONMEBOL", "51 teams"],
+  },
+  {
+    href: "/simulation/europe",
+    icon: PiTrophy,
+    name: "Champions League",
+    tagline: "European clubs from the Opta power rankings",
+    description:
+      "Six club formats: full Swiss, Swiss plus top-eight knockout, single and double round-robin leagues, and single or double-elimination cups.",
+    details: [
+      "6 simulator formats",
+      "16/32/128-club fields",
+      "Opta-rated clubs",
+    ],
   },
   {
     href: "/simulation/asian",
@@ -62,7 +76,7 @@ export default function SimulationHubPage() {
         universe, simulate match by match, or fast-forward the entire
         tournament.
       </p>
-      <div className="mt-10 grid gap-5 lg:grid-cols-3">
+      <div className="mt-10 grid gap-5 lg:grid-cols-4">
         {championships.map((championship) => (
           <Link
             key={championship.href}

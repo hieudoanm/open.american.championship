@@ -1,6 +1,6 @@
 # Football Championship Simulator
 
-> Deterministic FIFA, American and Asian football championship simulators — all 211 FIFA member associations plus CONCACAF, CONMEBOL, ASEAN and AFC formats, entirely in your browser.
+> Deterministic FIFA, American, Asian and European football championship simulators — all 211 FIFA member associations plus CONCACAF, CONMEBOL, ASEAN, AFC and Champions League club formats, entirely in your browser.
 
 - Site: https://hieudoanm.github.io/open.football.championship/
 - Source: https://github.com/hieudoanm/open.football.championship
@@ -23,6 +23,18 @@
 - [3 Divisions](https://hieudoanm.github.io/open.football.championship/simulation/american/league/division-3/)
 - [4 Divisions](https://hieudoanm.github.io/open.football.championship/simulation/american/league/division-4/)
 - [American Cup](https://hieudoanm.github.io/open.football.championship/simulation/american/cup/)
+
+## Europe / Champions League
+- [Europe formats](https://hieudoanm.github.io/open.football.championship/simulation/europe/)
+- [Swiss formats](https://hieudoanm.github.io/open.football.championship/simulation/europe/swiss/)
+- [Full Swiss](https://hieudoanm.github.io/open.football.championship/simulation/europe/swiss/full/)
+- [Swiss + Knockout](https://hieudoanm.github.io/open.football.championship/simulation/europe/swiss/knockout/)
+- [League formats](https://hieudoanm.github.io/open.football.championship/simulation/europe/league/)
+- [Single Round-Robin League](https://hieudoanm.github.io/open.football.championship/simulation/europe/league/single/)
+- [Double Round-Robin League](https://hieudoanm.github.io/open.football.championship/simulation/europe/league/double/)
+- [Cup formats](https://hieudoanm.github.io/open.football.championship/simulation/europe/cup/)
+- [Single-Elimination Cup](https://hieudoanm.github.io/open.football.championship/simulation/europe/cup/single/)
+- [Double-Elimination Cup](https://hieudoanm.github.io/open.football.championship/simulation/europe/cup/double/)
 
 ## Asian Championship
 - [Asian formats](https://hieudoanm.github.io/open.football.championship/simulation/asian/)

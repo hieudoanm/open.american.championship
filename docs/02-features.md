@@ -35,6 +35,15 @@
 - seeded promotion/relegation and cross-conference knockout rules
 - browser persistence and JSON import/export
 
+## Europe / Champions League
+
+- full Swiss format: 32 clubs and 15 deterministic rounds
+- Swiss + knockout format: 10 Swiss rounds, then seeded top-eight quarter-finals, semi-finals, and final
+- compact leagues: 16 clubs in single or double round-robin schedules
+- cups: 128 clubs in two-legged single-elimination ties with a neutral final, or a full double-elimination bracket
+- deterministic score-group Swiss pairing with no rematches and constrained home/away allocation
+- browser persistence and JSON import/export
+
 ## Shared application
 
 - umbrella simulation hub

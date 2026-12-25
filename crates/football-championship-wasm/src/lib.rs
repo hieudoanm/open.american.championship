@@ -10,6 +10,7 @@ use serde::{Serialize, de::DeserializeOwned};
 use wasm_bindgen::prelude::*;
 
 pub mod asian_api;
+pub mod europe_api;
 pub mod fifa_api;
 
 fn to_js<T: Serialize + ?Sized>(value: &T) -> Result<JsValue, JsValue> {

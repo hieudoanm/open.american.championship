@@ -14,6 +14,12 @@ cargo llvm-cov test \
   --summary-only \
   --fail-under-lines 80
 
+cargo llvm-cov test \
+  -p football-championship-cli \
+  --all-targets \
+  --summary-only \
+  --fail-under-lines 80
+
 WASM_TOOLCHAIN="nightly-2025-06-01"
 if ! rustup toolchain list | grep -q "^${WASM_TOOLCHAIN}"; then
   cat >&2 <<EOF2
@@ -35,5 +41,6 @@ cargo +"${WASM_TOOLCHAIN}" llvm-cov test \
   --target wasm32-unknown-unknown \
   --test wasm_api \
   --test fifa_wasm_api \
+  --test europe_wasm_api \
   --summary-only \
   --fail-under-lines 80

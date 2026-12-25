@@ -1,16 +1,18 @@
 # AGENTS.md — open.football.championship
 
-A Rust + pnpm/Turborepo monorepo containing the umbrella deterministic Football Championship product. It merges the former FIFA Open World Cup, American championship, and Asian championship simulators into one unified Rust/WASM engine package, one shared Next.js landing application, and one canonical Python ranking-data pipeline.
+A Rust + pnpm/Turborepo monorepo containing the umbrella deterministic Football Championship product. It merges the former FIFA Open World Cup, American championship, Asian championship, and Champions League simulators into one unified Rust/WASM engine package, one shared Next.js landing application, and one canonical Python data pipeline.
 
 ## Structure
 
-- `crates/football-championship-core` — pure Rust engine. Shared deterministic primitives are at the crate root (`random.rs`, `match_engine.rs`, `types.rs`); American competition formats are in `src/american`; Asian competition formats are in `src/asian`; FIFA Open World Cup formats are in `src/fifa`. Embedded snapshots live in `data/*_teams.json` plus `ranking_metadata.json`.
-- `crates/football-championship-wasm` — `wasm-bindgen` bindings. `src/lib.rs` exposes the American typed-object API, `src/asian_api.rs` exposes the Asian JSON-in/JSON-out API, and `src/fifa_api.rs` exposes FIFA APIs with `fifa*` JavaScript names. `scripts/build-wasm.sh` emits ignored bundler (`pkg/`) and Node smoke-test (`pkg-node/`) artifacts; `scripts/smoke-wasm.mjs` validates all APIs.
+- `crates/football-championship-core` — pure Rust engine. Shared deterministic primitives are at the crate root (`random.rs`, `match_engine.rs`, `types.rs`); American competition formats are in `src/american`; Asian competition formats are in `src/asian`; European club competition formats are in `src/europe`; FIFA Open World Cup formats are in `src/fifa`. Embedded snapshots live in `data/*_teams.json` plus `ranking_metadata.json`.
+- `crates/football-championship-wasm` — `wasm-bindgen` bindings. `src/lib.rs` exposes the American typed-object API, `src/asian_api.rs` exposes the Asian JSON-in/JSON-out API, `src/fifa_api.rs` exposes FIFA APIs with `fifa*` JavaScript names, and `src/europe_api.rs` exposes the European Swiss/league/cup/double-elimination JSON APIs. `scripts/build-wasm.sh` emits ignored bundler (`pkg/`) and Node smoke-test (`pkg-node/`) artifacts; `scripts/smoke-wasm.mjs` validates all APIs.
 - `packages/landing/src/lib/simulation` — typed American TypeScript adapter over the WASM API.
 - `packages/landing/src/lib/asian-simulation` — typed Asian TypeScript adapter over the same initialized WASM module.
 - `packages/landing/src/lib/fifa-simulation` — typed FIFA TypeScript adapter over the same initialized WASM module.
-- `packages/landing` (`@open.football.championship/landing`) — shared Next.js 16 static export. `/simulation` is the umbrella hub; FIFA routes live under `/simulation/fifa`, American routes under `/simulation/american`, Asian routes under `/simulation/asian`, and blog routes under `/blog`.
-- `packages/data` — one uv Python project. `query.py`/`scrape.py` fetch public FIFA API data; `sync_fifa.py` normalizes the canonical 211-team snapshot; regional sync scripts derive the American and Asian datasets from the local canonical snapshot. `packages/landing/scripts/sync-data.mjs` mirrors canonical JSON into `src/data/`.
+- `packages/landing/src/lib/europe-simulation` — typed European TypeScript adapter over the same initialized WASM module.
+- `crates/football-championship-cli` — thin `champions-league` CLI for the Swiss tournament subset of the Europe core.
+- `packages/landing` (`@open.football.championship/landing`) — shared Next.js 16 static export. `/simulation` is the umbrella hub; FIFA routes live under `/simulation/fifa`, American routes under `/simulation/american`, Asian routes under `/simulation/asian`, European routes under `/simulation/europe`, and blog routes under `/blog`.
+- `packages/data` — one uv Python project. `query.py`/`scrape.py` fetch public FIFA API data; `sync_fifa.py` normalizes the canonical 211-team snapshot; regional sync scripts derive the American and Asian datasets from the local canonical snapshot; `sync_europe.py` derives European participant sets from committed Opta league/club power-ranking CSVs. `packages/landing/scripts/sync-data.mjs` mirrors canonical JSON into `src/data/`.
 
 ## Commands
 
@@ -40,10 +42,10 @@ The landing `dev`/`build`/`typecheck`/`test` scripts run `scripts/sync-wasm.mjs`
 
 - Keep the core framework-free and side-effect-free; browser persistence, file download/upload, IndexedDB/localStorage, and rendering belong only in `packages/landing`.
 - Determinism is load-bearing: match randomness must derive only from tournament seed and match id. Never use `Math.random()`, thread-local/system entropy, wall-clock time, or unordered iteration that can affect results inside `crates/football-championship-core/src`.
-- American and Asian matches are neutral — no home/away concept there; fixture orientation is display-only. The FIFA Open World Cup preliminary and knockout rounds intentionally use the original worse-rank-hosts rule except for the neutral final.
+- American and Asian matches are neutral — no home/away concept there; fixture orientation is display-only. European club matches use venue orientation and home advantage because those formats model club competitions. The FIFA Open World Cup preliminary and knockout rounds intentionally use the original worse-rank-hosts rule except for the neutral final.
 - Tournament JSON uses camelCase field names consumed by the landing. Preserve serde rename attributes and skip optional fields consistently.
 - The WASM crate must remain a thin shell. Do not move UI state ownership or browser APIs into Rust.
-- The FIFA module is intentionally self-contained because its association model, home advantage, statistics, bracket snapshots, and divisional pyramid semantics differ from the shared championship engines. Preserve deterministic output compatibility unless a behavior change is intentional.
+- The Europe module is also intentionally self-contained because Swiss pairing, venue allocation, double-elimination topology, coefficient/attack/defence ratings, and Opta club data differ from the national-team championship engines. The FIFA module is intentionally self-contained because its association model, home advantage, statistics, bracket snapshots, and divisional pyramid semantics differ from the shared championship engines. Preserve deterministic output compatibility unless a behavior change is intentional.
 - Product/user-facing branding is Football Championship. Domain/API names such as `AmericanTeam`, `createAmerican*`, `AMERICAN_*`, and `american_teams.json` intentionally describe the Americas/CONCACAF+CONMEBOL data model; do not rename them merely for branding.
 - Keep `output: 'export'` in the landing Next config. Production `basePath`/`assetPrefix` are `/open.football.championship`.
 - Generated `crates/football-championship-core/data/*_teams.json` and `ranking_metadata.json` are produced by `pnpm rankings:sync` (`uv run` in `packages/data`); do not hand-edit them.
@@ -70,6 +72,13 @@ The landing `dev`/`build`/`typecheck`/`test` scripts run `scripts/sync-wasm.mjs`
 - Conference championships use the 47 AFC member associations. East–West uses East 23/West 24 in one division and East 24/West 23 in divisional variants. Divisional routes include 2-, 3-, and 4-division variants with the documented seeded promotion/relegation and cross-conference knockout rules.
 - The four-conference variant uses East 11, West/Southeast/Central South 12. Positions 1–6 auto-advance and 7–10 play for two quarter-final places per conference. Its cup advances seeds 1–17 to the round of 32; seeds 18–47 play 15 qualifying ties.
 - Northern Mariana Islands is included as an AFC member with clearly marked estimated/unranked values, not as an official FIFA-ranked team.
+
+## Europe / Champions League formats
+
+- The Swiss format uses 32 clubs. The full Swiss variant plays 15 rounds; the Swiss+knockout variant plays 10 rounds then advances the top eight to seeded two-legged quarter-finals, semi-finals, and final.
+- Pairing is deterministic for a state/seed, enforces no rematches, uses score-group preference and Edmonds maximum-cardinality matching, and keeps home/away allocations within the documented ceil/floor split.
+- League formats use 16 clubs in single or double round-robin schedules. Cup formats use 128 clubs in two-legged single-elimination ties with a one-off final, or a full double-elimination bracket.
+- European participant sets are derived from committed Opta league and club power-ranking CSVs, not from FIFA national-team rankings.
 
 ## Validation
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AMERICAN_TEAMS } from "@/lib/simulation";
 import { ASIAN_TEAMS, CONFERENCE_TEAMS } from "@/lib/asian-simulation";
 import { ASSOCIATIONS as FIFA_ASSOCIATIONS } from "@/lib/fifa-simulation";
+import { OPTA_PARTICIPANTS } from "@/lib/europe-simulation/participants";
 import { flagEmoji } from "@/lib/flags";
 import {
   PiArrowRight,
@@ -17,6 +18,7 @@ import {
 const americanTopFive = AMERICAN_TEAMS.slice(0, 5);
 const asianTopFive = ASIAN_TEAMS.slice(0, 5);
 const fifaTopFive = FIFA_ASSOCIATIONS.slice(0, 5);
+const europeTopFive = OPTA_PARTICIPANTS.slice(0, 5);
 const americanTopSeed = AMERICAN_TEAMS[0];
 const asianTopSeed = ASIAN_TEAMS[0];
 const fifaTopSeed = FIFA_ASSOCIATIONS[0];
@@ -38,6 +40,11 @@ const features = [
     text: "51 CONCACAF and CONMEBOL associations across divisional leagues, promotion/relegation playoffs and a seeded 51-team cup.",
   },
   {
+    icon: PiTrophy,
+    title: "Champions League",
+    text: "European clubs from the Opta power rankings across Swiss systems, round-robin leagues and single or double-elimination cups.",
+  },
+  {
     icon: PiGlobeHemisphereEast,
     title: "Asian championship",
     text: "ASEAN and East Asia formats plus 47-team AFC conference leagues, divisions and cups.",
@@ -52,15 +59,43 @@ const features = [
 const seedRows = [
   {
     label: "Top seeds — World",
-    teams: fifaTopFive,
+    teams: fifaTopFive.map((team) => ({
+      key: team.id,
+      name: team.name,
+      countryCode: team.countryCode,
+      rankLabel: `FIFA #${team.fifaRank}`,
+      positionLabel: `#${team.fifaRank}`,
+    })),
   },
   {
     label: "Top seeds — Americas",
-    teams: americanTopFive,
+    teams: americanTopFive.map((team) => ({
+      key: team.id,
+      name: team.name,
+      countryCode: team.countryCode,
+      rankLabel: `FIFA #${team.fifaRank}`,
+      positionLabel: `#${team.fifaRank}`,
+    })),
   },
   {
     label: "Top seeds — Asia",
-    teams: asianTopFive,
+    teams: asianTopFive.map((team) => ({
+      key: team.id,
+      name: team.name,
+      countryCode: team.countryCode,
+      rankLabel: `FIFA #${team.fifaRank}`,
+      positionLabel: `#${team.fifaRank}`,
+    })),
+  },
+  {
+    label: "Top clubs — Europe",
+    teams: europeTopFive.map((club, index) => ({
+      key: club.id,
+      name: club.name,
+      countryCode: undefined,
+      rankLabel: `Opta ${club.rating.toFixed(1)}`,
+      positionLabel: `#${index + 1}`,
+    })),
   },
 ];
 
@@ -70,17 +105,17 @@ export default function HomePage() {
       <section className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24">
         <div>
           <p className="mb-4 text-sm font-semibold tracking-[0.25em] uppercase">
-            3 collections · 22 formats · 1 engine
+            4 collections · 28 formats · 1 engine
           </p>
           <h1 className="max-w-4xl text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
             Simulate football championships from first whistle to trophy.
           </h1>
           <p className="mt-6 max-w-2xl text-lg opacity-75">
-            Run a 211-team FIFA Open World Cup plus American and Asian
-            championship universes powered by one deterministic Rust engine:
+            Run a 211-team FIFA Open World Cup plus American, Asian and
+            Champions League universes powered by one deterministic Rust engine:
             global brackets, Monte Carlo analysis, divisional leagues, promotion
-            and relegation playoffs, conference systems and knockout cups —
-            entirely in your browser.
+            and relegation playoffs, conference systems, Swiss formats and
+            knockout cups — entirely in your browser.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/simulation" className="btn btn-primary">
@@ -91,6 +126,9 @@ export default function HomePage() {
             </Link>
             <Link href="/simulation/asian" className="btn btn-outline">
               Asian formats <PiGlobeHemisphereEast aria-hidden="true" />
+            </Link>
+            <Link href="/simulation/europe" className="btn btn-outline">
+              Champions League <PiTrophy aria-hidden="true" />
             </Link>
             <Link href="/simulation/american" className="btn btn-outline">
               American formats <PiGlobeHemisphereWest aria-hidden="true" />
@@ -113,19 +151,19 @@ export default function HomePage() {
                     </p>
                   </div>
                   <span className="badge badge-neutral badge-lg">
-                    FIFA #{section.teams[0].fifaRank}
+                    {section.teams[0].rankLabel}
                   </span>
                 </div>
                 <div className="mt-4 grid gap-2">
                   {section.teams.map((team, index) => (
                     <div
-                      key={team.id}
+                      key={team.key}
                       className="border-base-300 flex items-center justify-between rounded-xl border px-3 py-2 text-sm"
                     >
                       <span className="font-semibold">
                         {index + 1}. {flagEmoji(team.countryCode)} {team.name}
                       </span>
-                      <span className="opacity-60">#{team.fifaRank}</span>
+                      <span className="opacity-60">{team.positionLabel}</span>
                     </div>
                   ))}
                 </div>
@@ -159,7 +197,7 @@ export default function HomePage() {
             Choose a region, then choose a format.
           </h2>
         </div>
-        <div className="mt-8 grid gap-5 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 lg:grid-cols-4">
           <Link
             href="/simulation/fifa"
             className="group border-base-300 bg-base-100 hover:border-neutral rounded-3xl border p-6 transition-colors"
@@ -203,6 +241,28 @@ export default function HomePage() {
             </p>
           </Link>
           <Link
+            href="/simulation/europe"
+            className="group border-base-300 bg-base-100 hover:border-neutral rounded-3xl border p-6 transition-colors"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <PiTrophy className="h-10 w-10" aria-hidden="true" />
+              <PiArrowRight
+                className="h-5 w-5 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 className="mt-5 text-3xl font-black">Champions League</h3>
+            <p className="mt-2 text-sm font-semibold opacity-70">
+              16–128 clubs · 6 formats · Swiss, league and cup systems
+            </p>
+            <p className="mt-4 text-sm opacity-75">
+              Opta-rated European clubs in a full 15-round Swiss marathon, a
+              10-round Swiss phase feeding a top-eight knockout, compact round
+              robins, and 128-club single or double-elimination cups. Top club:{" "}
+              {europeTopFive[0].name}.
+            </p>
+          </Link>
+          <Link
             href="/simulation/asian"
             className="group border-base-300 bg-base-100 hover:border-neutral rounded-3xl border p-6 transition-colors"
           >
@@ -234,12 +294,14 @@ export default function HomePage() {
             <div>
               <h2 className="text-xl font-black">Ranking provenance</h2>
               <p className="mt-2 max-w-4xl text-sm opacity-75">
-                All 211 FIFA member associations and the regional championship
-                fields are extracted from the frozen FIFA men’s world-ranking
-                snapshot of 18 November 2026. Six CONCACAF members that are not
-                FIFA members use explicitly marked estimates informed by the
-                Concacaf Ranking Index; Northern Mariana Islands is included in
-                the AFC conference set as an unranked lowest seed.
+                FIFA national-team championships use the frozen FIFA men’s
+                world-ranking snapshot of 18 November 2026. Six CONCACAF members
+                that are not FIFA members use explicitly marked estimates
+                informed by the Concacaf Ranking Index; Northern Mariana Islands
+                is included in the AFC conference set as an unranked lowest
+                seed. Champions League club fields are selected from the Opta
+                power rankings, with only European top-flight leagues donating
+                clubs.
               </p>
             </div>
             <PiTrophy

@@ -2,7 +2,7 @@
 
 ## Umbrella visitor
 
-- As a visitor, I can open `/simulation` and choose the FIFA, American, or Asian championship collection.
+- As a visitor, I can open `/simulation` and choose the FIFA, American, Asian, or European championship collection.
 - As a visitor, I can understand each format from its hub card before opening it.
 - As a visitor, I can navigate back and forth between formats without losing other saved simulations.
 - As a reader, I can open `/blog` and read engineering notes as static pages.
