@@ -29,6 +29,11 @@ EOF2
   exit 1
 fi
 
+RUSTUP_BIN="${CARGO_HOME:-$HOME/.cargo}/bin"
+if [[ -x "${RUSTUP_BIN}/cargo" && -x "${RUSTUP_BIN}/rustc" ]]; then
+  PATH="${RUSTUP_BIN}:$PATH"
+fi
+
 if ! command -v wasm-bindgen-test-runner >/dev/null 2>&1; then
   echo "wasm-bindgen-test-runner is required: cargo install wasm-bindgen-cli --version 0.2.131 --locked" >&2
   exit 1
