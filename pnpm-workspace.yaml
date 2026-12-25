@@ -3,3 +3,6 @@ packages:
   - 'crates/football-championship-wasm'
 
 minimumReleaseAge: 0
+
+overrides:
+  postcss-selector-parser: 6.1.6
