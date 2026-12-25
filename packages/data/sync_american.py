@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Extract every CONCACAF and CONMEBOL association from open.fifa.world.cup's
-frozen FIFA ranking snapshot and regenerate the derived data products:
+"""Extract every CONCACAF and CONMEBOL association from the canonical local frozen FIFA ranking snapshot and regenerate the derived data products:
 
   - csv/american_teams.csv      — flat CSV for spreadsheets
   - json/american_teams.json    — JSON mirror synced to the landing
   - crates/football-championship-core/data/american_teams.json — embedded Rust engine data
 
-Default input is the sibling checkout used as this project's upstream data
-source. Override with FIFA_RANKINGS_JSON=/path/to/rankings.json.
+Default input is the canonical local ranking snapshot. Override with
+FIFA_RANKINGS_JSON=/path/to/rankings.json.
 """
 
 import csv
@@ -22,8 +21,7 @@ DATA = Path(__file__).resolve().parent
 SOURCE_PATH = Path(
     os.environ.get(
         "FIFA_RANKINGS_JSON",
-        ROOT.parent
-        / "open.fifa.world.cup/packages/landing/src/data/rankings.json",
+        DATA / "json/rankings.json",
     )
 )
 CSV_OUTPUT = DATA / "csv/american_teams.csv"

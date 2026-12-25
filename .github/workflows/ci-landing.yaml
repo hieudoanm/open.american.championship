@@ -71,6 +71,8 @@ jobs:
         run: pnpm typecheck
       - name: Test
         run: pnpm test
+      - name: Coverage
+        run: pnpm test:coverage
       - name: Build static export
         run: pnpm build
       - name: Upload Pages artifact

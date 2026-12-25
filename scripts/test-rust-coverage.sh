@@ -34,5 +34,6 @@ cargo +"${WASM_TOOLCHAIN}" llvm-cov test \
   -p football-championship-wasm \
   --target wasm32-unknown-unknown \
   --test wasm_api \
+  --test fifa_wasm_api \
   --summary-only \
   --fail-under-lines 80

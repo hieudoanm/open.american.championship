@@ -56,6 +56,8 @@ jobs:
         run: cargo test --workspace
       - name: Install wasm-bindgen CLI
         run: cargo install wasm-bindgen-cli --version 0.2.131 --locked
+      - name: Test WebAssembly bindings
+        run: cargo test -p football-championship-wasm --target wasm32-unknown-unknown --test wasm_api --test fifa_wasm_api
       - name: Build WebAssembly package
         run: ./crates/football-championship-wasm/scripts/build-wasm.sh
       - name: Smoke test WebAssembly package

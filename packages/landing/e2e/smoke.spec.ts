@@ -9,8 +9,11 @@ test("landing page renders", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("simulation hub links both championship collections", async ({ page }) => {
+test("simulation hub links all championship collections", async ({ page }) => {
   await page.goto("/simulation");
+  await expect(
+    page.getByRole("link", { name: /fifa open world cup/i }),
+  ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /american championship/i }),
   ).toBeVisible();
@@ -89,6 +92,71 @@ test("American cup simulator completes qualifying and bracket rounds", async ({
 
   await page.getByRole("button", { name: "Simulate cup" }).click();
   await expect(page.getByText("50/50")).toBeVisible();
+});
+
+test("FIFA hub links all simulation modes", async ({ page }) => {
+  await page.goto("/simulation/fifa");
+  await expect(
+    page.getByRole("heading", { name: "Choose how to simulate the World Cup" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /seeded simulation/i }),
+  ).toHaveAttribute("href", "/simulation/fifa/seed/");
+  await expect(
+    page.getByRole("link", { name: /monte carlo/i }),
+  ).toHaveAttribute("href", "/simulation/fifa/monte-carlo/");
+  await expect(
+    page.getByRole("link", { name: /federation divisions/i }),
+  ).toHaveAttribute("href", "/simulation/fifa/divisions/");
+});
+
+test("FIFA seeded simulator completes the preliminary round", async ({
+  page,
+}) => {
+  await page.goto("/simulation/fifa/seed/");
+  const simulatePreliminary = page.getByRole("button", {
+    name: "Simulate preliminary round",
+  });
+  await expect(simulatePreliminary).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/0\/210 matches/)).toBeVisible();
+
+  await simulatePreliminary.click();
+  await expect(page.getByText(/83\/210 matches/)).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(
+    page.getByRole("button", { name: "Simulate round of 128" }),
+  ).toBeVisible();
+});
+
+test("FIFA Monte Carlo completes one tournament", async ({ page }) => {
+  await page.goto("/simulation/fifa/monte-carlo/");
+  await expect(
+    page.getByRole("button", { name: "Run Monte Carlo" }),
+  ).toBeVisible({ timeout: 30_000 });
+
+  await page.locator('input[type="number"]').fill("1");
+  await page.getByRole("button", { name: "Run Monte Carlo" }).click();
+  await expect(page.getByText("Tournaments played")).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.getByText("Championship odds")).toBeVisible();
+});
+
+test("blog index and article render", async ({ page }) => {
+  await page.goto("/blog");
+  await expect(page.getByRole("heading", { name: "Blog" })).toBeVisible();
+  await expect(
+    page.getByRole("link", {
+      name: /Hello: the FIFA Open World Cup Simulator is live/i,
+    }),
+  ).toBeVisible();
+
+  await page.goto("/blog/how-the-simulation-works");
+  await expect(
+    page.getByRole("heading", { name: "How the simulation works" }).first(),
+  ).toBeVisible();
+  await expect(page.getByText("pure Rust engine")).toBeVisible();
 });
 
 test("Asian league simulator completes the 55-match round robin", async ({
@@ -189,6 +257,10 @@ test("Asian cup simulator completes the preliminary-to-final bracket", async ({
 });
 
 const initializationRoutes: { route: string; control: string }[] = [
+  {
+    route: "/simulation/fifa/divisions",
+    control: "Simulate next round in every division",
+  },
   { route: "/simulation/asian/league/top8", control: "Simulate qualifying" },
   { route: "/simulation/asian/cup/league", control: "Simulate league phase" },
   { route: "/simulation/asian/east-asia/league", control: "Simulate round 1" },

@@ -2,13 +2,12 @@
 
 ## Routine maintenance
 
-1. Update dependencies deliberately; do not use floating `latest` versions.
-2. Regenerate data after upstream FIFA ranking snapshot changes.
-3. Run the full validation gate before publishing.
-4. Keep WASM CLI and crate versions aligned.
-5. Keep generated `pkg/`, `pkg-node/`, `.next/`, and `out/` artifacts out of version control.
+1. Update dependencies deliberately and run the full validation gates.
+2. Regenerate data only after intentionally refreshing the canonical FIFA ranking snapshot.
+3. Keep wasm-bindgen crate and CLI versions aligned.
+4. Keep WASM API names and serialized state backward-compatible where practical.
 
-## Full validation gate
+## Validation checklist
 
 ```bash
 cargo fmt --all -- --check
@@ -17,35 +16,48 @@ cargo test --workspace
 ./scripts/test-rust-coverage.sh
 ./crates/football-championship-wasm/scripts/build-wasm.sh
 node crates/football-championship-wasm/scripts/smoke-wasm.mjs
-
 pnpm install --frozen-lockfile
-pnpm lint
 pnpm typecheck
+pnpm lint
 pnpm test
 pnpm test:coverage:all
 pnpm build
 pnpm --filter @open.football.championship/landing test:e2e
+pnpm rankings:sync
+git diff --check
+```
 
+Python-only validation:
+
+```bash
 cd packages/data
 uv sync --locked
 uv run coverage run -m unittest discover -s tests
 uv run coverage report
 ```
 
-## Incident patterns
+## Troubleshooting
 
 ### WASM module fails to initialize
 
-Rebuild with `./crates/football-championship-wasm/scripts/build-wasm.sh`, then run the Node smoke test. Check that both landing adapters use the same package and that generated artifacts are not stale.
+Run `./crates/football-championship-wasm/scripts/build-wasm.sh`, confirm `wasm32-unknown-unknown` is installed, and confirm the wasm-bindgen CLI version matches the crate version. The landing sync script only builds `pkg/` when it is missing; rebuild explicitly after Rust binding changes.
 
-### Deterministic output changed unexpectedly
+### Unexpected deterministic output changes
 
-Inspect shared `random.rs` and `match_engine.rs` first. Changes there affect both American and Asian outputs. Update fingerprints only when the behavior change is intentional.
+Inspect shared `random.rs` and `match_engine.rs` first for American/Asian output changes. FIFA behavior is intentionally self-contained in `src/fifa`; inspect that module separately. Update fingerprints or vectors only when the behavior change is intentional.
+
+### FIFA export names collide or are missing
+
+FIFA JavaScript exports must keep the `fifa` prefix in `src/fifa_api.rs`. Regenerate `pkg/` after changing binding names and update `src/lib/fifa-simulation/wasm.ts` together.
 
 ### Stale Next.js route types
 
 Delete `.next` or rerun `pnpm typecheck` after route moves; generated route-validation types can retain removed paths.
 
-### Ranking sync fails
+### Ranking sync cannot find input
 
-Confirm the sibling `open.fifa.world.cup` checkout exists and contains `packages/landing/src/data/rankings.json`, or set `FIFA_RANKINGS_JSON` explicitly.
+Confirm `packages/data/json/rankings.json` exists. It is committed as the canonical input snapshot. To test another snapshot, set `FIFA_RANKINGS_JSON` explicitly. To refresh the canonical input from the public FIFA API, run `pnpm rankings:fetch` and then `pnpm rankings:sync`.
+
+### Blog internal links miss the production base path
+
+Raw HTML links generated from Markdown do not pass through Next.js routing. `src/lib/blog.ts` must use `/open.football.championship` in production and rewrite site-absolute links before rendering.

@@ -427,11 +427,11 @@ export default function FootballCupApp() {
 
       <section className="border-base-300 bg-base-100 mt-6 rounded-2xl border p-4 text-sm">
         Ranking source: FIFA men’s world ranking snapshot{" "}
-        {cup.rankingSnapshotDate}, extracted from open.fifa.world.cup. The field
-        covers all 51 CONCACAF and CONMEBOL member associations. Seeds 1–13
-        advance directly to the round of 32; seeds 14–51 contest 19 qualifying
-        ties (highest vs lowest) whose winners fill the remaining round-of-32
-        slots. Every tie is single-leg and decisive.
+        {cup.rankingSnapshotDate}. The field covers all 51 CONCACAF and CONMEBOL
+        member associations. Seeds 1–13 advance directly to the round of 32;
+        seeds 14–51 contest 19 qualifying ties (highest vs lowest) whose winners
+        fill the remaining round-of-32 slots. Every tie is single-leg and
+        decisive.
       </section>
     </main>
   );

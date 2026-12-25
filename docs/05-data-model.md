@@ -1,10 +1,9 @@
 # 05 — Data Model
 
-## Team snapshots
+## Ranking rows
 
-All embedded team rows use camelCase JSON fields:
+Canonical ranking rows are normalized from the public FIFA API shape and carry provenance:
 
-- `id`
 - `fifaTeamId`
 - `name`
 - `countryCode`
@@ -13,46 +12,45 @@ All embedded team rows use camelCase JSON fields:
 - `previousRank`
 - `totalPoints`
 - `ratedMatches`
-- `flagUrl`
+- `rankingType` (`OFFICIAL` or `ESTIMATED` where a regional dataset needs a non-FIFA/unranked member)
 
 Estimated non-FIFA or unranked entries use explicit deterministic sentinel values and are never presented as official FIFA-ranked rows.
 
-## Shared core concepts
+## FIFA associations
 
-### Team and ratings
+The FIFA collection uses the 211-row `fifa_teams.json` snapshot directly. Associations include ranking, previous ranking, points, rated matches, confederation, and display metadata. Tournament entries preserve both `originalFifaRank` and `mainBracketSeed`; seed position never replaces ranking provenance.
 
-Teams derive deterministic attack, midfield, defense, and overall ratings from ranking data. Shared `match_engine` functions convert rating differentials into expected goals, Poisson goals, extra time, and penalties.
+## Shared championship teams
 
-### Match state
+American and Asian collection team models embed ranking metadata plus deterministic ids. Ratings derive from rank/points and feed the shared championship `match_engine` functions for expected goals, Poisson goals, extra time, and penalties.
 
-Matches include participant ids/placeholders, goals, expected goals, status, round/group metadata, and knockout resolution details. Optional fields are omitted consistently in serialized JSON.
+## Matches
 
-### Round-robin league state
+Matches include participant ids/placeholders, goals, expected goals, status, round/group metadata, and knockout resolution details. Optional fields are omitted consistently in serialized JSON. FIFA matches additionally expose host/venue orientation, ranking gap, upset metadata, and postponement state.
 
-A league contains teams, rounds, pairings, byes, standings inputs, seed, variance, and completion metadata. Odd team counts produce one bye per round.
+## Leagues
 
-### Knockout state
+A league contains teams, rounds, pairings, byes, standings inputs, seed, variance, and completion metadata. Odd team counts produce one bye per round. FIFA federation divisions use double round robins; American/Asian league formats use their documented single or double round-robin rules.
 
-Knockout ties are single-legged and decisive. Winners propagate deterministically into placeholders in later rounds. Incomplete upstream ties leave downstream participants unresolved.
+## FIFA tournament state
+
+A FIFA tournament contains configuration, entries, preliminary allocation, fixtures, bracket topology, current round, snapshots, postponements, validation metadata, statistics inputs, and champion state. The bracket graph stores parent/entry relationships rather than deriving topology in the UI.
 
 ## American collections
 
-- `LeagueTournament` — generic round-robin league.
-- `CupTournament` — qualifying plus round-of-32 single elimination.
-- `DivisionalTournament` — four-division league plus playoff/knockout state.
-- `ThreeDivisionalTournament` — three-division league plus playoff/knockout state.
-- Movement DTOs expose automatic promotion, playoff, automatic relegation, relegation playoff, championship, and final outcomes.
+American state covers:
+
+- round-robin divisional leagues
+- three- and four-division tournament shells
+- promotion/relegation/championship playoffs
+- movement outcomes
+- seeded cup brackets
 
 ## Asian collections
 
 Asian modules expose serde-serializable state for:
 
-- ASEAN round-robin and tiered leagues
-- ASEAN single/double elimination cups
-- league-phase cup
-- top-eight format
-- East Asia league/tier/cup
-- conference championships and divisional variants
-- four-conference cup
-
-The historical camelCase JSON shapes consumed by the UI are preserved through serde attributes, even though deterministic match behavior is now unified with the shared engine.
+- ASEAN league formats and cups
+- East Asia league/tier/cup formats
+- AFC conference league and divisional formats
+- four-conference league and cup formats

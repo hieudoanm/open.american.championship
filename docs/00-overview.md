@@ -1,10 +1,16 @@
 # 00 — Overview
 
-`open.football.championship` is an umbrella deterministic football championship product combining the former American and Asian championship simulators.
+`open.football.championship` is an umbrella deterministic football championship product combining the former FIFA Open World Cup, American championship, and Asian championship simulators.
 
-The product uses one pure Rust engine, one WebAssembly package, one shared static Next.js application, and one Python ranking-data pipeline. The engine is deterministic: the same seed and inputs always produce the same tournament state.
+The product uses one pure Rust engine crate, one WebAssembly package, one shared static Next.js application, and one canonical Python ranking-data pipeline. Determinism is load-bearing: the same seed and inputs always produce the same tournament state.
 
 ## Collections
+
+### FIFA Open World Cup
+
+- all 211 FIFA member associations
+- regional preliminary round, fixed seeded 128-team bracket, Monte Carlo analysis, and an 11-division federation league pyramid
+- official FIFA ranking snapshot provenance
 
 ### American Championship
 
@@ -22,7 +28,7 @@ The product uses one pure Rust engine, one WebAssembly package, one shared stati
 
 ## Non-goals
 
-- Live scores or real-world fixture synchronization
-- Home/away advantage modeling
-- Server-side persistence or accounts
-- Preservation of deterministic output compatibility with the former separate engines; the merged engine intentionally unifies match behavior
+- live scores or real-world fixture synchronization
+- server-side persistence or accounts
+- detailed venue, travel, or crowd modeling
+- preserving deterministic output compatibility across intentionally different collection engines except where a collection documents that compatibility

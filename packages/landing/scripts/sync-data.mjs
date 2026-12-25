@@ -13,6 +13,8 @@ const targetDir = resolve(landingRoot, "src/data");
 mkdirSync(targetDir, { recursive: true });
 
 for (const name of [
+  "fifa_teams.json",
+  "rankings.json",
   "american_teams.json",
   "asean_teams.json",
   "asian_teams.json",

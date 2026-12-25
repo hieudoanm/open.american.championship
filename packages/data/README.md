@@ -1,11 +1,14 @@
 # packages/data — open-football-championship-data
 
-uv Python project producing all American and Asian ranking snapshots embedded in
+uv Python project owning the canonical FIFA ranking pipeline and all global,
+American, and Asian ranking snapshots embedded in
 `crates/football-championship-core` and mirrored into
 `packages/landing/src/data/`.
 
 ## Data
 
+- `rankings` — canonical upstream FIFA men's world ranking rows plus provenance.
+- `fifa_teams` — all 211 FIFA member associations sorted by rank.
 - `american_teams` — 51 CONCACAF + CONMEBOL associations sorted by rank, including six clearly marked estimated non-FIFA CONCACAF associations.
 - `asean_teams` — 11 ASEAN associations.
 - `asian_teams` — all 46 FIFA-ranked AFC associations.
@@ -15,10 +18,18 @@ uv Python project producing all American and Asian ranking snapshots embedded in
 
 Each dataset is emitted as canonical `csv/*.csv` and `json/*.json` output, copied to `crates/football-championship-core/data/` for embedding, and mirrored into `packages/landing/src/data/` by `sync-data.mjs`. Do not hand-edit generated files.
 
-## Scripts
+## FIFA API tools
 
-All scripts parse the sibling `open.fifa.world.cup` JSON ranking snapshot; override with `FIFA_RANKINGS_JSON=/path/to/rankings.json`.
+- `query.py` — fetches the public FIFA API v3 men's ranking, writes `out/rankings.csv` plus `out/rankings.json`, and refreshes the canonical `json/rankings.json` input snapshot. Run `pnpm rankings:sync` afterward to regenerate validated derived datasets.
+- `scrape.py` — scrapes the public FIFA API v3 competition dataset into `out/scrape/` for inspection or future data work.
 
+These tools are network-dependent and are not part of deterministic simulator generation.
+
+## Ranking sync scripts
+
+All sync scripts parse the canonical local `json/rankings.json` snapshot by default (upstream-shaped or normalized rows are accepted); override with `FIFA_RANKINGS_JSON=/path/to/rankings.json` when intentionally testing another snapshot.
+
+- `sync_fifa.py` — canonical 211-team FIFA dataset derived from `json/rankings.json`.
 - `sync_american.py` — American dataset.
 - `sync_asean.py` — ASEAN dataset.
 - `sync_asian.py` — AFC dataset.
@@ -28,6 +39,7 @@ All scripts parse the sibling `open.fifa.world.cup` JSON ranking snapshot; overr
 
 ```bash
 pnpm rankings:sync   # from repo root; runs every sync script in dependency order
+pnpm rankings:fetch  # refresh canonical input from the public FIFA API
 uv sync              # install test/coverage dependency
 uv run coverage run -m unittest discover -s tests
 uv run coverage report

@@ -1,32 +1,37 @@
 # 07 — UI/UX Design
 
-## Information architecture
+## Route hierarchy
 
-- `/` — umbrella landing page with both collections and format counts.
-- `/simulation` — two large collection cards.
+- `/` — marketing landing page with three collection cards.
+- `/simulation` — umbrella hub with FIFA, American, and Asian collection cards.
+- `/simulation/fifa` — FIFA mode picker.
+- `/simulation/fifa/seed` — interactive seeded tournament with dashboard, preliminary, bracket, teams, matches, and statistics tabs.
+- `/simulation/fifa/monte-carlo` — Monte Carlo configuration and aggregate results.
+- `/simulation/fifa/divisions` — federation league pyramid.
 - `/simulation/american` — American format picker.
 - `/simulation/american/league` — divisional league picker.
 - `/simulation/asian` — Asian format picker grouped by ASEAN league, ASEAN cup, East Asia, and conference formats.
+- `/blog` — static blog index and article pages.
 
-## Shared design language
+## Visual system
 
-- Monochrome DaisyUI `football-light` theme.
-- Fully rounded flat controls.
-- Red reserved for destructive/error/degradation signaling.
-- Position-zone colors encode outcomes:
-  - green: automatic advancement/promotion
-  - yellow: advancement/promotion playoff
-  - purple: relegation playoff
-  - red: automatic relegation/demotion
-- Cards use explicit title/header sections; dividers separate playoff rounds rather than unnecessary nested cards.
-- xG is shown under each completed match.
+- monochrome DaisyUI theme
+- red reserved for errors/destructive states
+- flat cards, compact controls, responsive grids
+- zone colors communicate qualification/promotion/relegation in standings
+- bracket connectors and round/quarter navigation support large FIFA brackets
 
-## Simulator shell
+## Interaction model
 
-Each simulator keeps competition controls near progress and status. League-oriented formats expose standings, fixtures, teams, and playoff/knockout views. Multi-division knockout views use division tabs. Progress counters show league and knockout completion separately where applicable.
+- Controls are grouped near the top of each simulator.
+- Stepwise controls act on the current round; whole-competition controls remain visually distinct.
+- Seed reset is explicit and does not silently overwrite progress.
+- Persistence is automatic where supported, but users can reset/export/import state.
+- Large tournaments use filters, tabs, pagination, and detail panels rather than rendering every control at once.
 
-## Persistence and portability
+## Accessibility
 
-- Browser saves use reset `football-*` keys; no migration from the former `american-*`, `asean-*`, or `afc-*` keys is required.
-- JSON export filenames are football-championship branded.
-- Import validates through the same adapter/API boundary before replacing UI state.
+- semantic headings and buttons
+- labels/placeholders for search and seed controls
+- keyboard-accessible links/buttons/selects
+- no color-only communication where text badges or labels are practical

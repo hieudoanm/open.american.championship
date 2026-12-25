@@ -1,15 +1,16 @@
 # AGENTS.md — open.football.championship
 
-A Rust + pnpm/Turborepo monorepo containing the umbrella deterministic Football Championship product. It merges the former American and Asian championship simulators into one unified Rust/WASM engine, one shared Next.js landing application, and one Python ranking-data pipeline. The application combines the static simulator application pattern of `open.champions.league` with the FIFA ranking provenance of `open.fifa.world.cup`.
+A Rust + pnpm/Turborepo monorepo containing the umbrella deterministic Football Championship product. It merges the former FIFA Open World Cup, American championship, and Asian championship simulators into one unified Rust/WASM engine package, one shared Next.js landing application, and one canonical Python ranking-data pipeline.
 
 ## Structure
 
-- `crates/football-championship-core` — pure Rust engine. Shared deterministic primitives are at the crate root (`random.rs`, `match_engine.rs`, `types.rs`); American competition formats are in `src/american`; Asian competition formats are in `src/asian`. Embedded snapshots live in `data/*_teams.json` plus `ranking_metadata.json`.
-- `crates/football-championship-wasm` — `wasm-bindgen` bindings. `src/lib.rs` exposes the American typed-object API and `src/asian_api.rs` exposes the Asian JSON-in/JSON-out API. `scripts/build-wasm.sh` emits ignored bundler (`pkg/`) and Node smoke-test (`pkg-node/`) artifacts; `scripts/smoke-wasm.mjs` validates both APIs.
+- `crates/football-championship-core` — pure Rust engine. Shared deterministic primitives are at the crate root (`random.rs`, `match_engine.rs`, `types.rs`); American competition formats are in `src/american`; Asian competition formats are in `src/asian`; FIFA Open World Cup formats are in `src/fifa`. Embedded snapshots live in `data/*_teams.json` plus `ranking_metadata.json`.
+- `crates/football-championship-wasm` — `wasm-bindgen` bindings. `src/lib.rs` exposes the American typed-object API, `src/asian_api.rs` exposes the Asian JSON-in/JSON-out API, and `src/fifa_api.rs` exposes FIFA APIs with `fifa*` JavaScript names. `scripts/build-wasm.sh` emits ignored bundler (`pkg/`) and Node smoke-test (`pkg-node/`) artifacts; `scripts/smoke-wasm.mjs` validates all APIs.
 - `packages/landing/src/lib/simulation` — typed American TypeScript adapter over the WASM API.
 - `packages/landing/src/lib/asian-simulation` — typed Asian TypeScript adapter over the same initialized WASM module.
-- `packages/landing` (`@open.football.championship/landing`) — shared Next.js 16 static export. `/simulation` is the umbrella hub; American routes live under `/simulation/american` and Asian routes under `/simulation/asian`.
-- `packages/data` — one uv Python project. `sync_american.py` extracts the American associations; `sync_asean.py`, `sync_asian.py`, `sync_east_asean.py`, and `sync_conferences.py` build the Asian datasets from the sibling `open.fifa.world.cup` checkout. `packages/landing/scripts/sync-data.mjs` mirrors canonical JSON into `src/data/`.
+- `packages/landing/src/lib/fifa-simulation` — typed FIFA TypeScript adapter over the same initialized WASM module.
+- `packages/landing` (`@open.football.championship/landing`) — shared Next.js 16 static export. `/simulation` is the umbrella hub; FIFA routes live under `/simulation/fifa`, American routes under `/simulation/american`, Asian routes under `/simulation/asian`, and blog routes under `/blog`.
+- `packages/data` — one uv Python project. `query.py`/`scrape.py` fetch public FIFA API data; `sync_fifa.py` normalizes the canonical 211-team snapshot; regional sync scripts derive the American and Asian datasets from the local canonical snapshot. `packages/landing/scripts/sync-data.mjs` mirrors canonical JSON into `src/data/`.
 
 ## Commands
 
@@ -22,6 +23,7 @@ pnpm lint
 pnpm test                         # cargo test --workspace plus turbo tests
 pnpm test:coverage:all
 pnpm rankings:sync
+pnpm rankings:fetch
 pnpm --filter @open.football.championship/landing test:e2e
 
 cargo fmt --all -- --check
@@ -36,15 +38,22 @@ The landing `dev`/`build`/`typecheck`/`test` scripts run `scripts/sync-wasm.mjs`
 
 ## Conventions
 
-- Keep the core framework-free and side-effect-free; browser persistence, file download/upload, and rendering belong only in `packages/landing`.
+- Keep the core framework-free and side-effect-free; browser persistence, file download/upload, IndexedDB/localStorage, and rendering belong only in `packages/landing`.
 - Determinism is load-bearing: match randomness must derive only from tournament seed and match id. Never use `Math.random()`, thread-local/system entropy, wall-clock time, or unordered iteration that can affect results inside `crates/football-championship-core/src`.
-- All matches are neutral — no home/away concept anywhere; fixture orientation is display-only.
+- American and Asian matches are neutral — no home/away concept there; fixture orientation is display-only. The FIFA Open World Cup preliminary and knockout rounds intentionally use the original worse-rank-hosts rule except for the neutral final.
 - Tournament JSON uses camelCase field names consumed by the landing. Preserve serde rename attributes and skip optional fields consistently.
 - The WASM crate must remain a thin shell. Do not move UI state ownership or browser APIs into Rust.
+- The FIFA module is intentionally self-contained because its association model, home advantage, statistics, bracket snapshots, and divisional pyramid semantics differ from the shared championship engines. Preserve deterministic output compatibility unless a behavior change is intentional.
 - Product/user-facing branding is Football Championship. Domain/API names such as `AmericanTeam`, `createAmerican*`, `AMERICAN_*`, and `american_teams.json` intentionally describe the Americas/CONCACAF+CONMEBOL data model; do not rename them merely for branding.
 - Keep `output: 'export'` in the landing Next config. Production `basePath`/`assetPrefix` are `/open.football.championship`.
 - Generated `crates/football-championship-core/data/*_teams.json` and `ranking_metadata.json` are produced by `pnpm rankings:sync` (`uv run` in `packages/data`); do not hand-edit them.
 - Preserve the generated Next.js agent-rules block in `packages/landing/AGENTS.md` when editing that file.
+
+## FIFA Open World Cup formats
+
+- The seeded tournament uses all 211 FIFA associations. Ranks 1–45 receive byes; ranks 46–211 play 83 regional preliminary matches, with the worse-ranked team hosting. The 45 direct qualifiers plus 83 winners are reseeded 1–128 into a fixed tennis-style bracket. There are 210 matches from the preliminary round through the final.
+- The Monte Carlo mode repeatedly simulates complete seeded tournaments and aggregates titles, best finishes, confederation results, seed outcomes, and upset rates.
+- Federation divisions place ranks 1–200 into ten divisions of twenty and ranks 201–211 into Division 11. Every division plays a double round robin (3,910 matches total in season one), then balanced three-up/three-down movement creates the next season.
 
 ## American formats
 

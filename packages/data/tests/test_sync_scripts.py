@@ -13,6 +13,7 @@ import sync_asean
 import sync_asian
 import sync_conferences
 import sync_east_asean
+import sync_fifa
 
 DATA_DIR = Path(__file__).resolve().parents[1]
 ASIAN_ROWS = json.loads((DATA_DIR / "json/asian_teams.json").read_text())
@@ -119,6 +120,23 @@ def american_upstream_payload():
         )
     return {"schedule": "FRS_Male_Football_20261118", "rankings": rows}
 
+def fifa_upstream_payload(count=211):
+    rows = []
+    for index in range(count):
+        rows.append(
+            {
+                "rank": index + 1,
+                "prev_rank": index + 1,
+                "team": f"FIFA Team {index + 1}",
+                "country_code": f"F{index:03d}",
+                "confederation": "UEFA" if index % 2 else "AFC",
+                "total_points": 2000.0 - index,
+                "rated_matches": 10,
+                "team_id": str(300000 + index),
+            }
+        )
+    return {"schedule": "FRS_Male_Football_20261118", "rankings": rows}
+
 
 @contextlib.contextmanager
 def patched_american_outputs(tmp: Path, source: Path):
@@ -164,6 +182,23 @@ class SyncScriptTest(unittest.TestCase):
         self.assertEqual(paths["canonical_metadata"].read_text(), paths["metadata"].read_text())
         return json.loads(paths["json"].read_text())
 
+
+    def test_sync_fifa_writes_complete_211_team_dataset(self):
+        source = self.tmp / "fifa-rankings.json"
+        source.write_text(json.dumps(fifa_upstream_payload()))
+        with patched_outputs(sync_fifa, self.tmp, "fifa", source) as paths:
+            run_main(sync_fifa)
+            teams = self.assert_outputs(paths, 211)
+            self.assertEqual(teams[0]["name"], "FIFA Team 1")
+            self.assertEqual(teams[-1]["fifaRank"], 211)
+            self.assertEqual(paths["core"].read_text(), paths["json"].read_text())
+
+    def test_sync_fifa_rejects_incomplete_extraction(self):
+        source = self.tmp / "incomplete-fifa-rankings.json"
+        source.write_text(json.dumps(fifa_upstream_payload(210)))
+        with patched_outputs(sync_fifa, self.tmp, "fifa", source):
+            with self.assertRaisesRegex(ValueError, "incomplete FIFA ranking extraction"):
+                sync_fifa.main()
 
     def test_sync_american_adds_estimated_non_fifa_rows(self):
         source = self.tmp / "american-rankings.json"

@@ -606,10 +606,10 @@ export default function ConferenceApp({
 
         <section className="border-base-300 bg-base-100 rounded-2xl border p-4 text-sm">
           Ranking source: FIFA men’s world ranking snapshot{" "}
-          {championship.rankingSnapshotDate}, extracted from
-          open.fifa.world.cup. The field contains the 47 AFC member
-          associations. Northern Mariana Islands is an AFC/EAFF member but is
-          not FIFA-ranked, so it is seeded below the frozen ranking table.
+          {championship.rankingSnapshotDate}. The field contains the 47 AFC
+          member associations. Northern Mariana Islands is an AFC/EAFF member
+          but is not FIFA-ranked, so it is seeded below the frozen ranking
+          table.
           {layout === "EAST_WEST_SOUTH_CENTRAL" && (
             <>
               <br />* Bangladesh is fielded in the East Conference although it

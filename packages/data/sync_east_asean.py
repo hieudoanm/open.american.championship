@@ -13,7 +13,7 @@ DATA = Path(__file__).resolve().parent
 SOURCE_PATH = Path(
     os.environ.get(
         "FIFA_RANKINGS_JSON",
-        ROOT.parent / "open.fifa.world.cup/packages/landing/src/data/rankings.json",
+        DATA / "json/rankings.json",
     )
 )
 CORE_JSON_OUTPUT = ROOT / "crates/football-championship-core/data/east_asia_teams.json"

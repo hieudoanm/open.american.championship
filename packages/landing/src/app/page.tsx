@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { AMERICAN_TEAMS } from "@/lib/simulation";
 import { ASIAN_TEAMS, CONFERENCE_TEAMS } from "@/lib/asian-simulation";
+import { ASSOCIATIONS as FIFA_ASSOCIATIONS } from "@/lib/fifa-simulation";
 import { flagEmoji } from "@/lib/flags";
 import {
   PiArrowRight,
   PiBracketsCurly,
+  PiGlobe,
   PiGlobeHemisphereEast,
   PiGlobeHemisphereWest,
   PiRanking,
@@ -14,14 +16,21 @@ import {
 
 const americanTopFive = AMERICAN_TEAMS.slice(0, 5);
 const asianTopFive = ASIAN_TEAMS.slice(0, 5);
+const fifaTopFive = FIFA_ASSOCIATIONS.slice(0, 5);
 const americanTopSeed = AMERICAN_TEAMS[0];
 const asianTopSeed = ASIAN_TEAMS[0];
+const fifaTopSeed = FIFA_ASSOCIATIONS[0];
 
 const features = [
   {
     icon: PiBracketsCurly,
     title: "One deterministic engine",
     text: "A unified Rust and WebAssembly engine generates every score from the tournament seed and match id — no hidden randomness.",
+  },
+  {
+    icon: PiGlobe,
+    title: "FIFA Open World Cup",
+    text: "All 211 FIFA associations in regional preliminaries, a seeded 128-team bracket, Monte Carlo analysis and a federation division pyramid.",
   },
   {
     icon: PiGlobeHemisphereWest,
@@ -36,11 +45,15 @@ const features = [
   {
     icon: PiUsersThree,
     title: "Browser-local simulations",
-    text: "Change seeds, simulate round by round or all at once, import and export tournament JSON, and keep state in localStorage.",
+    text: "Change seeds, simulate round by round or all at once, import and export tournament JSON, and keep state in browser storage.",
   },
 ];
 
 const seedRows = [
+  {
+    label: "Top seeds — World",
+    teams: fifaTopFive,
+  },
   {
     label: "Top seeds — Americas",
     teams: americanTopFive,
@@ -57,20 +70,24 @@ export default function HomePage() {
       <section className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24">
         <div>
           <p className="mb-4 text-sm font-semibold tracking-[0.25em] uppercase">
-            2 regions · 19 formats · 1 engine
+            3 collections · 22 formats · 1 engine
           </p>
           <h1 className="max-w-4xl text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
             Simulate football championships from first whistle to trophy.
           </h1>
           <p className="mt-6 max-w-2xl text-lg opacity-75">
-            Run American and Asian championship universes powered by one
-            deterministic Rust engine: divisional leagues, promotion and
-            relegation playoffs, conference systems and knockout cups — entirely
-            in your browser.
+            Run a 211-team FIFA Open World Cup plus American and Asian
+            championship universes powered by one deterministic Rust engine:
+            global brackets, Monte Carlo analysis, divisional leagues, promotion
+            and relegation playoffs, conference systems and knockout cups —
+            entirely in your browser.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/simulation" className="btn btn-primary">
               Browse championships <PiArrowRight aria-hidden="true" />
+            </Link>
+            <Link href="/simulation/fifa" className="btn btn-outline">
+              FIFA World Cup <PiGlobe aria-hidden="true" />
             </Link>
             <Link href="/simulation/asian" className="btn btn-outline">
               Asian formats <PiGlobeHemisphereEast aria-hidden="true" />
@@ -142,7 +159,28 @@ export default function HomePage() {
             Choose a region, then choose a format.
           </h2>
         </div>
-        <div className="mt-8 grid gap-5 lg:grid-cols-2">
+        <div className="mt-8 grid gap-5 lg:grid-cols-3">
+          <Link
+            href="/simulation/fifa"
+            className="group border-base-300 bg-base-100 hover:border-neutral rounded-3xl border p-6 transition-colors"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <PiGlobe className="h-10 w-10" aria-hidden="true" />
+              <PiArrowRight
+                className="h-5 w-5 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 className="mt-5 text-3xl font-black">FIFA Open World Cup</h3>
+            <p className="mt-2 text-sm font-semibold opacity-70">
+              211 teams · 3 modes · 210-match open bracket
+            </p>
+            <p className="mt-4 text-sm opacity-75">
+              Regional preliminaries, a fixed 128-team seeded bracket, Monte
+              Carlo championship odds and an 11-division federation pyramid. Top
+              seed: {fifaTopSeed.name}.
+            </p>
+          </Link>
           <Link
             href="/simulation/american"
             className="group border-base-300 bg-base-100 hover:border-neutral rounded-3xl border p-6 transition-colors"
@@ -196,12 +234,12 @@ export default function HomePage() {
             <div>
               <h2 className="text-xl font-black">Ranking provenance</h2>
               <p className="mt-2 max-w-4xl text-sm opacity-75">
-                FIFA-ranked associations are extracted from the frozen FIFA
-                men’s world-ranking snapshot of 18 November 2026. Six CONCACAF
-                members that are not FIFA members use explicitly marked
-                estimates informed by the Concacaf Ranking Index; Northern
-                Mariana Islands is included in the AFC conference set as an
-                unranked lowest seed.
+                All 211 FIFA member associations and the regional championship
+                fields are extracted from the frozen FIFA men’s world-ranking
+                snapshot of 18 November 2026. Six CONCACAF members that are not
+                FIFA members use explicitly marked estimates informed by the
+                Concacaf Ranking Index; Northern Mariana Islands is included in
+                the AFC conference set as an unranked lowest seed.
               </p>
             </div>
             <PiTrophy

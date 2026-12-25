@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@plugin "@tailwindcss/typography";
+
 @plugin "daisyui" {
   themes: football-light --default;
 }
@@ -61,4 +63,96 @@ main {
 
 .btn {
   border-radius: 9999px;
+}
+
+/* ---------- blog prose ---------- */
+
+.prose {
+  --tw-prose-body: var(--color-base-content);
+  --tw-prose-headings: var(--color-base-content);
+  --tw-prose-lead: #6b7280;
+  --tw-prose-links: var(--color-primary);
+  --tw-prose-bold: var(--color-base-content);
+  --tw-prose-counters: #6b7280;
+  --tw-prose-bullets: var(--color-base-300);
+  --tw-prose-hr: var(--color-base-300);
+  --tw-prose-quotes: #6b7280;
+  --tw-prose-quote-borders: var(--color-primary);
+  --tw-prose-captions: #6b7280;
+  --tw-prose-code: var(--color-base-content);
+  --tw-prose-pre-code: #e8e8e8;
+  --tw-prose-pre-bg: #111827;
+  --tw-prose-th-borders: var(--color-base-300);
+  --tw-prose-td-borders: var(--color-base-300);
+}
+
+/* ---------- highlight.js token colors ---------- */
+
+.hljs {
+  --color-base-content: oklch(0.95 0 0);
+  --color-primary: oklch(0.95 0 0);
+  --color-secondary: oklch(0.8 0 0);
+  --color-info: oklch(0.78 0 0);
+  --color-success: oklch(0.78 0 0);
+  --color-warning: oklch(0.82 0 0);
+  --color-error: oklch(0.72 0.16 25);
+  display: block;
+  overflow-x: auto;
+  padding: 1em;
+  background: oklch(0.15 0 0);
+  border-radius: 0.5rem;
+  color: oklch(0.95 0 0);
+}
+
+.prose pre {
+  background: transparent;
+  padding: 0;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: var(--color-base-content);
+  opacity: 0.55;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-type,
+.hljs-built_in,
+.hljs-meta .hljs-keyword {
+  color: var(--color-secondary);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-attribute .hljs-value {
+  color: var(--color-success);
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-symbol {
+  color: var(--color-warning);
+}
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-name,
+.hljs-section {
+  color: var(--color-primary);
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-property {
+  color: var(--color-info);
+}
+
+.hljs-deletion,
+.hljs-meta {
+  color: var(--color-error);
 }

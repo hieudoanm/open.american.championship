@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -6,6 +7,11 @@ export const dynamic = "force-static";
 const paths = [
   "",
   "/simulation",
+  "/simulation/fifa",
+  "/simulation/fifa/seed",
+  "/simulation/fifa/monte-carlo",
+  "/simulation/fifa/divisions",
+  "/blog",
   "/simulation/american",
   "/simulation/american/league",
   "/simulation/american/league/division-3",
@@ -37,7 +43,8 @@ const paths = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({
+  const postPaths = getPosts().map((post) => `/blog/${post.slug}`);
+  return [...paths, ...postPaths].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: "2026-12-18",
     changeFrequency: "monthly",

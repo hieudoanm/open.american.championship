@@ -2,7 +2,7 @@
   "name": "@open.football.championship/simulation-wasm",
   "version": "0.0.1",
   "private": true,
-  "description": "WebAssembly bindings for the unified deterministic American and Asian football championship engine",
+  "description": "WebAssembly bindings for the unified deterministic FIFA, American, and Asian football championship engine",
   "license": "MIT",
   "type": "module",
   "main": "./pkg/football_championship_wasm.js",

@@ -1,8 +1,8 @@
 # AGENTS.md — packages/landing
 
-Shared Next.js 16 static-export application for the umbrella football championship product. `/simulation` is the hub; American routes live under `/simulation/american` and Asian routes under `/simulation/asian`, preserving the merged Asian subroute structure. UI state is persisted in browser localStorage with `football-*` keys; all competition logic comes from the unified Rust `football-championship-core` engine through `@open.football.championship/simulation-wasm` and the typed adapters in `src/lib/simulation` (American) and `src/lib/asian-simulation` (Asian).
+Shared Next.js 16 static-export application for the umbrella football championship product. `/simulation` is the hub; FIFA routes live under `/simulation/fifa`, American routes under `/simulation/american`, Asian routes under `/simulation/asian`, and blog routes under `/blog`. UI state is persisted in browser localStorage or IndexedDB as appropriate for each simulator; all competition logic comes from the unified Rust `football-championship-core` engine through `@open.football.championship/simulation-wasm` and the typed adapters in `src/lib/fifa-simulation`, `src/lib/simulation` (American), and `src/lib/asian-simulation` (Asian).
 
-Keep `output: "export"` and the production `/open.football.championship` base path. Use the monochrome DaisyUI theme, with red reserved for errors. Validate with `pnpm --filter @open.football.championship/landing typecheck`, `lint`, `test`, `test:e2e`, and a root `pnpm build` after changes.
+Keep `output: "export"` and the production `/open.football.championship` base path. Use the monochrome DaisyUI theme, with red reserved for errors. Blog markdown lives in `blog/`; raw internal HTML links are rewritten with the production base path by `src/lib/blog.ts`. Validate with `pnpm --filter @open.football.championship/landing typecheck`, `lint`, `test`, `test:coverage`, `test:e2e`, and a root `pnpm build` after changes.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

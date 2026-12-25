@@ -185,4 +185,54 @@ assert.equal(
   true
 );
 
+// Exercise the FIFA Open World Cup API from the same unified module.
+const fifaAssociations = wasm.fifaGetAssociations();
+assert.equal(fifaAssociations.length, 211);
+assert.equal(fifaAssociations[0].name, 'Spain');
+assert.equal(wasm.fifaGetRankingSnapshotDate(), '2026-11-18');
+const fifaConfig = wasm.fifaDefaultConfiguration(2026, 'wasm-smoke-fifa');
+const fifaInitial = wasm.fifaCreateTournament(fifaAssociations, fifaConfig);
+assert.equal(Object.keys(fifaInitial.matches).length, 210);
+assert.equal(fifaInitial.currentRound, 'PRELIMINARY');
+assert.equal(wasm.fifaValidateTournament(fifaInitial).valid, true);
+const fifaAfterPreliminary = wasm.fifaSimulateRound(
+  fifaInitial,
+  fifaAssociations,
+  'PRELIMINARY'
+);
+assert.equal(
+  Object.values(fifaAfterPreliminary.matches).filter(
+    (match) => match.status === 'COMPLETED'
+  ).length,
+  83
+);
+assert.equal(fifaAfterPreliminary.currentRound, 'ROUND_128');
+assert.equal(
+  wasm.fifaValidateTournament(fifaAfterPreliminary).counts.eliminated,
+  83
+);
+
+const fifaDivisionConstants = wasm.fifaDivisionalLeagueConstants();
+assert.equal(fifaDivisionConstants.divisionCount, 11);
+assert.equal(fifaDivisionConstants.firstSeasonMatchCount, 3910);
+const fifaDivisions = wasm.fifaCreateDivisionalLeague(
+  fifaAssociations,
+  'wasm-smoke-fifa-divisions'
+);
+assert.equal(wasm.fifaDivisionalLeagueInfo(fifaDivisions).matchCount, 3910);
+const fifaDivisionAfterRound = wasm.fifaSimulateDivisionalRound(
+  fifaDivisions,
+  1,
+  1,
+  0.35
+);
+assert.equal(
+  wasm.fifaDivisionalLeagueInfo(fifaDivisionAfterRound).playedCount,
+  10
+);
+assert.equal(
+  wasm.fifaLeagueStandings(fifaDivisionAfterRound.divisions[0].league).length,
+  20
+);
+
 console.log('football-championship-wasm smoke test passed');

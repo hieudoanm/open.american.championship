@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: `%s — ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   keywords: [
+    "FIFA World Cup",
     "Americas",
     "Asia",
     "CONCACAF",
@@ -70,6 +71,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/simulation" className="btn btn-ghost btn-sm">
                 Simulator
               </Link>
+              <Link href="/blog" className="btn btn-ghost btn-sm">
+                Blog
+              </Link>
               <a
                 href={GITHUB_URL}
                 target="_blank"
@@ -87,7 +91,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <footer className="border-base-300 border-t py-8">
           <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 text-sm sm:flex-row sm:items-center sm:justify-between">
             <p>
-              {SITE_NAME} — deterministic American and Asian football
+              {SITE_NAME} — deterministic global, American and Asian football
               simulations.
             </p>
             <p>

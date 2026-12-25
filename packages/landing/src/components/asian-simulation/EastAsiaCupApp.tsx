@@ -424,11 +424,10 @@ export default function EastAsiaCupApp() {
 
       <section className="border-base-300 bg-base-100 mt-6 rounded-2xl border p-4 text-sm">
         Ranking source: FIFA men’s world ranking snapshot{" "}
-        {cup.rankingSnapshotDate}, extracted from open.fifa.world.cup. The
-        combined field covers the 11 ASEAN associations plus nine East Asian
-        teams. Seeds 1–12 advance directly to the round of 16; seeds 13–20
-        contest four qualifying ties whose winners fill the remaining slots.
-        Every tie is single-leg and decisive.
+        {cup.rankingSnapshotDate}. The combined field covers the 11 ASEAN
+        associations plus nine East Asian teams. Seeds 1–12 advance directly to
+        the round of 16; seeds 13–20 contest four qualifying ties whose winners
+        fill the remaining slots. Every tie is single-leg and decisive.
       </section>
     </main>
   );

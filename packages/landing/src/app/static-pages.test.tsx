@@ -33,6 +33,8 @@ describe("static metadata and utilities", () => {
     expect(urls).toContain(
       `${SITE_URL}/simulation/asian/conferences/east-west-south-central/cup`,
     );
+    expect(urls).toContain(`${SITE_URL}/simulation/fifa/seed`);
+    expect(urls).toContain(`${SITE_URL}/blog/how-the-simulation-works`);
     expect(SITE_NAME).toBe("Football Championship");
     expect(GITHUB_URL).toContain(
       "github.com/hieudoanm/open.football.championship",

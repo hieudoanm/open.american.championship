@@ -394,8 +394,7 @@ export default function CupShell({
 
       <section className="border-base-300 bg-base-100 mt-6 rounded-2xl border p-4 text-sm">
         Ranking source: FIFA men’s world ranking snapshot{" "}
-        {cup.rankingSnapshotDate}, extracted from open.fifa.world.cup. ASEAN
-        seeds 1–5 (
+        {cup.rankingSnapshotDate}. ASEAN seeds 1–5 (
         {ASEAN_TEAMS.slice(0, 5)
           .map((team) => team.name)
           .join(", ")}

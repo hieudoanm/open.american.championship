@@ -1,39 +1,45 @@
 # 08 — Tech Stack
 
-## Core
+## Rust engine
 
 - Rust 2024 edition
 - serde/serde_json for serializable tournament state
+- indexmap for deterministic FIFA insertion-ordered maps
 - anyhow for Asian module error propagation
-- no system randomness or time in core logic
+- no system entropy, wall-clock randomness, browser APIs, or framework dependencies in core logic
 
 ## WebAssembly
 
-- wasm-bindgen 0.131-compatible CLI/crate versions
-- serde-wasm-bindgen for typed American object APIs
+- wasm-bindgen
+- serde-wasm-bindgen for typed American/FIFA object APIs
 - JSON-string APIs for Asian formats
-- wasm-pack-compatible bundler output generated with `wasm-bindgen --target web`
-- Node-target output for runtime smoke tests
+- wasm-bindgen-test for wasm32 API tests
+- generated bundler artifact consumed as `@open.football.championship/simulation-wasm`
 
 ## Frontend
 
-- Node.js 26
-- pnpm 12 + Turborepo
 - Next.js 16 static export
 - React 19
 - TypeScript
-- Tailwind CSS + DaisyUI
-- Vitest + Testing Library + jsdom
-- Playwright for browser end-to-end tests
+- Tailwind CSS 4 + DaisyUI
+- react-icons
+- marked + highlight.js for build-time blog rendering
+- html-to-image for browser-side image export utilities
+- IndexedDB/localStorage persistence; no backend
 
-## Data
+## Data pipeline
 
-- Python 3.12+ through uv
-- standard-library JSON/CSV extraction and generation
+- Python 3.14 through uv
+- standard-library FIFA API scraping/sync implementation
 - coverage.py for the Python test gate
 
-## Infrastructure
+## Validation/tooling
 
-- GitHub Actions
-- GitHub Pages static deployment
+- pnpm 12 + Turborepo
+- Vitest + Testing Library + jsdom
+- Playwright
+- ESLint + TypeScript compiler
+- Prettier + prettier-plugin-tailwindcss
+- cargo fmt/clippy/test
 - cargo-llvm-cov and pinned nightly-2025-06-01 for WASM coverage measurement
+- GitHub Actions + GitHub Pages

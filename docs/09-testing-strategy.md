@@ -2,20 +2,13 @@
 
 ## Rust core
 
-- deterministic PRNG vectors
+- deterministic vector tests for RNG and match behavior
 - exact serialized fingerprints for completed American tournaments
-- league/cup/division structure and movement invariants
-- invalid-input error behavior
+- FIFA engine tests for preliminary allocation, bracket generation, progression, validation, export, statistics, reset/postponement, and deterministic whole-tournament behavior
+- FIFA bracket geometry tests
+- FIFA divisional tests for season creation, completion, movement, advancement, and validation
 - Asian structural invariants for every merged format
-- deterministic whole-competition completion
-
-Commands:
-
-```bash
-cargo test --workspace
-cargo clippy --workspace --all-targets -- -D warnings
-cargo fmt --all -- --check
-```
+- invalid-input and incomplete-tournament edge cases
 
 ## Rust coverage
 
@@ -23,33 +16,38 @@ cargo fmt --all -- --check
 
 ## WASM
 
-- `wasm-bindgen-test` API coverage
-- generated Node artifact smoke test covering American and Asian APIs
-- release bundler artifact build before landing build/test
+- `wasm-bindgen-test` API coverage for all collections
+- generated Node artifact smoke test covering FIFA, American, and Asian APIs
+- release build validated by `crates/football-championship-wasm/scripts/build-wasm.sh`
 
 ## Landing
 
-- Vitest/jsdom tests for static pages, hubs, metadata, and simulator initialization logic
-- WASM initialization test helper initializes the unified package before both adapters
-- Playwright smoke tests cover American completion, Asian completion, format links, and initialization of every Asian conference/variant route
+- Vitest/jsdom tests for static pages, hubs, metadata, blog rendering, and simulator initialization logic
+- FIFA component tests for seeded simulation, Monte Carlo, divisions, bracket/statistics/team/match views, persistence, export, and WASM adapter behavior
+- American/Asian component tests for standings, knockout logic, persistence, and adapters
+- WASM initialization test helper initializes the unified package before all adapters
+- Playwright smoke tests cover umbrella navigation, FIFA initialization plus preliminary/Monte Carlo execution, American completion, Asian completion, format links, blog rendering, and initialization of every Asian conference/variant route
 
 ## Python data pipeline
 
-- unittest suite using temporary upstream JSON snapshots
-- extraction, sorting, display-name mapping, provenance, output shape, dependency-order errors, and unranked-entry behavior
+- unit tests cover normalized/upstream input forms, output shape, counts, sort order, metadata, incomplete extraction errors, missing ASEAN dependencies, unranked/estimated rows, and helper behavior
 - coverage.py enforces at least 80% total coverage
 
-## End-to-end gate
-
-Run the full local gate before publishing:
+## End-to-end validation commands
 
 ```bash
-pnpm install --frozen-lockfile
-pnpm lint
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+./scripts/test-rust-coverage.sh
+./crates/football-championship-wasm/scripts/build-wasm.sh
+node crates/football-championship-wasm/scripts/smoke-wasm.mjs
 pnpm typecheck
+pnpm lint
 pnpm test
 pnpm test:coverage:all
 pnpm build
 pnpm --filter @open.football.championship/landing test:e2e
 pnpm rankings:sync
+git diff --check
 ```

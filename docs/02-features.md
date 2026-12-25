@@ -1,44 +1,45 @@
 # 02 — Features
 
+## FIFA Open World Cup
+
+- 211 associations frozen at the official FIFA ranking snapshot
+- ranks 1–45 receive direct entry
+- ranks 46–211 play 83 regional preliminary matches
+- worse original FIFA rank hosts preliminary and non-final knockout fixtures
+- 45 direct qualifiers plus 83 winners reseeded 1–128
+- fixed tennis-style bracket placement; no redraws
+- configurable realism, upset frequency, home advantage, form, extra time, and penalties
+- match, round, and whole-tournament simulation
+- round reset, tournament reset, match postponement/resumption
+- dashboard, preliminary, bracket, teams, matches, and statistics tabs
+- IndexedDB persistence plus JSON/CSV export
+- Monte Carlo aggregation of championship odds, best finishes, confederation titles, seed outcomes, and upset rate
+- 11-division federation pyramid with double round robins and balanced three-up/three-down seasonal movement
+
 ## American Championship
 
-### Three-division league
-
-- 51 teams split into seeded A/B/C divisions of 16/16/19.
-- Single round robin in each division.
-- Positions 1–2 promote automatically; positions 3–6 playoff for one additional promotion place.
-- Bottom two demote automatically; the next bottom four playoff for one additional demotion.
-- Division A positions 1–6 auto-advance to championship quarter-finals; positions 7–10 playoff for the final two places.
-
-### Four-division league
-
-- 51 teams split into seeded A/B/C/D divisions of 13/13/13/12.
-- Single round robin in each division.
-- Lower divisions use 2+1 promotion and 2+1 relegation outcomes.
-- Division A positions 1–2 auto-enter championship semi-finals; positions 3–6 playoff for the other two places.
-
-### Cup
-
-- Seeds 1–13 advance directly to the round of 32.
-- Seeds 14–51 contest 19 qualifying ties.
-- Single-elimination bracket; every tie is decisive.
+- three-division league: 16/16/19 teams, championship quarter-final path, promotion playoffs, relegation playoffs
+- four-division league: 13/13/13/12 teams, championship semi-final path, promotion playoffs, relegation playoffs
+- seeded cup: seeds 1–13 advance to round of 32, seeds 14–51 play qualifying ties
+- deterministic extra time and penalty shootouts
+- movement summaries and zone-colored standings
+- browser persistence and JSON import/export
 
 ## Asian Championship
 
-- ASEAN all league: 11-team single round robin.
-- ASEAN tiered league: seeds 1–6 Elite and 7–11 Challenger, each double round robin.
-- ASEAN top-eight format: ranks 8–11 qualifying round robin, then eight-team final round robin.
-- ASEAN single and double elimination cups with seeded preliminaries.
-- ASEAN + Australia league-phase cup: two seeded groups, one combined table, playoffs, semi-finals, and final.
-- East Asia + ASEAN league, tier, and cup formats.
-- AFC East–West conference championship in 1–4 divisions.
-- AFC East/West/Southeast/Central South conference championship and seeded four-conference cup.
+- ASEAN all league, tiered league, and top-eight format
+- ASEAN single-elimination, double-elimination, and league-phase cups
+- East Asia league, tiered league, and cup
+- AFC East–West conference championships in 1–4 division variants
+- AFC East–West–South–Central conference championships and four-conference cup
+- seeded promotion/relegation and cross-conference knockout rules
+- browser persistence and JSON import/export
 
-## Shared interface features
+## Shared application
 
-- Umbrella simulation hub
-- Standings, fixtures, teams, playoffs/knockouts, progress, and champion displays
-- Match xG display
-- JSON export/import
-- Browser localStorage persistence using reset `football-*` keys
-- Responsive static pages optimized for GitHub Pages
+- umbrella simulation hub
+- static marketing landing page
+- blog with Markdown/frontmatter, syntax highlighting, metadata, and static article pages
+- deterministic seed controls
+- responsive monochrome DaisyUI interface
+- static export with no backend

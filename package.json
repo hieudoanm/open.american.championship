@@ -2,7 +2,7 @@
   "name": "@open.football.championship/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "open.football.championship — deterministic American and Asian football championship simulators",
+  "description": "open.football.championship \u2014 deterministic global, American and Asian football simulators",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",
@@ -21,7 +21,7 @@
     "test:coverage": "turbo run test:coverage",
     "typecheck": "turbo run typecheck",
     "format": "prettier --write .",
-    "rankings:sync": "cd packages/data && uv run python sync_american.py && uv run python sync_asean.py && uv run python sync_asian.py && uv run python sync_east_asean.py && uv run python sync_conferences.py",
+    "rankings:sync": "cd packages/data && uv run python sync_fifa.py && uv run python sync_american.py && uv run python sync_asean.py && uv run python sync_asian.py && uv run python sync_east_asean.py && uv run python sync_conferences.py && node ../landing/scripts/sync-data.mjs",
     "prepare": "husky || true",
     "rust:check": "cargo check --workspace",
     "rust:fmt": "cargo fmt --all -- --check",
@@ -29,7 +29,8 @@
     "wasm": "./crates/football-championship-wasm/scripts/build-wasm.sh",
     "test:coverage:rust": "./scripts/test-rust-coverage.sh",
     "test:coverage:data": "cd packages/data && uv run coverage run -m unittest discover -s tests && uv run coverage report",
-    "test:coverage:all": "pnpm test:coverage:rust && pnpm test:coverage && pnpm test:coverage:data"
+    "test:coverage:all": "pnpm test:coverage:rust && pnpm test:coverage && pnpm test:coverage:data",
+    "rankings:fetch": "cd packages/data && uv run python query.py"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",

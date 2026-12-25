@@ -90,7 +90,7 @@ const VARIANTS: Record<DivisionalVariant, VariantConfig> = {
         "Elite ranks 3–6 of each conference play cross-conference playoffs (East #3 v West #6, East #4 v West #5 and mirrored); the four winners join the Elite top two of each conference in a seeded eight-team bracket — the higher-ranked conference number one takes seed 1, playoff winners take seeds 5–8 by FIFA rank. Quarter-finals pair 1v8, 4v5, 3v6 and 2v7; semi-finals can pair 1v4 and 2v3, with 1v2 possible in the final. Every tie is a single decisive neutral match.",
       championshipNote: "The two semi-final winners meet in the final.",
       footer:
-        "Ranking source: FIFA men’s world ranking snapshot {date}, extracted from open.fifa.world.cup. East has 24 teams and West has 23, each split into Elite and Challenger divisions seeded by FIFA rank (West Challenger has one fewer team). The field contains the 47 AFC member associations.",
+        "Ranking source: FIFA men’s world ranking snapshot {date}. East has 24 teams and West has 23, each split into Elite and Challenger divisions seeded by FIFA rank (West Challenger has one fewer team). The field contains the 47 AFC member associations.",
       conferenceGridClass: "xl:grid-cols-2",
       divisionGridClass: "",
       knockoutLayout: "stages",
@@ -112,7 +112,7 @@ const VARIANTS: Record<DivisionalVariant, VariantConfig> = {
       championshipNote:
         "The East and West conference winners meet in the final.",
       footer:
-        "Ranking source: FIFA men’s world ranking snapshot {date}, extracted from open.fifa.world.cup. East has 24 teams (8/8/8) and West has 23 (8/8/7), so West Division C has one bye per round. The field contains the 47 AFC member associations.",
+        "Ranking source: FIFA men’s world ranking snapshot {date}. East has 24 teams (8/8/8) and West has 23 (8/8/7), so West Division C has one bye per round. The field contains the 47 AFC member associations.",
       conferenceGridClass: "xl:grid-cols-2",
       divisionGridClass: "",
       knockoutLayout: "conferences",
@@ -133,7 +133,7 @@ const VARIANTS: Record<DivisionalVariant, VariantConfig> = {
         "The top two teams of each Division A meet in cross-conference championship semi-finals (East #1 v West #2 and West #1 v East #2). Winners contest the final. Every tie is a single decisive neutral match.",
       championshipNote: "The two semi-final winners meet in the final.",
       footer:
-        "Ranking source: FIFA men’s world ranking snapshot {date}, extracted from open.fifa.world.cup. East has 24 teams (6/6/6/6) and West has 23 (6/6/6/5) across Divisions A–D. The field contains the 47 AFC member associations.",
+        "Ranking source: FIFA men’s world ranking snapshot {date}. East has 24 teams (6/6/6/6) and West has 23 (6/6/6/5) across Divisions A–D. The field contains the 47 AFC member associations.",
       conferenceGridClass: "xl:grid-cols-2",
       divisionGridClass: "",
       knockoutLayout: "stages",
@@ -154,7 +154,7 @@ const VARIANTS: Record<DivisionalVariant, VariantConfig> = {
         "The top two teams of every Elite division join a cross-conference knockout. Quarter-finals pair one conference’s number one against another conference’s number two, then semi-finals and a final decide the champion. Every tie is a single decisive neutral match.",
       championshipNote: "The two semi-final winners meet in the final.",
       footer:
-        "Ranking source: FIFA men’s world ranking snapshot {date}, extracted from open.fifa.world.cup. Each conference is split into Elite and Challenger divisions seeded by FIFA rank. The field contains the 47 AFC member associations.",
+        "Ranking source: FIFA men’s world ranking snapshot {date}. Each conference is split into Elite and Challenger divisions seeded by FIFA rank. The field contains the 47 AFC member associations.",
       conferenceGridClass: "lg:grid-cols-2",
       divisionGridClass: "",
       knockoutLayout: "stages",

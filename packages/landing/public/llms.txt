@@ -1,6 +1,6 @@
 # Football Championship Simulator
 
-> Deterministic American and Asian football championship simulators — CONCACAF, CONMEBOL, ASEAN and AFC member associations, entirely in your browser.
+> Deterministic FIFA, American and Asian football championship simulators — all 211 FIFA member associations plus CONCACAF, CONMEBOL, ASEAN and AFC formats, entirely in your browser.
 
 - Site: https://hieudoanm.github.io/open.football.championship/
 - Source: https://github.com/hieudoanm/open.football.championship
@@ -9,6 +9,13 @@
 ## Pages
 - [Home](https://hieudoanm.github.io/open.football.championship/)
 - [Simulation](https://hieudoanm.github.io/open.football.championship/simulation/)
+- [Blog](https://hieudoanm.github.io/open.football.championship/blog/)
+
+## FIFA Open World Cup
+- [FIFA formats](https://hieudoanm.github.io/open.football.championship/simulation/fifa/)
+- [Seeded Simulation](https://hieudoanm.github.io/open.football.championship/simulation/fifa/seed/)
+- [Monte Carlo](https://hieudoanm.github.io/open.football.championship/simulation/fifa/monte-carlo/)
+- [Federation Divisions](https://hieudoanm.github.io/open.football.championship/simulation/fifa/divisions/)
 
 ## American Championship
 - [American formats](https://hieudoanm.github.io/open.football.championship/simulation/american/)

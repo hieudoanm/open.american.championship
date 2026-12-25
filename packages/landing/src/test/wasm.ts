@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import initWasm from "@open.football.championship/simulation-wasm";
 import { initSimulationWasm as initAsianSimulationWasm } from "@/lib/asian-simulation";
+import { initSimulationWasm as initFifaSimulationWasm } from "@/lib/fifa-simulation";
 import { initSimulationWasm as initAmericanSimulationWasm } from "@/lib/simulation";
 
 let promise: Promise<unknown> | null = null;
@@ -18,6 +19,7 @@ export const initializeTestWasm = (): Promise<unknown> => {
     await initWasm({ module_or_path: readFileSync(wasmPath) });
     await initAmericanSimulationWasm();
     await initAsianSimulationWasm();
+    await initFifaSimulationWasm();
   })();
   return promise;
 };

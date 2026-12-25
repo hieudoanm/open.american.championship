@@ -7,6 +7,7 @@ source =
     sync_asian
     sync_east_asean
     sync_conferences
+    sync_fifa
 
 [report]
 fail_under = 80

@@ -430,11 +430,10 @@ export default function FourConferenceCupApp() {
 
       <section className="border-base-300 bg-base-100 mt-6 rounded-2xl border p-4 text-sm">
         Ranking source: FIFA men’s world ranking snapshot{" "}
-        {cup.rankingSnapshotDate}, extracted from open.fifa.world.cup. The field
-        covers all 47 AFC member associations. Seeds 1–17 advance directly to
-        the round of 32; seeds 18–47 contest 15 qualifying ties (highest vs
-        lowest) whose winners fill the remaining round-of-32 slots. Every tie is
-        single-leg and decisive.
+        {cup.rankingSnapshotDate}. The field covers all 47 AFC member
+        associations. Seeds 1–17 advance directly to the round of 32; seeds
+        18–47 contest 15 qualifying ties (highest vs lowest) whose winners fill
+        the remaining round-of-32 slots. Every tie is single-leg and decisive.
       </section>
     </main>
   );

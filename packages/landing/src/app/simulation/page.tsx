@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   PiArrowRight,
+  PiGlobe,
   PiGlobeHemisphereEast,
   PiGlobeHemisphereWest,
 } from "react-icons/pi";
@@ -9,10 +10,23 @@ import {
 export const metadata: Metadata = {
   title: "Simulations",
   description:
-    "Choose the American or Asian championship simulator collections powered by the unified deterministic football engine.",
+    "Choose the FIFA Open World Cup, American championship, or Asian championship simulator collections powered by the unified deterministic football engine.",
 };
 
 const championships = [
+  {
+    href: "/simulation/fifa",
+    icon: PiGlobe,
+    name: "FIFA Open World Cup",
+    tagline: "All 211 FIFA member associations",
+    description:
+      "Regional preliminaries, a seeded 128-team bracket, Monte Carlo analysis, and an 11-division federation league pyramid.",
+    details: [
+      "3 simulation modes",
+      "211 FIFA associations",
+      "210-match open cup",
+    ],
+  },
   {
     href: "/simulation/american",
     icon: PiGlobeHemisphereWest,
@@ -44,11 +58,11 @@ export default function SimulationHubPage() {
       </h1>
       <p className="mt-4 max-w-3xl opacity-75">
         One deterministic Rust and WebAssembly engine powers every competition.
-        Pick a confederation collection, change the seed for a new sporting
+        Pick a global or regional collection, change the seed for a new sporting
         universe, simulate match by match, or fast-forward the entire
         tournament.
       </p>
-      <div className="mt-10 grid gap-5 lg:grid-cols-2">
+      <div className="mt-10 grid gap-5 lg:grid-cols-3">
         {championships.map((championship) => (
           <Link
             key={championship.href}
