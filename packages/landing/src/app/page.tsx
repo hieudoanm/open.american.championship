@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AFRICAN_TEAMS, AMERICAN_TEAMS } from "@/lib/simulation";
+import { AFRICAN_TEAMS, AMERICAN_TEAMS, OCEANIA_TEAMS } from "@/lib/simulation";
 import { ASIAN_TEAMS, CONFERENCE_TEAMS } from "@/lib/asian-simulation";
 import { ASSOCIATIONS as FIFA_ASSOCIATIONS } from "@/lib/fifa-simulation";
 import { OPTA_PARTICIPANTS } from "@/lib/europe-simulation/participants";
@@ -11,18 +11,21 @@ import {
   PiGlobeHemisphereEast,
   PiGlobeHemisphereWest,
   PiFlagBanner,
+  PiIsland,
   PiRanking,
   PiTrophy,
   PiUsersThree,
 } from "react-icons/pi";
 
-const americanTopFive = AMERICAN_TEAMS.slice(0, 5);
-const africanTopFive = AFRICAN_TEAMS.slice(0, 5);
-const asianTopFive = ASIAN_TEAMS.slice(0, 5);
-const fifaTopFive = FIFA_ASSOCIATIONS.slice(0, 5);
-const europeTopFive = OPTA_PARTICIPANTS.slice(0, 5);
+const americanTopThree = AMERICAN_TEAMS.slice(0, 3);
+const africanTopThree = AFRICAN_TEAMS.slice(0, 3);
+const oceaniaTopThree = OCEANIA_TEAMS.slice(0, 3);
+const asianTopThree = ASIAN_TEAMS.slice(0, 3);
+const fifaTopThree = FIFA_ASSOCIATIONS.slice(0, 3);
+const europeTopThree = OPTA_PARTICIPANTS.slice(0, 3);
 const americanTopSeed = AMERICAN_TEAMS[0];
 const africanTopSeed = AFRICAN_TEAMS[0];
+const oceaniaTopSeed = OCEANIA_TEAMS[0];
 const asianTopSeed = ASIAN_TEAMS[0];
 const fifaTopSeed = FIFA_ASSOCIATIONS[0];
 
@@ -48,6 +51,11 @@ const features = [
     text: "All 54 CAF associations in a seeded knockout cup and a three-division league with direct three-up/three-down movement.",
   },
   {
+    icon: PiIsland,
+    title: "OFC championship",
+    text: "All 13 OFC member associations in a seeded knockout cup and a one-division round-robin league.",
+  },
+  {
     icon: PiTrophy,
     title: "Champions League",
     text: "European clubs from the Opta power rankings across Swiss systems, round-robin leagues and single or double-elimination cups.",
@@ -67,7 +75,7 @@ const features = [
 const seedRows = [
   {
     label: "Top seeds — World",
-    teams: fifaTopFive.map((team) => ({
+    teams: fifaTopThree.map((team) => ({
       key: team.id,
       name: team.name,
       countryCode: team.countryCode,
@@ -77,7 +85,7 @@ const seedRows = [
   },
   {
     label: "Top seeds — Americas",
-    teams: americanTopFive.map((team) => ({
+    teams: americanTopThree.map((team) => ({
       key: team.id,
       name: team.name,
       countryCode: team.countryCode,
@@ -87,7 +95,17 @@ const seedRows = [
   },
   {
     label: "Top seeds — Africa",
-    teams: africanTopFive.map((team) => ({
+    teams: africanTopThree.map((team) => ({
+      key: team.id,
+      name: team.name,
+      countryCode: team.countryCode,
+      rankLabel: `FIFA #${team.fifaRank}`,
+      positionLabel: `#${team.fifaRank}`,
+    })),
+  },
+  {
+    label: "Top seeds — Oceania",
+    teams: oceaniaTopThree.map((team) => ({
       key: team.id,
       name: team.name,
       countryCode: team.countryCode,
@@ -97,7 +115,7 @@ const seedRows = [
   },
   {
     label: "Top seeds — Asia",
-    teams: asianTopFive.map((team) => ({
+    teams: asianTopThree.map((team) => ({
       key: team.id,
       name: team.name,
       countryCode: team.countryCode,
@@ -107,7 +125,7 @@ const seedRows = [
   },
   {
     label: "Top clubs — Europe",
-    teams: europeTopFive.map((club, index) => ({
+    teams: europeTopThree.map((club, index) => ({
       key: club.id,
       name: club.name,
       countryCode: undefined,
@@ -120,20 +138,20 @@ const seedRows = [
 export default function HomePage() {
   return (
     <main>
-      <section className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24">
+      <section className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-14">
         <div>
           <p className="mb-4 text-sm font-semibold tracking-[0.25em] uppercase">
-            5 collections · 30 formats · 1 engine
+            6 collections · 32 formats · 1 engine
           </p>
           <h1 className="max-w-4xl text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
             Simulate football championships from first whistle to trophy.
           </h1>
           <p className="mt-6 max-w-2xl text-lg opacity-75">
-            Run a 211-team FIFA Open World Cup plus American, CAF, Asian and
-            Champions League universes powered by one deterministic Rust engine:
-            global brackets, Monte Carlo analysis, divisional leagues, promotion
-            and relegation playoffs, conference systems, Swiss formats and
-            knockout cups — entirely in your browser.
+            Run a 211-team FIFA Open World Cup plus American, CAF, OFC, Asian
+            and Champions League universes powered by one deterministic Rust
+            engine: global brackets, Monte Carlo analysis, divisional leagues,
+            promotion and relegation playoffs, conference systems, Swiss formats
+            and knockout cups — entirely in your browser.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/simulation" className="btn btn-primary">
@@ -144,6 +162,9 @@ export default function HomePage() {
             </Link>
             <Link href="/simulation/african" className="btn btn-outline">
               CAF formats <PiFlagBanner aria-hidden="true" />
+            </Link>
+            <Link href="/simulation/oceania" className="btn btn-outline">
+              OFC formats <PiIsland aria-hidden="true" />
             </Link>
             <Link href="/simulation/asian" className="btn btn-outline">
               Asian formats <PiGlobeHemisphereEast aria-hidden="true" />
@@ -156,35 +177,37 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <div className="border-base-300 bg-base-100 rounded-3xl border p-5 shadow-sm">
-          <div className="grid gap-4">
+        <div className="border-base-300 bg-base-100 rounded-3xl border p-4 shadow-sm">
+          <div className="grid gap-3 sm:grid-cols-2">
             {seedRows.map((section) => (
               <div
                 key={section.label}
-                className="bg-base-100 border-base-300 rounded-2xl border p-5"
+                className="bg-base-100 border-base-300 rounded-2xl border p-3"
               >
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm opacity-70">{section.label}</p>
-                    <p className="mt-1 text-2xl font-black">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-xs opacity-70">{section.label}</p>
+                    <p className="mt-0.5 truncate text-lg font-black">
                       {flagEmoji(section.teams[0].countryCode)}{" "}
                       {section.teams[0].name}
                     </p>
                   </div>
-                  <span className="badge badge-neutral badge-lg">
+                  <span className="badge badge-neutral shrink-0">
                     {section.teams[0].rankLabel}
                   </span>
                 </div>
-                <div className="mt-4 grid gap-2">
+                <div className="mt-2 grid gap-1">
                   {section.teams.map((team, index) => (
                     <div
                       key={team.key}
-                      className="border-base-300 flex items-center justify-between rounded-xl border px-3 py-2 text-sm"
+                      className="border-base-300 flex items-center justify-between gap-2 rounded-lg border px-2 py-1 text-xs"
                     >
-                      <span className="font-semibold">
+                      <span className="truncate font-semibold">
                         {index + 1}. {flagEmoji(team.countryCode)} {team.name}
                       </span>
-                      <span className="opacity-60">{team.positionLabel}</span>
+                      <span className="shrink-0 opacity-60">
+                        {team.positionLabel}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -283,6 +306,27 @@ export default function HomePage() {
             </p>
           </Link>
           <Link
+            href="/simulation/oceania"
+            className="group border-base-300 bg-base-100 hover:border-neutral rounded-3xl border p-6 transition-colors"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <PiIsland className="h-10 w-10" aria-hidden="true" />
+              <PiArrowRight
+                className="h-5 w-5 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 className="mt-5 text-3xl font-black">OFC Championship</h3>
+            <p className="mt-2 text-sm font-semibold opacity-70">
+              13 teams · 2 formats · one-division league
+            </p>
+            <p className="mt-4 text-sm opacity-75">
+              A five-tie qualifying round feeding an eight-team knockout cup,
+              plus all 13 OFC member associations in one round-robin division.
+              Top seed: {oceaniaTopSeed.name}.
+            </p>
+          </Link>
+          <Link
             href="/simulation/europe"
             className="group border-base-300 bg-base-100 hover:border-neutral rounded-3xl border p-6 transition-colors"
           >
@@ -301,7 +345,7 @@ export default function HomePage() {
               Opta-rated European clubs in a full 15-round Swiss marathon, a
               10-round Swiss phase feeding a top-eight knockout, compact round
               robins, and 128-club single or double-elimination cups. Top club:{" "}
-              {europeTopFive[0].name}.
+              {europeTopThree[0].name}.
             </p>
           </Link>
           <Link
@@ -341,7 +385,8 @@ export default function HomePage() {
                 that are not FIFA members use explicitly marked estimates
                 informed by the Concacaf Ranking Index; Northern Mariana Islands
                 is included in the AFC conference set as an unranked lowest
-                seed. Champions League club fields are selected from the Opta
+                seed; Tuvalu and Kiribati are explicitly marked estimated OFC
+                entries. Champions League club fields are selected from the Opta
                 power rankings, with only European top-flight leagues donating
                 clubs.
               </p>

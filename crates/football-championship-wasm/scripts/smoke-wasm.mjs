@@ -274,6 +274,92 @@ assert.ok(
   )
 );
 
+// Exercise the OFC championship APIs from the same unified module.
+assert.equal(wasm.getOceaniaTeamCount(), 13);
+assert.equal(wasm.getOceaniaTeams().length, 13);
+assert.equal(wasm.getOceaniaTeams()[11].name, 'Tuvalu');
+assert.equal(wasm.getOceaniaTeams()[11].rankingType, 'ESTIMATED');
+assert.equal(wasm.getOceaniaTeams()[12].name, 'Kiribati');
+assert.equal(wasm.getOceaniaTeams()[12].rankingType, 'ESTIMATED');
+assert.equal(wasm.getOceaniaCupConstants().teamCount, 13);
+assert.equal(wasm.getOceaniaCupConstants().autoSeeds, 3);
+assert.equal(wasm.getOceaniaCupConstants().qualifyingMatches, 5);
+assert.equal(wasm.getOceaniaCupConstants().totalMatches, 12);
+assert.equal(wasm.getOceaniaLeagueConstants().roundCount, 13);
+assert.equal(wasm.getOceaniaLeagueConstants().matchCount, 78);
+
+const oceaniaCup = wasm.simulateWholeOceaniaCupFromSeed();
+assert.equal(oceaniaCup.status, 'COMPLETED');
+assert.equal(oceaniaCup.championTeamId, 'fifa-43978');
+assert.equal(oceaniaCup.teams.length, 13);
+assert.equal(oceaniaCup.matches.length, 12);
+assert.deepEqual(Object.keys(oceaniaCup.rounds), [
+  'QUALIFYING',
+  'QUARTER_FINALS',
+  'SEMI_FINALS',
+  'FINAL'
+]);
+assert.equal(oceaniaCup.rounds.QUALIFYING.length, 5);
+assert.equal(oceaniaCup.rounds.QUARTER_FINALS.length, 4);
+assert.equal(wasm.oceaniaCupInfo(oceaniaCup).matchesPlayed, 12);
+
+const initialOceaniaCup = wasm.createOceaniaCup();
+const oceaniaCupAfterQualifying = wasm.simulateOceaniaCupRound(
+  initialOceaniaCup,
+  'QUALIFYING'
+);
+assert.equal(
+  oceaniaCupAfterQualifying.matches.filter(
+    (match) => match.round === 'QUALIFYING' && match.status === 'COMPLETED'
+  ).length,
+  5
+);
+const oceaniaCupAfterWhole = wasm.simulateWholeOceaniaCup(
+  oceaniaCupAfterQualifying
+);
+assert.deepEqual(oceaniaCupAfterWhole, oceaniaCup);
+
+const oceaniaLeague = wasm.simulateWholeOceaniaLeagueFromSeed();
+assert.equal(oceaniaLeague.format, 'OCEANIA_LEAGUE');
+assert.equal(oceaniaLeague.teams.length, 13);
+assert.equal(oceaniaLeague.rounds.length, 13);
+assert.equal(
+  oceaniaLeague.rounds.flatMap((round) => round.matches).length,
+  78
+);
+assert.equal(wasm.oceaniaLeagueInfo(oceaniaLeague).complete, true);
+assert.equal(wasm.oceaniaLeagueInfo(oceaniaLeague).playedCount, 78);
+assert.equal(wasm.oceaniaLeagueStandings(oceaniaLeague).length, 13);
+assert.equal(
+  wasm.oceaniaLeagueStandings(oceaniaLeague)[0].teamId,
+  wasm.oceaniaLeagueInfo(oceaniaLeague).championTeamId
+);
+
+const initialOceaniaLeague = wasm.createOceaniaLeague();
+const firstOceaniaLeagueMatch = initialOceaniaLeague.rounds[0].matches[0];
+const oceaniaLeagueAfterMatch = wasm.simulateOceaniaLeagueMatch(
+  initialOceaniaLeague,
+  firstOceaniaLeagueMatch.id
+);
+assert.equal(
+  oceaniaLeagueAfterMatch.rounds[0].matches[0].firstGoals !== null,
+  true
+);
+const oceaniaLeagueAfterRound = wasm.simulateOceaniaLeagueRound(
+  oceaniaLeagueAfterMatch,
+  1
+);
+assert.equal(
+  oceaniaLeagueAfterRound.rounds[0].matches.every(
+    (match) => match.firstGoals !== null
+  ),
+  true
+);
+assert.deepEqual(
+  wasm.simulateWholeOceaniaLeague(oceaniaLeagueAfterRound),
+  oceaniaLeague
+);
+
 // The unified engine also exposes the Asian championship JSON API from the
 // same WebAssembly module.
 const asianMetadata = JSON.parse(wasm.ranking_metadata_json());

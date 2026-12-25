@@ -21,6 +21,9 @@ test("simulation hub links all championship collections", async ({ page }) => {
     page.getByRole("link", { name: /caf championship/i }),
   ).toBeVisible();
   await expect(
+    page.getByRole("link", { name: /ofc championship/i }),
+  ).toBeVisible();
+  await expect(
     page.getByRole("link", { name: /asian championship/i }),
   ).toBeVisible();
   await expect(
@@ -89,6 +92,50 @@ test("CAF three-division league completes and advances season", async ({
   await expect(page.getByText("3/3")).toBeVisible();
   await page.getByRole("button", { name: /Advance to season 2/ }).click();
   await expect(page.getByText("0/918")).toBeVisible();
+});
+
+test("OFC hub links cup and league formats", async ({ page }) => {
+  await page.goto("/simulation/oceania");
+  await expect(
+    page.getByRole("heading", {
+      name: "Choose an Oceania championship format.",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /ofc championship cup/i }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /ofc single-division league/i }),
+  ).toBeVisible();
+});
+
+test("OFC cup simulator completes qualifying and bracket rounds", async ({
+  page,
+}) => {
+  await page.goto("/simulation/oceania/cup");
+  await expect(
+    page.getByRole("heading", { name: "OFC Championship Cup" }),
+  ).toBeVisible();
+  await expect(page.getByText("0/12")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Qualifying round" }),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: "Simulate cup" }).click();
+  await expect(page.getByText("12/12")).toBeVisible();
+});
+
+test("OFC single-division league completes", async ({ page }) => {
+  await page.goto("/simulation/oceania/league");
+  await expect(
+    page.getByRole("heading", { name: "OFC Single-Division League" }),
+  ).toBeVisible();
+  await expect(page.getByText("0/78")).toBeVisible();
+  await expect(page.getByText("Tuvalu").first()).toBeVisible();
+  await expect(page.getByText("Kiribati").first()).toBeVisible();
+
+  await page.getByRole("button", { name: "Simulate league" }).click();
+  await expect(page.getByText("78/78")).toBeVisible({ timeout: 30_000 });
 });
 
 test("American league hub links both divisional formats", async ({ page }) => {
@@ -346,6 +393,8 @@ test("Asian cup simulator completes the preliminary-to-final bracket", async ({
 const initializationRoutes: { route: string; control: string }[] = [
   { route: "/simulation/african/cup", control: "Simulate Qualifying round" },
   { route: "/simulation/african/league", control: "Simulate round 1" },
+  { route: "/simulation/oceania/cup", control: "Simulate Qualifying round" },
+  { route: "/simulation/oceania/league", control: "Simulate round 1" },
   { route: "/simulation/europe/swiss/full", control: "Generate Round 1" },
   { route: "/simulation/europe/swiss/knockout", control: "Generate Round 1" },
   { route: "/simulation/europe/league/single", control: "Simulate Round 1" },

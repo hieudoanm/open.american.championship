@@ -65,6 +65,24 @@ export const AFRICAN_CUP_TOTAL_MATCHES = 53;
 export const AFRICAN_CUP_ROUND_SEQUENCE = AMERICAN_CUP_ROUND_SEQUENCE;
 export const AFRICAN_CUP_ROUND_LABELS = AMERICAN_CUP_ROUND_LABELS;
 
+export const OCEANIA_CUP_TEAM_COUNT = 13;
+export const OCEANIA_CUP_AUTO_SEEDS = 3;
+export const OCEANIA_CUP_QUALIFYING_TEAMS = 10;
+export const OCEANIA_CUP_QUALIFYING_MATCHES = 5;
+export const OCEANIA_CUP_TOTAL_MATCHES = 12;
+export const OCEANIA_CUP_ROUND_SEQUENCE: readonly CupRound[] = [
+  "QUALIFYING",
+  "QUARTER_FINALS",
+  "SEMI_FINALS",
+  "FINAL",
+] as const;
+export const OCEANIA_CUP_ROUND_LABELS: Record<CupRound, string> =
+  AMERICAN_CUP_ROUND_LABELS;
+
+export const OCEANIA_LEAGUE_TEAM_COUNT = 13;
+export const OCEANIA_LEAGUE_ROUNDS = 13;
+export const OCEANIA_LEAGUE_MATCH_COUNT = 78;
+
 export const AFRICAN_DIVISION_IDS: readonly AfricanDivisionId[] = [
   "A",
   "B",
@@ -475,3 +493,72 @@ export const advanceAfricanDivisionalSeason = (
     tournament,
     seed,
   ) as AfricanDivisionalTournament;
+
+// ---- OFC / Oceania championship formats --------------------------------------
+
+export const createOceaniaCup = (
+  seed = "ofc-championship-cup-2026",
+): CupTournament => wasm().createOceaniaCup(seed) as CupTournament;
+
+export const simulateOceaniaCupMatch = (
+  cup: CupTournament,
+  matchId: string,
+  variance = DEFAULT_MATCH_VARIANCE,
+): CupTournament =>
+  wasm().simulateOceaniaCupMatch(cup, matchId, variance) as CupTournament;
+
+export const simulateOceaniaCupRound = (
+  cup: CupTournament,
+  round: CupRound,
+  variance = DEFAULT_MATCH_VARIANCE,
+): CupTournament =>
+  wasm().simulateOceaniaCupRound(cup, round, variance) as CupTournament;
+
+export const simulateWholeOceaniaCup = (
+  cup: CupTournament,
+  variance = DEFAULT_MATCH_VARIANCE,
+): CupTournament =>
+  wasm().simulateWholeOceaniaCup(cup, variance) as CupTournament;
+
+export const oceaniaCupInfo = (cup: CupTournament): CupInfo =>
+  wasm().oceaniaCupInfo(cup) as CupInfo;
+
+export const createOceaniaLeague = (
+  seed = "ofc-single-division-league-2026",
+): LeagueTournament => wasm().createOceaniaLeague(seed) as LeagueTournament;
+
+export const simulateOceaniaLeagueMatch = (
+  league: LeagueTournament,
+  matchId: string,
+  variance = DEFAULT_MATCH_VARIANCE,
+): LeagueTournament =>
+  wasm().simulateOceaniaLeagueMatch(
+    league,
+    matchId,
+    variance,
+  ) as LeagueTournament;
+
+export const simulateOceaniaLeagueRound = (
+  league: LeagueTournament,
+  roundNumber: number,
+  variance = DEFAULT_MATCH_VARIANCE,
+): LeagueTournament =>
+  wasm().simulateOceaniaLeagueRound(
+    league,
+    roundNumber,
+    variance,
+  ) as LeagueTournament;
+
+export const simulateWholeOceaniaLeague = (
+  league: LeagueTournament,
+  variance = DEFAULT_MATCH_VARIANCE,
+): LeagueTournament =>
+  wasm().simulateWholeOceaniaLeague(league, variance) as LeagueTournament;
+
+export const oceaniaLeagueInfo = (league: LeagueTournament): LeagueInfo =>
+  wasm().oceaniaLeagueInfo(league) as LeagueInfo;
+
+export const oceaniaLeagueStandings = (
+  league: LeagueTournament,
+): LeagueStandingRow[] =>
+  wasm().oceaniaLeagueStandings(league) as LeagueStandingRow[];

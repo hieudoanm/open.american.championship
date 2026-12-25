@@ -7,6 +7,7 @@ pub enum Confederation {
     CONMEBOL,
     AFC,
     CAF,
+    OFC,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
@@ -68,6 +69,10 @@ pub enum CompetitionFormat {
     AfricanCup,
     #[serde(rename = "AFRICAN_THREE_DIVISION_LEAGUE")]
     AfricanThreeDivisionLeague,
+    #[serde(rename = "OCEANIA_CUP")]
+    OceaniaCup,
+    #[serde(rename = "OCEANIA_LEAGUE")]
+    OceaniaLeague,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]

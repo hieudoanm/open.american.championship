@@ -14,6 +14,7 @@ pub mod asian;
 pub mod europe;
 pub mod fifa;
 pub mod match_engine;
+pub mod oceania;
 pub mod random;
 pub(crate) mod seeded_cup;
 pub mod types;

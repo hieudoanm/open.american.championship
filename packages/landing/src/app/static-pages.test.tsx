@@ -9,6 +9,7 @@ import sitemap from "./sitemap";
 import SimulationHub from "./simulation/page";
 import AmericanHub from "./simulation/american/page";
 import AfricanHub from "./simulation/african/page";
+import OceaniaHub from "./simulation/oceania/page";
 import AmericanLeagueHub from "./simulation/american/league/page";
 import AsianHub from "./simulation/asian/page";
 import AsianLeagueHub from "./simulation/asian/league/page";
@@ -37,6 +38,8 @@ describe("static metadata and utilities", () => {
     expect(urls).toContain(`${SITE_URL}/simulation/american/cup`);
     expect(urls).toContain(`${SITE_URL}/simulation/african/cup`);
     expect(urls).toContain(`${SITE_URL}/simulation/african/league`);
+    expect(urls).toContain(`${SITE_URL}/simulation/oceania/cup`);
+    expect(urls).toContain(`${SITE_URL}/simulation/oceania/league`);
     expect(urls).toContain(
       `${SITE_URL}/simulation/asian/conferences/east-west-south-central/cup`,
     );
@@ -77,6 +80,7 @@ describe("static pages", () => {
     ],
     ["american hub", <AmericanHub key="american" />, "Three-Division League"],
     ["african hub", <AfricanHub key="african" />, "CAF Three-Division League"],
+    ["oceania hub", <OceaniaHub key="oceania" />, "OFC Single-Division League"],
     [
       "american league hub",
       <AmericanLeagueHub key="am-league" />,

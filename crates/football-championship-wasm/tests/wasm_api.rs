@@ -983,3 +983,93 @@ fn invalid_enum_inputs_return_errors() {
     );
     assert!(simulate_divisional_stage_json(&divisional_state, "NOT_A_STAGE", 0.35).is_err());
 }
+
+#[wasm_bindgen_test]
+fn oceania_cup_exports_cover_creation_simulation_info_and_errors() {
+    let teams: Vec<core::AmericanTeam> = from_js(wasm::get_oceania_teams().unwrap());
+    assert_eq!(teams.len(), 13);
+    assert_eq!(teams[11].name, "Tuvalu");
+    assert_eq!(teams[11].ranking_type, core::RankingType::ESTIMATED);
+    assert_eq!(teams[12].name, "Kiribati");
+    assert_eq!(wasm::get_oceania_team_count(), 13);
+    let constants = json(wasm::get_oceania_cup_constants().unwrap());
+    assert_eq!(constants["teamCount"], 13);
+    assert_eq!(constants["autoSeeds"], 3);
+    assert_eq!(constants["qualifyingMatches"], 5);
+    assert_eq!(constants["totalMatches"], 12);
+    assert_eq!(constants["roundLabels"]["FINAL"], "Final");
+
+    let created = wasm::create_oceania_cup(None).unwrap();
+    let cup: core::CupTournament = from_js(created.clone());
+    assert_eq!(cup.matches.len(), 12);
+    assert_eq!(cup.rounds[&core::CupRound::Qualifying].len(), 5);
+    assert_eq!(cup.rounds[&core::CupRound::QuarterFinals].len(), 4);
+    assert!(wasm::simulate_oceania_cup_match(created.clone(), "missing", None).is_err());
+    assert!(wasm::simulate_oceania_cup_round(created.clone(), "BAD_ROUND", None).is_err());
+
+    let qualifying_id = cup.rounds[&core::CupRound::Qualifying][0].clone();
+    let after_match = wasm::simulate_oceania_cup_match(created, &qualifying_id, Some(0.2)).unwrap();
+    let after_round =
+        wasm::simulate_oceania_cup_round(after_match, "QUALIFYING", Some(0.2)).unwrap();
+    let round_state: core::CupTournament = from_js(after_round.clone());
+    assert_eq!(
+        round_state
+            .matches
+            .iter()
+            .filter(|m| m.status == core::KnockoutStatus::Completed)
+            .count(),
+        5
+    );
+
+    let complete = wasm::simulate_whole_oceania_cup(after_round, Some(0.2)).unwrap();
+    let complete_state: core::CupTournament = from_js(complete.clone());
+    assert!(complete_state.champion_team_id.is_some());
+    let info = json(wasm::oceania_cup_info(complete).unwrap());
+    assert_eq!(info["matchesPlayed"], 12);
+    assert_eq!(info["complete"], true);
+
+    let direct = wasm::simulate_whole_oceania_cup_from_seed(Some("wasm-ofc-cup".into())).unwrap();
+    let direct_state: core::CupTournament = from_js(direct);
+    assert!(direct_state.champion_team_id.is_some());
+}
+
+#[wasm_bindgen_test]
+fn oceania_league_exports_cover_creation_simulation_info_standings_and_errors() {
+    let constants = json(wasm::get_oceania_league_constants().unwrap());
+    assert_eq!(constants["teamCount"], 13);
+    assert_eq!(constants["roundCount"], 13);
+    assert_eq!(constants["matchCount"], 78);
+
+    let created = wasm::create_oceania_league(None).unwrap();
+    let league: core::LeagueTournament = from_js(created.clone());
+    assert_eq!(league.format, core::CompetitionFormat::OceaniaLeague);
+    assert_eq!(league.teams.len(), 13);
+    assert_eq!(league.rounds.len(), 13);
+    assert!(wasm::simulate_oceania_league_match(created.clone(), "missing", None).is_err());
+    assert!(wasm::simulate_oceania_league_round(created.clone(), 99, None).is_err());
+
+    let first_match = league.rounds[0].matches[0].id.clone();
+    let after_match =
+        wasm::simulate_oceania_league_match(created, &first_match, Some(0.2)).unwrap();
+    let after_round = wasm::simulate_oceania_league_round(after_match, 1, Some(0.2)).unwrap();
+    let round_state: core::LeagueTournament = from_js(after_round.clone());
+    assert!(
+        round_state.rounds[0]
+            .matches
+            .iter()
+            .all(|match_| match_.first_goals.is_some())
+    );
+
+    let complete = wasm::simulate_whole_oceania_league(after_round, Some(0.2)).unwrap();
+    let info = json(wasm::oceania_league_info(complete.clone()).unwrap());
+    assert_eq!(info["playedCount"], 78);
+    assert_eq!(info["complete"], true);
+    let standings = json(wasm::oceania_league_standings(complete).unwrap());
+    assert_eq!(standings.as_array().unwrap().len(), 13);
+    assert_eq!(standings[0]["teamId"], info["championTeamId"]);
+
+    let direct =
+        wasm::simulate_whole_oceania_league_from_seed(Some("wasm-ofc-league".into())).unwrap();
+    let direct_state: core::LeagueTournament = from_js(direct);
+    assert_eq!(direct_state.rounds.len(), 13);
+}

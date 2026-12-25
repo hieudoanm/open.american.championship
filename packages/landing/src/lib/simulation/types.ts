@@ -3,7 +3,7 @@ export interface AmericanTeam {
   fifaTeamId: string;
   name: string;
   countryCode: string;
-  confederation: "CONCACAF" | "CONMEBOL" | "AFC" | "CAF";
+  confederation: "CONCACAF" | "CONMEBOL" | "AFC" | "CAF" | "OFC";
   fifaRank: number;
   previousRank: number;
   totalPoints: number;
@@ -30,7 +30,7 @@ export interface LeagueRound {
 }
 
 export interface LeagueTournament {
-  format: "ROUND_ROBIN_LEAGUE";
+  format: "ROUND_ROBIN_LEAGUE" | "OCEANIA_LEAGUE";
   id: string;
   name: string;
   seed: string;
@@ -197,14 +197,14 @@ export interface CupMatch {
 }
 
 export interface CupTournament {
-  format: "AMERICAN_CUP" | "AFRICAN_CUP";
+  format: "AMERICAN_CUP" | "AFRICAN_CUP" | "OCEANIA_CUP";
   id: string;
   name: string;
   seed: string;
   rankingSnapshotDate: string;
   teams: AmericanTeam[];
   matches: CupMatch[];
-  rounds: Record<CupRound, string[]>;
+  rounds: Partial<Record<CupRound, string[]>>;
   status: "SCHEDULED" | "IN_PROGRESS" | "COMPLETED";
   currentRound: CupRound;
   championTeamId?: string;

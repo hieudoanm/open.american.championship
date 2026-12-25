@@ -826,3 +826,175 @@ pub fn advance_african_divisional_season(
     ))?;
     to_js(&next)
 }
+
+// ---- OFC / Oceania championship formats --------------------------------------
+
+#[wasm_bindgen(js_name = getOceaniaTeams)]
+pub fn get_oceania_teams() -> Result<JsValue, JsValue> {
+    to_js(core::oceania::oceania_teams())
+}
+
+#[wasm_bindgen(js_name = getOceaniaTeamCount)]
+pub fn get_oceania_team_count() -> usize {
+    core::oceania::OCEANIA_TEAM_COUNT
+}
+
+#[wasm_bindgen(js_name = getOceaniaCupConstants)]
+pub fn get_oceania_cup_constants() -> Result<JsValue, JsValue> {
+    to_js(&serde_json::json!({
+        "teamCount": core::oceania::OCEANIA_CUP_TEAM_COUNT,
+        "autoSeeds": core::oceania::OCEANIA_CUP_AUTO_SEEDS,
+        "qualifyingTeams": core::oceania::OCEANIA_CUP_QUALIFYING_TEAMS,
+        "qualifyingMatches": core::oceania::OCEANIA_CUP_QUALIFYING_MATCHES,
+        "totalMatches": core::oceania::OCEANIA_CUP_TOTAL_MATCHES,
+        "roundSequence": core::oceania::OCEANIA_CUP_ROUND_SEQUENCE,
+        "roundLabels": {
+            "QUALIFYING": core::oceania::oceania_cup_round_label(core::CupRound::Qualifying),
+            "QUARTER_FINALS": core::oceania::oceania_cup_round_label(core::CupRound::QuarterFinals),
+            "SEMI_FINALS": core::oceania::oceania_cup_round_label(core::CupRound::SemiFinals),
+            "FINAL": core::oceania::oceania_cup_round_label(core::CupRound::Final),
+        }
+    }))
+}
+
+#[wasm_bindgen(js_name = createOceaniaCup)]
+pub fn create_oceania_cup(seed: Option<String>) -> Result<JsValue, JsValue> {
+    let cup = engine_error(core::oceania::create_default_oceania_cup(
+        &seed.unwrap_or_else(|| "ofc-championship-cup-2026".to_string()),
+    ))?;
+    to_js(&cup)
+}
+
+#[wasm_bindgen(js_name = simulateOceaniaCupMatch)]
+pub fn simulate_oceania_cup_match(
+    cup: JsValue,
+    match_id: &str,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let cup: core::CupTournament = from_js(cup)?;
+    let next = engine_error(core::oceania::simulate_oceania_cup_match(
+        &cup,
+        match_id,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateOceaniaCupRound)]
+pub fn simulate_oceania_cup_round(
+    cup: JsValue,
+    round: &str,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let cup: core::CupTournament = from_js(cup)?;
+    let next = engine_error(core::oceania::simulate_oceania_cup_round(
+        &cup,
+        cup_round(round)?,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateWholeOceaniaCup)]
+pub fn simulate_whole_oceania_cup(cup: JsValue, variance: Option<f64>) -> Result<JsValue, JsValue> {
+    let cup: core::CupTournament = from_js(cup)?;
+    let next = engine_error(core::oceania::simulate_whole_oceania_cup(
+        &cup,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateWholeOceaniaCupFromSeed)]
+pub fn simulate_whole_oceania_cup_from_seed(seed: Option<String>) -> Result<JsValue, JsValue> {
+    let cup = engine_error(core::oceania::simulate_whole_default_oceania_cup(
+        &seed.unwrap_or_else(|| "ofc-championship-cup-2026".to_string()),
+    ))?;
+    to_js(&cup)
+}
+
+#[wasm_bindgen(js_name = oceaniaCupInfo)]
+pub fn oceania_cup_info(cup: JsValue) -> Result<JsValue, JsValue> {
+    let cup: core::CupTournament = from_js(cup)?;
+    to_js(&core::oceania::oceania_cup_info(&cup))
+}
+
+#[wasm_bindgen(js_name = getOceaniaLeagueConstants)]
+pub fn get_oceania_league_constants() -> Result<JsValue, JsValue> {
+    to_js(&serde_json::json!({
+        "teamCount": core::oceania::OCEANIA_LEAGUE_TEAM_COUNT,
+        "roundCount": core::oceania::OCEANIA_LEAGUE_ROUNDS,
+        "matchCount": core::oceania::OCEANIA_LEAGUE_MATCH_COUNT,
+    }))
+}
+
+#[wasm_bindgen(js_name = createOceaniaLeague)]
+pub fn create_oceania_league(seed: Option<String>) -> Result<JsValue, JsValue> {
+    let league = engine_error(core::oceania::create_default_oceania_league(
+        &seed.unwrap_or_else(|| "ofc-single-division-league-2026".to_string()),
+    ))?;
+    to_js(&league)
+}
+
+#[wasm_bindgen(js_name = simulateOceaniaLeagueMatch)]
+pub fn simulate_oceania_league_match(
+    league: JsValue,
+    match_id: &str,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let league: core::LeagueTournament = from_js(league)?;
+    let next = engine_error(core::oceania::simulate_oceania_league_match(
+        &league,
+        match_id,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateOceaniaLeagueRound)]
+pub fn simulate_oceania_league_round(
+    league: JsValue,
+    round_number: u32,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let league: core::LeagueTournament = from_js(league)?;
+    let next = engine_error(core::oceania::simulate_oceania_league_round(
+        &league,
+        round_number,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateWholeOceaniaLeague)]
+pub fn simulate_whole_oceania_league(
+    league: JsValue,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let league: core::LeagueTournament = from_js(league)?;
+    let next = engine_error(core::oceania::simulate_whole_oceania_league(
+        &league,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateWholeOceaniaLeagueFromSeed)]
+pub fn simulate_whole_oceania_league_from_seed(seed: Option<String>) -> Result<JsValue, JsValue> {
+    let league = engine_error(core::oceania::simulate_whole_default_oceania_league(
+        &seed.unwrap_or_else(|| "ofc-single-division-league-2026".to_string()),
+    ))?;
+    to_js(&league)
+}
+
+#[wasm_bindgen(js_name = oceaniaLeagueInfo)]
+pub fn oceania_league_info(league: JsValue) -> Result<JsValue, JsValue> {
+    let league: core::LeagueTournament = from_js(league)?;
+    to_js(&core::oceania::oceania_league_info(&league))
+}
+
+#[wasm_bindgen(js_name = oceaniaLeagueStandings)]
+pub fn oceania_league_standings(league: JsValue) -> Result<JsValue, JsValue> {
+    let league: core::LeagueTournament = from_js(league)?;
+    to_js(&core::oceania::oceania_league_standings(&league))
+}

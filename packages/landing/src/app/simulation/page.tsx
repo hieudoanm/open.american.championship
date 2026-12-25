@@ -5,6 +5,7 @@ import {
   PiGlobe,
   PiGlobeHemisphereEast,
   PiGlobeHemisphereWest,
+  PiIsland,
   PiFlagBanner,
   PiTrophy,
 } from "react-icons/pi";
@@ -12,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "Simulations",
   description:
-    "Choose the FIFA Open World Cup, American championship, CAF championship, Asian championship, or Champions League simulator collections powered by the unified deterministic football engine.",
+    "Choose the FIFA Open World Cup, American championship, CAF championship, OFC championship, Asian championship, or Champions League simulator collections powered by the unified deterministic football engine.",
 };
 
 const championships = [
@@ -50,6 +51,15 @@ const championships = [
       "54 CAF associations",
       "918-match seasons",
     ],
+  },
+  {
+    href: "/simulation/oceania",
+    icon: PiIsland,
+    name: "OFC Championship",
+    tagline: "All 13 OFC member associations",
+    description:
+      "A seeded 13-team knockout cup plus a single-division round-robin league. Tuvalu and Kiribati are included as explicitly estimated non-FIFA-ranked entries.",
+    details: ["2 simulator formats", "13 OFC associations", "78-match season"],
   },
   {
     href: "/simulation/europe",

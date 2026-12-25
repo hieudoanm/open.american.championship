@@ -35,6 +35,7 @@ export interface FootballCupConfig {
   filePrefix: string;
   seedPrefix: string;
   autoSeeds: number;
+  directEntryLabel?: string;
   description: string;
   roundSequence: readonly CupRound[];
   roundLabels: Record<CupRound, string>;
@@ -340,12 +341,12 @@ export default function FootballCupApp({
             <div className="bg-base-100 border-base-300 mb-3 rounded-2xl border px-4 py-3">
               <h2 className="font-black">{config.roundLabels.QUALIFYING}</h2>
               <p className="text-xs">
-                {cup.rounds.QUALIFYING.length} match
-                {cup.rounds.QUALIFYING.length === 1 ? "" : "es"}
+                {(cup.rounds.QUALIFYING ?? []).length} match
+                {(cup.rounds.QUALIFYING ?? []).length === 1 ? "" : "es"}
               </p>
             </div>
             <div className="grid items-start gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              {cup.rounds.QUALIFYING.map((matchId) => (
+              {(cup.rounds.QUALIFYING ?? []).map((matchId) => (
                 <MatchCard
                   key={matchId}
                   cup={cup}
@@ -364,12 +365,12 @@ export default function FootballCupApp({
               <div className="bg-base-100 border-base-300 mb-3 rounded-2xl border px-4 py-3">
                 <h2 className="font-black">{config.roundLabels[round]}</h2>
                 <p className="text-xs">
-                  {cup.rounds[round].length} match
-                  {cup.rounds[round].length === 1 ? "" : "es"}
+                  {(cup.rounds[round] ?? []).length} match
+                  {(cup.rounds[round] ?? []).length === 1 ? "" : "es"}
                 </p>
               </div>
               <div className="grid items-start gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                {cup.rounds[round].map((matchId) => (
+                {(cup.rounds[round] ?? []).map((matchId) => (
                   <MatchCard
                     key={matchId}
                     cup={cup}
@@ -389,7 +390,7 @@ export default function FootballCupApp({
               The two semi-final winners meet in the neutral final.
             </p>
             <div className="mt-4 grid max-w-xl items-start gap-3">
-              {cup.rounds.FINAL.map((matchId) => (
+              {(cup.rounds.FINAL ?? []).map((matchId) => (
                 <MatchCard
                   key={matchId}
                   cup={cup}
@@ -442,7 +443,9 @@ export default function FootballCupApp({
                   <div className="bg-base-100 border-base-300 rounded-xl border p-3">
                     <span>Entry</span>
                     <strong className="block">
-                      {qualifying ? "Qualifying" : "Round of 32"}
+                      {qualifying
+                        ? "Qualifying"
+                        : (config.directEntryLabel ?? "Round of 32")}
                     </strong>
                   </div>
                   <div className="bg-base-100 border-base-300 rounded-xl border p-3">
