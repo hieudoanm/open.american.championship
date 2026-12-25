@@ -2,20 +2,21 @@
 
 A deterministic football championship monorepo — Rust + pnpm/Turborepo with one pure Rust engine, one WebAssembly package, one shared static Next.js site, and one canonical Python data pipeline.
 
-The umbrella product contains four championship collections:
+The umbrella product contains five championship collections:
 
 - **FIFA Open World Cup** — all 211 FIFA member associations in regional preliminaries, a seeded 128-team bracket, Monte Carlo analysis, and an 11-division federation league pyramid.
 - **American Championship** — all 51 CONCACAF and CONMEBOL member associations, including six clearly marked estimated non-FIFA CONCACAF associations.
 - **Asian Championship** — the 11 ASEAN associations, 46 FIFA-ranked AFC associations, the 20-team East Asia + ASEAN set, and the 47-team AFC conference set including unranked Northern Mariana Islands.
+- **CAF Championship** — all 54 officially FIFA-ranked CAF member associations in a seeded knockout cup and a three-division league with direct three-up/three-down seasonal movement.
 - **Europe / Champions League** — 128 European clubs in single/double-elimination cups, 16 clubs in single/double round-robin leagues, and 32 clubs in full Swiss or Swiss-plus-top-eight-knockout formats derived from Opta league and club power ratings.
 
 ## Structure
 
-- `crates/football-championship-core` — pure Rust engine. Shared deterministic RNG, ratings, Poisson match simulation, round-robin scheduling, standings, knockout resolution, extra time, and penalties live at the crate root; American formats live in `src/american`; Asian formats live in `src/asian`; European club formats live in `src/europe`; the self-contained FIFA formats live in `src/fifa`.
+- `crates/football-championship-core` — pure Rust engine. Shared deterministic RNG, ratings, Poisson match simulation, round-robin scheduling, standings, knockout resolution, extra time, and penalties live at the crate root; American formats live in `src/american`; CAF/African formats live in `src/african`; Asian formats live in `src/asian`; European club formats live in `src/europe`; the self-contained FIFA formats live in `src/fifa`.
 - `crates/football-championship-wasm` — `wasm-bindgen` bindings exposing the unified Rust engine as plain JavaScript objects plus collection-specific APIs; the build script emits consumable bundler and Node.js artifacts.
 - `crates/football-championship-cli` — a thin Swiss-format command-line interface binary (`champions-league`) over the shared Europe core.
 - `packages/landing` — `@open.football.championship/landing`, a shared Next.js 16 static export deployed to GitHub Pages under `/open.football.championship`.
-- `packages/data` — one uv Python project owning the FIFA ranking snapshot pipeline and all global, American, Asian, and European datasets consumed by Rust and the landing app.
+- `packages/data` — one uv Python project owning the FIFA ranking snapshot pipeline and all global, American, CAF/African, Asian, and European datasets consumed by Rust and the landing app.
 - `docs/` — numbered product and architecture specification series.
 
 ## Routes
@@ -29,6 +30,9 @@ The umbrella product contains four championship collections:
   - `/simulation/american/league/division-3`
   - `/simulation/american/league/division-4`
   - `/simulation/american/cup`
+- `/simulation/african` — CAF formats
+  - `/simulation/african/cup`
+  - `/simulation/african/league`
 - `/simulation/asian` — Asian formats
   - `/simulation/asian/league/{all,tier,top8}`
   - `/simulation/asian/cup/{single,double,league}`
@@ -74,7 +78,7 @@ cargo install wasm-bindgen-cli --version 0.2.131 --locked  # once, if missing
 node crates/football-championship-wasm/scripts/smoke-wasm.mjs
 ```
 
-Generated WASM artifacts are written to ignored `pkg/` (bundler target) and `pkg-node/` (Node smoke-test target) directories. The unified engine is validated with deterministic serialized-output fingerprints, FIFA bracket/divisional/engine tests, Asian structural invariants, European Swiss/league/cup/double-elimination invariants, WASM API tests, and a runtime smoke test covering all collections.
+Generated WASM artifacts are written to ignored `pkg/` (bundler target) and `pkg-node/` (Node smoke-test target) directories. The unified engine is validated with deterministic serialized-output fingerprints, FIFA bracket/divisional/engine tests, CAF structural invariants, Asian structural invariants, European Swiss/league/cup/double-elimination invariants, WASM API tests, and a runtime smoke test covering all collections.
 
 ## License
 

@@ -3,7 +3,7 @@ export interface AmericanTeam {
   fifaTeamId: string;
   name: string;
   countryCode: string;
-  confederation: "CONCACAF" | "CONMEBOL";
+  confederation: "CONCACAF" | "CONMEBOL" | "AFC" | "CAF";
   fifaRank: number;
   previousRank: number;
   totalPoints: number;
@@ -133,6 +133,39 @@ export interface ThreeDivisionalTournament {
   championTeamId?: string;
 }
 
+export type AfricanDivisionId = "A" | "B" | "C";
+
+export interface AfricanDivisionalTournament {
+  format: "AFRICAN_THREE_DIVISION_LEAGUE";
+  id: string;
+  name: string;
+  season: number;
+  seed: string;
+  rankingSnapshotDate: string;
+  teams: AmericanTeam[];
+  divisions: DivisionLeague[];
+  status: "SCHEDULED" | "IN_PROGRESS" | "COMPLETED";
+  championTeamId?: string;
+}
+
+export interface AfricanDivisionalLeagueInfo {
+  season: number;
+  teamCount: number;
+  divisionCount: number;
+  matchCount: number;
+  playedCount: number;
+  complete: boolean;
+  completedDivisions: number;
+  championTeamId?: string;
+}
+
+export interface AfricanDivisionMovement {
+  divisionId: AfricanDivisionId;
+  championTeamId?: string;
+  promotedTeamIds: string[];
+  relegatedTeamIds: string[];
+}
+
 export type CupRound =
   | "QUALIFYING"
   | "ROUND_OF_32"
@@ -164,7 +197,7 @@ export interface CupMatch {
 }
 
 export interface CupTournament {
-  format: "AMERICAN_CUP";
+  format: "AMERICAN_CUP" | "AFRICAN_CUP";
   id: string;
   name: string;
   seed: string;

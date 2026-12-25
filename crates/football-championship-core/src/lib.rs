@@ -8,12 +8,14 @@
 //! formats in `fifa`. All randomness is derived only from the tournament seed
 //! and match id.
 
+pub mod african;
 pub mod american;
 pub mod asian;
 pub mod europe;
 pub mod fifa;
 pub mod match_engine;
 pub mod random;
+pub(crate) mod seeded_cup;
 pub mod types;
 
 pub use american::*;

@@ -147,6 +147,133 @@ assert.equal(movement.championshipTeamIds.length, 8);
 assert.equal(movement.championshipPlayoffTeamIds.length, 4);
 assert.equal(movement.relegatedTeamIds.length, 3);
 
+// Exercise the CAF championship APIs from the same unified module.
+assert.equal(wasm.getAfricanTeamCount(), 54);
+assert.equal(wasm.getAfricanTeams().length, 54);
+assert.equal(wasm.getAfricanCupConstants().teamCount, 54);
+assert.equal(wasm.getAfricanCupConstants().qualifyingMatches, 22);
+assert.equal(wasm.getAfricanCupConstants().totalMatches, 53);
+assert.equal(wasm.getAfricanDivisionConstants().divisionSize, 18);
+assert.equal(wasm.getAfricanDivisionConstants().totalMatchCount, 918);
+
+const africanCup = wasm.simulateWholeAfricanCupFromSeed();
+assert.equal(africanCup.status, 'COMPLETED');
+assert.equal(africanCup.championTeamId, 'fifa-43854');
+assert.equal(africanCup.teams.length, 54);
+assert.equal(africanCup.matches.length, 53);
+assert.equal(africanCup.rounds.QUALIFYING.length, 22);
+assert.equal(africanCup.rounds.ROUND_OF_32.length, 16);
+assert.equal(wasm.africanCupInfo(africanCup).matchesPlayed, 53);
+
+const initialAfricanCup = wasm.createAfricanCup();
+const africanCupAfterQualifying = wasm.simulateAfricanCupRound(
+  initialAfricanCup,
+  'QUALIFYING'
+);
+assert.equal(
+  africanCupAfterQualifying.matches.filter(
+    (match) => match.round === 'QUALIFYING' && match.status === 'COMPLETED'
+  ).length,
+  22
+);
+const africanCupAfterWhole = wasm.simulateWholeAfricanCup(
+  africanCupAfterQualifying
+);
+assert.deepEqual(africanCupAfterWhole, africanCup);
+
+const africanLeague = wasm.simulateWholeAfricanDivisionalLeagueFromSeed();
+assert.equal(africanLeague.status, 'COMPLETED');
+assert.equal(africanLeague.championTeamId, 'fifa-43855');
+assert.equal(africanLeague.divisions.length, 3);
+assert.equal(
+  africanLeague.divisions.flatMap((division) =>
+    division.league.rounds.flatMap((round) => round.matches)
+  ).length,
+  918
+);
+assert.deepEqual(
+  africanLeague.divisions.map((division) => division.league.rounds.length),
+  [34, 34, 34]
+);
+assert.equal(wasm.africanDivisionalLeagueInfo(africanLeague).playedCount, 918);
+
+const initialAfricanLeague = wasm.createAfricanDivisionalLeague();
+const firstAfricanMatch =
+  initialAfricanLeague.divisions[0].league.rounds[0].matches[0];
+const africanAfterMatch = wasm.simulateAfricanDivisionalMatch(
+  initialAfricanLeague,
+  'A',
+  firstAfricanMatch.id
+);
+assert.equal(
+  africanAfterMatch.divisions[0].league.rounds[0].matches[0].firstGoals !==
+    null,
+  true
+);
+const africanAfterRound = wasm.simulateAfricanDivisionalRound(
+  africanAfterMatch,
+  'A',
+  1
+);
+assert.equal(
+  africanAfterRound.divisions[0].league.rounds[0].matches.every(
+    (match) => match.firstGoals !== null
+  ),
+  true
+);
+const africanAfterDivision = wasm.simulateWholeAfricanDivision(
+  africanAfterRound,
+  'A'
+);
+assert.equal(
+  wasm.africanDivisionalLeagueInfo(africanAfterDivision).completedDivisions,
+  1
+);
+assert.deepEqual(
+  wasm.simulateWholeAfricanDivisionalLeague(africanAfterDivision),
+  africanLeague
+);
+
+const africanMovement = wasm.africanDivisionalMovement(africanLeague);
+assert.deepEqual(
+  africanMovement.map((entry) => [
+    entry.promotedTeamIds.length,
+    entry.relegatedTeamIds.length
+  ]),
+  [
+    [0, 3],
+    [3, 3],
+    [3, 0]
+  ]
+);
+const africanSeasonTwo = wasm.advanceAfricanDivisionalSeason(africanLeague);
+assert.equal(africanSeasonTwo.season, 2);
+assert.equal(africanSeasonTwo.status, 'SCHEDULED');
+assert.equal(wasm.africanDivisionalLeagueInfo(africanSeasonTwo).playedCount, 0);
+const seasonTwoMemberships = africanSeasonTwo.divisions.map(
+  (division) => new Set(division.league.teams.map((team) => team.id))
+);
+assert.ok(
+  africanMovement[1].promotedTeamIds.every((id) =>
+    seasonTwoMemberships[0].has(id)
+  )
+);
+assert.ok(
+  africanMovement[0].relegatedTeamIds.every((id) =>
+    seasonTwoMemberships[1].has(id)
+  )
+);
+assert.ok(
+  africanMovement[2].promotedTeamIds.every((id) =>
+    seasonTwoMemberships[1].has(id)
+  )
+);
+assert.ok(
+  africanMovement[1].relegatedTeamIds.every((id) =>
+    seasonTwoMemberships[2].has(id)
+  )
+);
+
 // The unified engine also exposes the Asian championship JSON API from the
 // same WebAssembly module.
 const asianMetadata = JSON.parse(wasm.ranking_metadata_json());

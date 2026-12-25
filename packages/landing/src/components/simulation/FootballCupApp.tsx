@@ -9,7 +9,9 @@ import {
   simulateAmericanCupMatch,
   simulateAmericanCupRound,
   simulateWholeAmericanCup,
+  type CupInfo,
   type CupMatch,
+  type CupRound,
   type CupTournament,
   useSimulationWasmReady,
 } from "@/lib/simulation";
@@ -27,28 +29,64 @@ import {
   PiUploadSimple,
 } from "react-icons/pi";
 
-const STORAGE_KEY = "football-championship-cup-v1";
-const DEFAULT_SEED = "football-championship-cup-2026";
-const FILE_PREFIX = "football-championship-cup";
-const AUTO_SEEDS = 13;
+export interface FootballCupConfig {
+  storageKey: string;
+  defaultSeed: string;
+  filePrefix: string;
+  seedPrefix: string;
+  autoSeeds: number;
+  description: string;
+  roundSequence: readonly CupRound[];
+  roundLabels: Record<CupRound, string>;
+  createCup: (seed: string) => CupTournament;
+  cupInfo: (cup: CupTournament) => CupInfo;
+  simulateMatch: (
+    cup: CupTournament,
+    matchId: string,
+    variance: number,
+  ) => CupTournament;
+  simulateRound: (
+    cup: CupTournament,
+    round: CupRound,
+    variance: number,
+  ) => CupTournament;
+  simulateWhole: (cup: CupTournament, variance: number) => CupTournament;
+}
 
-const randomSeed = () =>
-  `football-championship-cup-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
+const AMERICAN_CUP_CONFIG: FootballCupConfig = {
+  storageKey: "football-championship-cup-v1",
+  defaultSeed: "football-championship-cup-2026",
+  filePrefix: "football-championship-cup",
+  seedPrefix: "football-championship-cup",
+  autoSeeds: 13,
+  description:
+    "The field covers all 51 CONCACAF and CONMEBOL member associations. Seeds 1–13 advance directly to the round of 32; seeds 14–51 contest 19 qualifying ties (highest vs lowest) whose winners fill the remaining round-of-32 slots.",
+  roundSequence: AMERICAN_CUP_ROUND_SEQUENCE,
+  roundLabels: AMERICAN_CUP_ROUND_LABELS,
+  createCup: createAmericanCup,
+  cupInfo: americanCupInfo,
+  simulateMatch: simulateAmericanCupMatch,
+  simulateRound: simulateAmericanCupRound,
+  simulateWhole: simulateWholeAmericanCup,
+};
+
+const randomSeed = (prefix: string) =>
+  `${prefix}-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 
 const MatchCard = ({
   cup,
   match,
+  roundSequence,
   onSimulate,
 }: {
   cup: CupTournament;
   match: CupMatch;
+  roundSequence: readonly CupRound[];
   onSimulate: (matchId: string) => void;
 }) => {
   const teamsById = new Map(cup.teams.map((team) => [team.id, team]));
-  const roundIndex = AMERICAN_CUP_ROUND_SEQUENCE.indexOf(match.round);
-  const currentRoundIndex = AMERICAN_CUP_ROUND_SEQUENCE.indexOf(
-    cup.currentRound,
-  );
+  const roundIndex = roundSequence.indexOf(match.round);
+  const currentRoundIndex = roundSequence.indexOf(cup.currentRound);
   const canSimulate =
     match.status === "SCHEDULED" &&
     Boolean(match.firstTeamId && match.secondTeamId) &&
@@ -65,10 +103,14 @@ const MatchCard = ({
   );
 };
 
-export default function FootballCupApp() {
+export default function FootballCupApp({
+  config = AMERICAN_CUP_CONFIG,
+}: {
+  config?: FootballCupConfig;
+}) {
   const wasmReady = useSimulationWasmReady();
   const [cup, setCup] = useState<CupTournament | null>(null);
-  const [seed, setSeed] = useState(DEFAULT_SEED);
+  const [seed, setSeed] = useState(config.defaultSeed);
   const [variance, setVariance] = useState(DEFAULT_MATCH_VARIANCE);
   const [tab, setTab] = useState<"bracket" | "teams">("bracket");
   const [error, setError] = useState<string | null>(null);
@@ -78,27 +120,27 @@ export default function FootballCupApp() {
     if (!wasmReady) return;
     const timer = setTimeout(() => {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = localStorage.getItem(config.storageKey);
         setCup(
           saved
             ? (JSON.parse(saved) as CupTournament)
-            : createAmericanCup(DEFAULT_SEED),
+            : config.createCup(config.defaultSeed),
         );
       } catch {
-        setCup(createAmericanCup(DEFAULT_SEED));
+        setCup(config.createCup(config.defaultSeed));
       }
     }, 0);
     return () => clearTimeout(timer);
-  }, [wasmReady]);
+  }, [wasmReady, config]);
 
   useEffect(() => {
     if (!cup) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cup));
+      localStorage.setItem(config.storageKey, JSON.stringify(cup));
     } catch {
       // Storage can be unavailable in private browsing; simulation still works.
     }
-  }, [cup]);
+  }, [cup, config.storageKey]);
 
   if (!wasmReady || !cup) {
     return (
@@ -108,7 +150,7 @@ export default function FootballCupApp() {
     );
   }
 
-  const info = americanCupInfo(cup);
+  const info = config.cupInfo(cup);
   const teamsById = new Map(cup.teams.map((team) => [team.id, team]));
   const matchesById = new Map(cup.matches.map((match) => [match.id, match]));
   const champion = info.championTeamId
@@ -120,7 +162,7 @@ export default function FootballCupApp() {
     setCup(next);
   };
 
-  const newCup = (nextSeed = seed) => update(createAmericanCup(nextSeed));
+  const newCup = (nextSeed = seed) => update(config.createCup(nextSeed));
 
   const exportJson = () => {
     const blob = new Blob([JSON.stringify(cup, null, 2)], {
@@ -129,12 +171,12 @@ export default function FootballCupApp() {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `${FILE_PREFIX}-${cup.seed}.json`;
+    anchor.download = `${config.filePrefix}-${cup.seed}.json`;
     anchor.click();
     URL.revokeObjectURL(url);
   };
 
-  const knockoutRounds = AMERICAN_CUP_ROUND_SEQUENCE.filter(
+  const knockoutRounds = config.roundSequence.filter(
     (round) => round !== "QUALIFYING" && round !== "FINAL",
   );
 
@@ -166,7 +208,7 @@ export default function FootballCupApp() {
             type="button"
             className="btn btn-sm"
             onClick={() => {
-              const nextSeed = randomSeed();
+              const nextSeed = randomSeed(config.seedPrefix);
               setSeed(nextSeed);
               newCup(nextSeed);
             }}
@@ -260,9 +302,7 @@ export default function FootballCupApp() {
                 type="button"
                 className="btn btn-sm"
                 onClick={() =>
-                  update(
-                    simulateAmericanCupRound(cup, cup.currentRound, variance),
-                  )
+                  update(config.simulateRound(cup, cup.currentRound, variance))
                 }
               >
                 <PiPlay aria-hidden="true" /> Simulate {info.currentRoundLabel}
@@ -272,7 +312,7 @@ export default function FootballCupApp() {
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
-                onClick={() => update(simulateWholeAmericanCup(cup, variance))}
+                onClick={() => update(config.simulateWhole(cup, variance))}
               >
                 <PiFastForward aria-hidden="true" /> Simulate cup
               </button>
@@ -298,9 +338,7 @@ export default function FootballCupApp() {
         <>
           <section className="mt-4">
             <div className="bg-base-100 border-base-300 mb-3 rounded-2xl border px-4 py-3">
-              <h2 className="font-black">
-                {AMERICAN_CUP_ROUND_LABELS.QUALIFYING}
-              </h2>
+              <h2 className="font-black">{config.roundLabels.QUALIFYING}</h2>
               <p className="text-xs">
                 {cup.rounds.QUALIFYING.length} match
                 {cup.rounds.QUALIFYING.length === 1 ? "" : "es"}
@@ -312,8 +350,9 @@ export default function FootballCupApp() {
                   key={matchId}
                   cup={cup}
                   match={matchesById.get(matchId) as CupMatch}
+                  roundSequence={config.roundSequence}
                   onSimulate={(id) =>
-                    update(simulateAmericanCupMatch(cup, id, variance))
+                    update(config.simulateMatch(cup, id, variance))
                   }
                 />
               ))}
@@ -323,9 +362,7 @@ export default function FootballCupApp() {
           {knockoutRounds.map((round) => (
             <section key={round} className="mt-6">
               <div className="bg-base-100 border-base-300 mb-3 rounded-2xl border px-4 py-3">
-                <h2 className="font-black">
-                  {AMERICAN_CUP_ROUND_LABELS[round]}
-                </h2>
+                <h2 className="font-black">{config.roundLabels[round]}</h2>
                 <p className="text-xs">
                   {cup.rounds[round].length} match
                   {cup.rounds[round].length === 1 ? "" : "es"}
@@ -337,8 +374,9 @@ export default function FootballCupApp() {
                     key={matchId}
                     cup={cup}
                     match={matchesById.get(matchId) as CupMatch}
+                    roundSequence={config.roundSequence}
                     onSimulate={(id) =>
-                      update(simulateAmericanCupMatch(cup, id, variance))
+                      update(config.simulateMatch(cup, id, variance))
                     }
                   />
                 ))}
@@ -346,9 +384,7 @@ export default function FootballCupApp() {
             </section>
           ))}
           <section className="border-base-300 mt-2 border-t pt-6">
-            <h2 className="text-xl font-black">
-              {AMERICAN_CUP_ROUND_LABELS.FINAL}
-            </h2>
+            <h2 className="text-xl font-black">{config.roundLabels.FINAL}</h2>
             <p className="mt-1 text-sm">
               The two semi-final winners meet in the neutral final.
             </p>
@@ -358,8 +394,9 @@ export default function FootballCupApp() {
                   key={matchId}
                   cup={cup}
                   match={matchesById.get(matchId) as CupMatch}
+                  roundSequence={config.roundSequence}
                   onSimulate={(id) =>
-                    update(simulateAmericanCupMatch(cup, id, variance))
+                    update(config.simulateMatch(cup, id, variance))
                   }
                 />
               ))}
@@ -371,7 +408,7 @@ export default function FootballCupApp() {
       {tab === "teams" && (
         <section className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {cup.teams.map((team, index) => {
-            const qualifying = index >= AUTO_SEEDS;
+            const qualifying = index >= config.autoSeeds;
             const qualifyingMatch = qualifying
               ? cup.matches.find(
                   (match) =>
@@ -427,11 +464,8 @@ export default function FootballCupApp() {
 
       <section className="border-base-300 bg-base-100 mt-6 rounded-2xl border p-4 text-sm">
         Ranking source: FIFA men’s world ranking snapshot{" "}
-        {cup.rankingSnapshotDate}. The field covers all 51 CONCACAF and CONMEBOL
-        member associations. Seeds 1–13 advance directly to the round of 32;
-        seeds 14–51 contest 19 qualifying ties (highest vs lowest) whose winners
-        fill the remaining round-of-32 slots. Every tie is single-leg and
-        decisive.
+        {cup.rankingSnapshotDate}. {config.description} Every tie is single-leg
+        and decisive.
       </section>
     </main>
   );

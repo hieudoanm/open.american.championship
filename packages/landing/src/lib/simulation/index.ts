@@ -1,5 +1,9 @@
 import { AMERICAN_TEAMS } from "./data";
 import type {
+  AfricanDivisionId,
+  AfricanDivisionMovement,
+  AfricanDivisionalLeagueInfo,
+  AfricanDivisionalTournament,
   AmericanTeam,
   CupInfo,
   CupRound,
@@ -52,6 +56,26 @@ export const AMERICAN_CUP_ROUND_LABELS: Record<CupRound, string> = {
   SEMI_FINALS: "Semi-finals",
   FINAL: "Final",
 };
+
+export const AFRICAN_CUP_TEAM_COUNT = 54;
+export const AFRICAN_CUP_AUTO_SEEDS = 10;
+export const AFRICAN_CUP_QUALIFYING_TEAMS = 44;
+export const AFRICAN_CUP_QUALIFYING_MATCHES = 22;
+export const AFRICAN_CUP_TOTAL_MATCHES = 53;
+export const AFRICAN_CUP_ROUND_SEQUENCE = AMERICAN_CUP_ROUND_SEQUENCE;
+export const AFRICAN_CUP_ROUND_LABELS = AMERICAN_CUP_ROUND_LABELS;
+
+export const AFRICAN_DIVISION_IDS: readonly AfricanDivisionId[] = [
+  "A",
+  "B",
+  "C",
+];
+export const AFRICAN_DIVISION_SIZE = 18;
+export const AFRICAN_DIVISION_ROUNDS = 34;
+export const AFRICAN_DIVISION_MATCH_COUNT = 306;
+export const AFRICAN_DIVISIONAL_MATCH_COUNT = 918;
+export const AFRICAN_PROMOTION_COUNT = 3;
+export const AFRICAN_RELEGATION_COUNT = 3;
 
 export const DIVISION_IDS: readonly DivisionId[] = ["A", "B", "C", "D"];
 export const DIVISION_SIZES = { A: 13, B: 13, C: 13, D: 12 } as const;
@@ -343,3 +367,111 @@ export const simulateWholeAmericanCup = (
 
 export const americanCupInfo = (cup: CupTournament): CupInfo =>
   wasm().americanCupInfo(cup) as CupInfo;
+
+// ---- CAF / African championship formats --------------------------------------
+
+export const createAfricanCup = (
+  seed = "caf-championship-cup-2026",
+): CupTournament => wasm().createAfricanCup(seed) as CupTournament;
+
+export const simulateAfricanCupMatch = (
+  cup: CupTournament,
+  matchId: string,
+  variance = DEFAULT_MATCH_VARIANCE,
+): CupTournament =>
+  wasm().simulateAfricanCupMatch(cup, matchId, variance) as CupTournament;
+
+export const simulateAfricanCupRound = (
+  cup: CupTournament,
+  round: CupRound,
+  variance = DEFAULT_MATCH_VARIANCE,
+): CupTournament =>
+  wasm().simulateAfricanCupRound(cup, round, variance) as CupTournament;
+
+export const simulateWholeAfricanCup = (
+  cup: CupTournament,
+  variance = DEFAULT_MATCH_VARIANCE,
+): CupTournament =>
+  wasm().simulateWholeAfricanCup(cup, variance) as CupTournament;
+
+export const africanCupInfo = (cup: CupTournament): CupInfo =>
+  wasm().africanCupInfo(cup) as CupInfo;
+
+export const createAfricanDivisionalLeague = (
+  seed = "caf-three-division-league-2026",
+): AfricanDivisionalTournament =>
+  wasm().createAfricanDivisionalLeague(seed) as AfricanDivisionalTournament;
+
+export const simulateAfricanDivisionalMatch = (
+  tournament: AfricanDivisionalTournament,
+  divisionId: AfricanDivisionId,
+  matchId: string,
+  variance = DEFAULT_MATCH_VARIANCE,
+): AfricanDivisionalTournament =>
+  wasm().simulateAfricanDivisionalMatch(
+    tournament,
+    divisionId,
+    matchId,
+    variance,
+  ) as AfricanDivisionalTournament;
+
+export const simulateAfricanDivisionalRound = (
+  tournament: AfricanDivisionalTournament,
+  divisionId: AfricanDivisionId,
+  roundNumber: number,
+  variance = DEFAULT_MATCH_VARIANCE,
+): AfricanDivisionalTournament =>
+  wasm().simulateAfricanDivisionalRound(
+    tournament,
+    divisionId,
+    roundNumber,
+    variance,
+  ) as AfricanDivisionalTournament;
+
+export const simulateWholeAfricanDivision = (
+  tournament: AfricanDivisionalTournament,
+  divisionId: AfricanDivisionId,
+  variance = DEFAULT_MATCH_VARIANCE,
+): AfricanDivisionalTournament =>
+  wasm().simulateWholeAfricanDivision(
+    tournament,
+    divisionId,
+    variance,
+  ) as AfricanDivisionalTournament;
+
+export const simulateWholeAfricanDivisionalLeague = (
+  tournament: AfricanDivisionalTournament,
+  variance = DEFAULT_MATCH_VARIANCE,
+): AfricanDivisionalTournament =>
+  wasm().simulateWholeAfricanDivisionalLeague(
+    tournament,
+    variance,
+  ) as AfricanDivisionalTournament;
+
+export const africanDivisionalLeagueInfo = (
+  tournament: AfricanDivisionalTournament,
+): AfricanDivisionalLeagueInfo =>
+  wasm().africanDivisionalLeagueInfo(tournament) as AfricanDivisionalLeagueInfo;
+
+export const africanDivisionMovement = (
+  tournament: AfricanDivisionalTournament,
+  divisionId: AfricanDivisionId,
+): AfricanDivisionMovement =>
+  wasm().africanDivisionMovement(
+    tournament,
+    divisionId,
+  ) as AfricanDivisionMovement;
+
+export const africanDivisionalMovement = (
+  tournament: AfricanDivisionalTournament,
+): AfricanDivisionMovement[] =>
+  wasm().africanDivisionalMovement(tournament) as AfricanDivisionMovement[];
+
+export const advanceAfricanDivisionalSeason = (
+  tournament: AfricanDivisionalTournament,
+  seed?: string,
+): AfricanDivisionalTournament =>
+  wasm().advanceAfricanDivisionalSeason(
+    tournament,
+    seed,
+  ) as AfricanDivisionalTournament;

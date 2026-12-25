@@ -2,7 +2,7 @@
   "name": "@open.football.championship/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "open.football.championship \u2014 deterministic global, American, Asian and European football simulators",
+  "description": "open.football.championship \u2014 deterministic global, American, CAF/African, Asian and European football simulators",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",

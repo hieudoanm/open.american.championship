@@ -599,3 +599,230 @@ pub fn three_division_movement(tournament: JsValue, division: &str) -> Result<Js
     ))?;
     to_js(&movement)
 }
+
+// ---- CAF / African championship formats --------------------------------------
+
+#[wasm_bindgen(js_name = getAfricanTeams)]
+pub fn get_african_teams() -> Result<JsValue, JsValue> {
+    to_js(core::african::african_teams())
+}
+
+#[wasm_bindgen(js_name = getAfricanTeamCount)]
+pub fn get_african_team_count() -> usize {
+    core::african::AFRICAN_TEAM_COUNT
+}
+
+#[wasm_bindgen(js_name = getAfricanCupConstants)]
+pub fn get_african_cup_constants() -> Result<JsValue, JsValue> {
+    to_js(&serde_json::json!({
+        "teamCount": core::african::AFRICAN_CUP_TEAM_COUNT,
+        "autoSeeds": core::african::AFRICAN_CUP_AUTO_SEEDS,
+        "qualifyingTeams": core::african::AFRICAN_CUP_QUALIFYING_TEAMS,
+        "qualifyingMatches": core::african::AFRICAN_CUP_QUALIFYING_MATCHES,
+        "totalMatches": core::african::AFRICAN_CUP_TOTAL_MATCHES,
+        "roundSequence": core::african::AFRICAN_CUP_ROUND_SEQUENCE,
+        "roundLabels": {
+            "QUALIFYING": core::african::african_cup_round_label(core::CupRound::Qualifying),
+            "ROUND_OF_32": core::african::african_cup_round_label(core::CupRound::RoundOf32),
+            "ROUND_OF_16": core::african::african_cup_round_label(core::CupRound::RoundOf16),
+            "QUARTER_FINALS": core::african::african_cup_round_label(core::CupRound::QuarterFinals),
+            "SEMI_FINALS": core::african::african_cup_round_label(core::CupRound::SemiFinals),
+            "FINAL": core::african::african_cup_round_label(core::CupRound::Final),
+        }
+    }))
+}
+
+#[wasm_bindgen(js_name = createAfricanCup)]
+pub fn create_african_cup(seed: Option<String>) -> Result<JsValue, JsValue> {
+    let cup = engine_error(core::african::create_default_african_cup(
+        &seed.unwrap_or_else(|| "caf-championship-cup-2026".to_string()),
+    ))?;
+    to_js(&cup)
+}
+
+#[wasm_bindgen(js_name = simulateAfricanCupMatch)]
+pub fn simulate_african_cup_match(
+    cup: JsValue,
+    match_id: &str,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let cup: core::CupTournament = from_js(cup)?;
+    let next = engine_error(core::african::simulate_african_cup_match(
+        &cup,
+        match_id,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateAfricanCupRound)]
+pub fn simulate_african_cup_round(
+    cup: JsValue,
+    round: &str,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let cup: core::CupTournament = from_js(cup)?;
+    let next = engine_error(core::african::simulate_african_cup_round(
+        &cup,
+        cup_round(round)?,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateWholeAfricanCup)]
+pub fn simulate_whole_african_cup(cup: JsValue, variance: Option<f64>) -> Result<JsValue, JsValue> {
+    let cup: core::CupTournament = from_js(cup)?;
+    let next = engine_error(core::african::simulate_whole_african_cup(
+        &cup,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateWholeAfricanCupFromSeed)]
+pub fn simulate_whole_african_cup_from_seed(seed: Option<String>) -> Result<JsValue, JsValue> {
+    let cup = engine_error(core::african::simulate_whole_default_african_cup(
+        &seed.unwrap_or_else(|| "caf-championship-cup-2026".to_string()),
+    ))?;
+    to_js(&cup)
+}
+
+#[wasm_bindgen(js_name = africanCupInfo)]
+pub fn african_cup_info(cup: JsValue) -> Result<JsValue, JsValue> {
+    let cup: core::CupTournament = from_js(cup)?;
+    to_js(&core::african::african_cup_info(&cup))
+}
+
+#[wasm_bindgen(js_name = getAfricanDivisionConstants)]
+pub fn get_african_division_constants() -> Result<JsValue, JsValue> {
+    to_js(&serde_json::json!({
+        "teamCount": core::african::AFRICAN_TEAM_COUNT,
+        "divisionIds": core::african::AFRICAN_DIVISION_IDS,
+        "divisionCount": core::african::AFRICAN_DIVISION_COUNT,
+        "divisionSize": core::african::AFRICAN_DIVISION_SIZE,
+        "divisionRounds": core::african::AFRICAN_DIVISION_ROUNDS,
+        "divisionMatchCount": core::african::AFRICAN_DIVISION_MATCH_COUNT,
+        "totalMatchCount": core::african::AFRICAN_DIVISIONAL_MATCH_COUNT,
+        "promotionCount": core::african::AFRICAN_PROMOTION_COUNT,
+        "relegationCount": core::african::AFRICAN_RELEGATION_COUNT,
+    }))
+}
+
+#[wasm_bindgen(js_name = createAfricanDivisionalLeague)]
+pub fn create_african_divisional_league(seed: Option<String>) -> Result<JsValue, JsValue> {
+    let tournament = engine_error(core::african::create_default_african_divisional_league(
+        &seed.unwrap_or_else(|| "caf-three-division-league-2026".to_string()),
+    ))?;
+    to_js(&tournament)
+}
+
+#[wasm_bindgen(js_name = simulateAfricanDivisionalMatch)]
+pub fn simulate_african_divisional_match(
+    tournament: JsValue,
+    division: &str,
+    match_id: &str,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let tournament: core::african::AfricanDivisionalTournament = from_js(tournament)?;
+    let next = engine_error(core::african::simulate_african_divisional_match(
+        &tournament,
+        division_id(division)?,
+        match_id,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateAfricanDivisionalRound)]
+pub fn simulate_african_divisional_round(
+    tournament: JsValue,
+    division: &str,
+    round_number: u32,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let tournament: core::african::AfricanDivisionalTournament = from_js(tournament)?;
+    let next = engine_error(core::african::simulate_african_divisional_round(
+        &tournament,
+        division_id(division)?,
+        round_number,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateWholeAfricanDivision)]
+pub fn simulate_whole_african_division(
+    tournament: JsValue,
+    division: &str,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let tournament: core::african::AfricanDivisionalTournament = from_js(tournament)?;
+    let next = engine_error(core::african::simulate_whole_african_division(
+        &tournament,
+        division_id(division)?,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateWholeAfricanDivisionalLeague)]
+pub fn simulate_whole_african_divisional_league(
+    tournament: JsValue,
+    variance: Option<f64>,
+) -> Result<JsValue, JsValue> {
+    let tournament: core::african::AfricanDivisionalTournament = from_js(tournament)?;
+    let next = engine_error(core::african::simulate_whole_african_divisional_league(
+        &tournament,
+        variance_or_default(variance),
+    ))?;
+    to_js(&next)
+}
+
+#[wasm_bindgen(js_name = simulateWholeAfricanDivisionalLeagueFromSeed)]
+pub fn simulate_whole_african_divisional_league_from_seed(
+    seed: Option<String>,
+) -> Result<JsValue, JsValue> {
+    let tournament = engine_error(
+        core::african::simulate_whole_default_african_divisional_league(
+            &seed.unwrap_or_else(|| "caf-three-division-league-2026".to_string()),
+        ),
+    )?;
+    to_js(&tournament)
+}
+
+#[wasm_bindgen(js_name = africanDivisionalLeagueInfo)]
+pub fn african_divisional_league_info(tournament: JsValue) -> Result<JsValue, JsValue> {
+    let tournament: core::african::AfricanDivisionalTournament = from_js(tournament)?;
+    to_js(&core::african::african_divisional_league_info(&tournament))
+}
+
+#[wasm_bindgen(js_name = africanDivisionMovement)]
+pub fn african_division_movement(tournament: JsValue, division: &str) -> Result<JsValue, JsValue> {
+    let tournament: core::african::AfricanDivisionalTournament = from_js(tournament)?;
+    let movement = engine_error(core::african::african_division_movement(
+        &tournament,
+        division_id(division)?,
+    ))?;
+    to_js(&movement)
+}
+
+#[wasm_bindgen(js_name = africanDivisionalMovement)]
+pub fn african_divisional_movement(tournament: JsValue) -> Result<JsValue, JsValue> {
+    let tournament: core::african::AfricanDivisionalTournament = from_js(tournament)?;
+    let movement = engine_error(core::african::african_divisional_movement(&tournament))?;
+    to_js(&movement)
+}
+
+#[wasm_bindgen(js_name = advanceAfricanDivisionalSeason)]
+pub fn advance_african_divisional_season(
+    tournament: JsValue,
+    seed: Option<String>,
+) -> Result<JsValue, JsValue> {
+    let tournament: core::african::AfricanDivisionalTournament = from_js(tournament)?;
+    let next = engine_error(core::african::advance_african_divisional_season(
+        &tournament,
+        seed.as_deref(),
+    ))?;
+    to_js(&next)
+}

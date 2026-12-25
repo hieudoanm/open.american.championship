@@ -305,6 +305,105 @@ fn three_division_exports_cover_league_knockout_movement_and_errors() {
 }
 
 #[wasm_bindgen_test]
+fn african_cup_exports_cover_creation_simulation_info_and_errors() {
+    let teams: Vec<core::AmericanTeam> = from_js(wasm::get_african_teams().unwrap());
+    assert_eq!(teams.len(), 54);
+    assert_eq!(wasm::get_african_team_count(), 54);
+    let constants = json(wasm::get_african_cup_constants().unwrap());
+    assert_eq!(constants["teamCount"], 54);
+    assert_eq!(constants["qualifyingMatches"], 22);
+    assert_eq!(constants["totalMatches"], 53);
+    assert_eq!(constants["roundLabels"]["FINAL"], "Final");
+
+    let created = wasm::create_african_cup(None).unwrap();
+    let cup: core::CupTournament = from_js(created.clone());
+    assert_eq!(cup.matches.len(), 53);
+    assert_eq!(cup.rounds[&core::CupRound::Qualifying].len(), 22);
+    assert!(wasm::simulate_african_cup_match(created.clone(), "missing", None).is_err());
+    assert!(wasm::simulate_african_cup_round(created.clone(), "BAD_ROUND", None).is_err());
+
+    let qualifying_id = cup.rounds[&core::CupRound::Qualifying][0].clone();
+    let after_match = wasm::simulate_african_cup_match(created, &qualifying_id, Some(0.2)).unwrap();
+    let after_round =
+        wasm::simulate_african_cup_round(after_match, "QUALIFYING", Some(0.2)).unwrap();
+    let round_state: core::CupTournament = from_js(after_round.clone());
+    assert_eq!(
+        round_state
+            .matches
+            .iter()
+            .filter(|m| m.status == core::KnockoutStatus::Completed)
+            .count(),
+        22
+    );
+
+    let complete = wasm::simulate_whole_african_cup(after_round, Some(0.2)).unwrap();
+    let complete_state: core::CupTournament = from_js(complete.clone());
+    assert!(complete_state.champion_team_id.is_some());
+    let info = json(wasm::african_cup_info(complete).unwrap());
+    assert_eq!(info["matchesPlayed"], 53);
+    assert_eq!(info["complete"], true);
+
+    let direct = wasm::simulate_whole_african_cup_from_seed(Some("wasm-caf-cup".into())).unwrap();
+    let direct_state: core::CupTournament = from_js(direct);
+    assert!(direct_state.champion_team_id.is_some());
+}
+
+#[wasm_bindgen_test]
+fn african_division_exports_cover_simulation_movement_advance_and_errors() {
+    let constants = json(wasm::get_african_division_constants().unwrap());
+    assert_eq!(constants["divisionCount"], 3);
+    assert_eq!(constants["divisionSize"], 18);
+    assert_eq!(constants["divisionRounds"], 34);
+    assert_eq!(constants["totalMatchCount"], 918);
+
+    let created = wasm::create_african_divisional_league(None).unwrap();
+    let tournament: core::african::AfricanDivisionalTournament = from_js(created.clone());
+    assert_eq!(tournament.divisions.len(), 3);
+    assert!(wasm::advance_african_divisional_season(created.clone(), None).is_err());
+    assert!(
+        wasm::simulate_african_divisional_match(created.clone(), "A", "missing", None).is_err()
+    );
+    assert!(wasm::simulate_african_divisional_match(created.clone(), "D", "r1-m1", None).is_err());
+    assert!(wasm::african_division_movement(created.clone(), "D").is_err());
+
+    let first_match = tournament.divisions[0].league.rounds[0].matches[0]
+        .id
+        .clone();
+    let after_match =
+        wasm::simulate_african_divisional_match(created, "A", &first_match, Some(0.2)).unwrap();
+    let after_round =
+        wasm::simulate_african_divisional_round(after_match, "A", 1, Some(0.2)).unwrap();
+    let division_done = wasm::simulate_whole_african_division(after_round, "A", Some(0.2)).unwrap();
+    let division_info = json(wasm::african_divisional_league_info(division_done.clone()).unwrap());
+    assert_eq!(division_info["completedDivisions"], 1);
+
+    let complete =
+        wasm::simulate_whole_african_divisional_league(division_done, Some(0.2)).unwrap();
+    let complete_state: core::african::AfricanDivisionalTournament = from_js(complete.clone());
+    assert!(complete_state.champion_team_id.is_some());
+    let info = json(wasm::african_divisional_league_info(complete.clone()).unwrap());
+    assert_eq!(info["playedCount"], 918);
+    assert_eq!(info["complete"], true);
+
+    let movement = json(wasm::african_division_movement(complete.clone(), "B").unwrap());
+    assert_eq!(movement["promotedTeamIds"].as_array().unwrap().len(), 3);
+    assert_eq!(movement["relegatedTeamIds"].as_array().unwrap().len(), 3);
+    let all_movement = json(wasm::african_divisional_movement(complete.clone()).unwrap());
+    assert_eq!(all_movement.as_array().unwrap().len(), 3);
+
+    let next = wasm::advance_african_divisional_season(complete, None).unwrap();
+    let next_state: core::african::AfricanDivisionalTournament = from_js(next);
+    assert_eq!(next_state.season, 2);
+    assert_eq!(next_state.status, core::TournamentStatus::Scheduled);
+
+    let direct =
+        wasm::simulate_whole_african_divisional_league_from_seed(Some("wasm-caf-league".into()))
+            .unwrap();
+    let direct_state: core::african::AfricanDivisionalTournament = from_js(direct);
+    assert!(direct_state.champion_team_id.is_some());
+}
+
+#[wasm_bindgen_test]
 fn remaining_wrapper_paths_and_error_branches_are_covered() {
     assert!(wasm::ratings_for(JsValue::from_str("not-a-team")).is_err());
     assert!(wasm::round_robin_schedule(JsValue::from_str("not-a-list")).is_err());

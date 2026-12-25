@@ -4,7 +4,7 @@
 
 ## Structure
 
-- `src/lib.rs` — American typed-object API (`JsValue` ↔ serde types): `Rng`, `hashString`, `create*`/`simulate*`/`*Info` functions, embedded dataset getters.
+- `src/lib.rs` — American and CAF/African typed-object API (`JsValue` ↔ serde types): `Rng`, `hashString`, `create*`/`simulate*`/`*Info` functions, embedded dataset getters.
 - `src/fifa_api.rs` — FIFA typed-object API (`JsValue` ↔ serde types) with `fifa*` JavaScript export names.
 - `src/asian_api.rs` — Asian JSON-in/JSON-out API (`*_json` functions returning `String`); imports core via `football_championship_core::asian::<module>` paths.
 - `src/europe_api.rs` — Europe JSON-in/JSON-out API with `europe*` JavaScript export names covering Swiss tournaments, Swiss+knockout, round-robin leagues, single-elimination cups, and double-elimination cups.
@@ -24,7 +24,7 @@ cargo test -p football-championship-wasm
 ## Rules
 
 - Keep the crate a thin shell: no UI state, browser APIs, or logic that belongs in `football-championship-core`.
-- American API uses `serde_wasm_bindgen` JSON-compatible serialization; preserve absent-or-null `Option` conventions matching the core JSON shape.
+- American and CAF/African APIs use `serde_wasm_bindgen` JSON-compatible serialization; preserve absent-or-null `Option` conventions matching the core JSON shape.
 - Asian and Europe API boundaries are JSON `String` in/out — landing owns parsing.
 - FIFA JavaScript export names must keep the `fifa` prefix and Europe names the `europe` prefix to avoid collisions in the unified module.
 - `package.json` `main`/`exports`/`files` point at `pkg/`; keep filenames in sync with `wasm-bindgen` output.

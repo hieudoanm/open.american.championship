@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AMERICAN_TEAMS } from "@/lib/simulation";
+import { AFRICAN_TEAMS, AMERICAN_TEAMS } from "@/lib/simulation";
 import { ASIAN_TEAMS, CONFERENCE_TEAMS } from "@/lib/asian-simulation";
 import { ASSOCIATIONS as FIFA_ASSOCIATIONS } from "@/lib/fifa-simulation";
 import { OPTA_PARTICIPANTS } from "@/lib/europe-simulation/participants";
@@ -10,16 +10,19 @@ import {
   PiGlobe,
   PiGlobeHemisphereEast,
   PiGlobeHemisphereWest,
+  PiFlagBanner,
   PiRanking,
   PiTrophy,
   PiUsersThree,
 } from "react-icons/pi";
 
 const americanTopFive = AMERICAN_TEAMS.slice(0, 5);
+const africanTopFive = AFRICAN_TEAMS.slice(0, 5);
 const asianTopFive = ASIAN_TEAMS.slice(0, 5);
 const fifaTopFive = FIFA_ASSOCIATIONS.slice(0, 5);
 const europeTopFive = OPTA_PARTICIPANTS.slice(0, 5);
 const americanTopSeed = AMERICAN_TEAMS[0];
+const africanTopSeed = AFRICAN_TEAMS[0];
 const asianTopSeed = ASIAN_TEAMS[0];
 const fifaTopSeed = FIFA_ASSOCIATIONS[0];
 
@@ -38,6 +41,11 @@ const features = [
     icon: PiGlobeHemisphereWest,
     title: "American championship",
     text: "51 CONCACAF and CONMEBOL associations across divisional leagues, promotion/relegation playoffs and a seeded 51-team cup.",
+  },
+  {
+    icon: PiFlagBanner,
+    title: "CAF championship",
+    text: "All 54 CAF associations in a seeded knockout cup and a three-division league with direct three-up/three-down movement.",
   },
   {
     icon: PiTrophy,
@@ -78,6 +86,16 @@ const seedRows = [
     })),
   },
   {
+    label: "Top seeds — Africa",
+    teams: africanTopFive.map((team) => ({
+      key: team.id,
+      name: team.name,
+      countryCode: team.countryCode,
+      rankLabel: `FIFA #${team.fifaRank}`,
+      positionLabel: `#${team.fifaRank}`,
+    })),
+  },
+  {
     label: "Top seeds — Asia",
     teams: asianTopFive.map((team) => ({
       key: team.id,
@@ -105,13 +123,13 @@ export default function HomePage() {
       <section className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24">
         <div>
           <p className="mb-4 text-sm font-semibold tracking-[0.25em] uppercase">
-            4 collections · 28 formats · 1 engine
+            5 collections · 30 formats · 1 engine
           </p>
           <h1 className="max-w-4xl text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
             Simulate football championships from first whistle to trophy.
           </h1>
           <p className="mt-6 max-w-2xl text-lg opacity-75">
-            Run a 211-team FIFA Open World Cup plus American, Asian and
+            Run a 211-team FIFA Open World Cup plus American, CAF, Asian and
             Champions League universes powered by one deterministic Rust engine:
             global brackets, Monte Carlo analysis, divisional leagues, promotion
             and relegation playoffs, conference systems, Swiss formats and
@@ -123,6 +141,9 @@ export default function HomePage() {
             </Link>
             <Link href="/simulation/fifa" className="btn btn-outline">
               FIFA World Cup <PiGlobe aria-hidden="true" />
+            </Link>
+            <Link href="/simulation/african" className="btn btn-outline">
+              CAF formats <PiFlagBanner aria-hidden="true" />
             </Link>
             <Link href="/simulation/asian" className="btn btn-outline">
               Asian formats <PiGlobeHemisphereEast aria-hidden="true" />
@@ -197,7 +218,7 @@ export default function HomePage() {
             Choose a region, then choose a format.
           </h2>
         </div>
-        <div className="mt-8 grid gap-5 lg:grid-cols-4">
+        <div className="mt-8 grid gap-5 lg:grid-cols-3">
           <Link
             href="/simulation/fifa"
             className="group border-base-300 bg-base-100 hover:border-neutral rounded-3xl border p-6 transition-colors"
@@ -238,6 +259,27 @@ export default function HomePage() {
               Three- and four-division league pyramids with promotion,
               relegation and championship playoffs, plus a 51-team cup with a
               38-team qualifying round. Top seed: {americanTopSeed.name}.
+            </p>
+          </Link>
+          <Link
+            href="/simulation/african"
+            className="group border-base-300 bg-base-100 hover:border-neutral rounded-3xl border p-6 transition-colors"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <PiFlagBanner className="h-10 w-10" aria-hidden="true" />
+              <PiArrowRight
+                className="h-5 w-5 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 className="mt-5 text-3xl font-black">CAF Championship</h3>
+            <p className="mt-2 text-sm font-semibold opacity-70">
+              54 teams · 2 formats · up to 918 matches per season
+            </p>
+            <p className="mt-4 text-sm opacity-75">
+              A 22-tie qualifying round feeding a seeded 32-team knockout cup,
+              plus three 18-team divisions with direct three-up/three-down
+              movement across seasons. Top seed: {africanTopSeed.name}.
             </p>
           </Link>
           <Link
